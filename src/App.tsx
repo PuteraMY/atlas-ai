@@ -1,26 +1,110 @@
-import { useMemo, useState } from 'react';
-import { Activity, ArrowUpRight, CheckCircle2, CircleAlert, Cloud, Cpu, Gauge, Layers3, Play, RotateCcw, ShieldCheck } from 'lucide-react';
-import { generateTelemetry, type Scenario, type Signal } from './engine';
-import { ruleDiagnosis } from './diagnostics';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Activity, ArrowDownRight, ArrowUpRight, AudioWaveform, ChartNoAxesColumn, Check, ChevronRight, CircleDot, Clock3, Cpu, Gauge, Globe2, Layers3, RotateCcw, ShieldCheck, Waves } from 'lucide-react';
+import { generateTelemetry, incidentThresholds, scenarios, type Scenario } from './engine';
+import { ruleDiagnosis, type Evidence } from './diagnostics';
 import { DiagnosisPanel } from './DiagnosisPanel';
-const options: { id: Scenario; label: string; detail: string }[] = [
-  { id:'healthy', label:'Healthy baseline', detail:'Normal service telemetry' },
-  { id:'latency', label:'Latency spike', detail:'Response-time degradation' },
-  { id:'errors', label:'Error surge', detail:'Rising request failures' },
-  { id:'saturation', label:'CPU saturation', detail:'Compute capacity pressure' }
-];
-function Plot({ data, field, max, label }: { data: Signal[]; field: 'latency' | 'errors' | 'cpu'; max: number; label: string }) {
-  const points = data.map((d,i) => `${(i/(data.length-1))*100},${100-(Math.min(d[field],max)/max)*85-8}`).join(' ');
-  return <div className="plot"><div className="plot-top"><span>{label}</span><span className="plot-current">{data.at(-1)?.[field]}{field === 'latency' ? ' ms' : field === 'errors' ? '%' : '%'}</span></div><svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label={`${label} synthetic telemetry trend`}><line x1="0" x2="100" y1="50" y2="50" stroke="#27344a" strokeDasharray="2 3"/><line x1="0" x2="100" y1="90" y2="90" stroke="#27344a" strokeDasharray="2 3"/><polyline fill="none" stroke={field === 'errors' ? '#f8aa75' : '#56e2ce'} strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" points={points}/></svg><div className="plot-axis"><span>{data[0].time}</span><span>{data.at(-1)?.time}</span></div></div>;
-}
-export default function App() {
-  const [scenario,setScenario] = useState<Scenario>('healthy');
-  const [language,setLanguage] = useState<'en'|'ms'>('en');
-  const samples = useMemo(() => generateTelemetry(scenario),[scenario]);
+import { ObservationChart, Sparkline } from './ObservationChart';
+import { metricLabel, metricValue, scenarioLabels, severityLabel, storyMetric, timeline, type Metric } from './replay';
+
+const icons = { healthy: Activity, latency: Gauge, errors: AudioWaveform, saturation: Cpu };
+const metricIcons = { latency: Clock3, errors: Waves, cpu: Cpu };
+const metrics = ['latency', 'errors', 'cpu'] as const;
+
+function Replay({ scenario, ms }: { scenario: Scenario; ms: boolean }) {
+  const samples = useMemo(() => generateTelemetry(scenario), [scenario]);
   const result = useMemo(() => ruleDiagnosis(samples), [samples]);
-  const finding = result.diagnosis;
-  const ms = language === 'ms';
-  return <div className="shell"><aside className="sidebar"><div className="brand"><div className="brand-icon"><Layers3 size={23}/></div><div><strong>ATLAS<span> AI</span></strong><small>CLOUD INTELLIGENCE</small></div></div><div className="nav-label">WORKSPACE</div><div className="nav active"><Gauge size={18}/> {ms?'Gambaran keseluruhan':'Overview'}</div><div className="nav"><Activity size={18}/> {ms?'Insiden':'Incidents'}</div><div className="nav"><Cloud size={18}/> {ms?'Infrastruktur':'Infrastructure'}</div><div className="sidebar-bottom"><ShieldCheck size={17}/> Human approval required for actions</div></aside><main><header><div className="crumb">ATLAS / <span>{ms?'Papan pemuka':'Command center'}</span></div><div className="header-actions"><span className="simulation"><span className="pulse"/> SYNTHETIC DEMO</span><button className="lang" onClick={()=>setLanguage(ms?'en':'ms')} aria-label="Toggle interface language">{ms?'EN':'BM'}</button></div></header><div className="content"><div className="eyebrow"><span className="eyebrow-line"/> SYSTEM OBSERVABILITY / 01</div><div className="heading"><div><h1>{ms?'Kejelasan dalam setiap isyarat.':'Clarity in every signal.'}</h1><p>{ms?'Pantau kesihatan perkhidmatan, kesan anomali dan semak bukti.':'Observe service health, surface anomalies, and follow the evidence.'}</p></div><span className="workspace-tag">DEMO ENVIRONMENT <ArrowUpRight size={15}/></span></div><div className="notice"><CircleAlert size={17}/><span><strong>{ms?'Data simulasi':'Simulated data'}</strong> — {ms?'Telemetri daripada senario simulasi. Inferens AI dinyahaktifkan dalam demo ini.':'Telemetry comes from the selected scenario. AI inference is disabled in this demo.'}</span></div><section className="section"><div className="section-head"><div><div className="section-kicker">01 / SCENARIO CONTROL</div><h2>{ms?'Uji keadaan perkhidmatan':'Explore service conditions'}</h2></div><button className="reset" onClick={()=>setScenario('healthy')}><RotateCcw size={15}/> Reset</button></div><div className="scenarios">{options.map(o=><button key={o.id} onClick={()=>setScenario(o.id)} aria-pressed={scenario===o.id} className={`scenario ${scenario===o.id?'selected':''}`}><span className="scenario-name">{scenario===o.id?<Play size={14} fill="currentColor"/>:<span className="scenario-dot"/>}{o.label}</span><span className="scenario-detail">{o.detail}</span></button>)}</div></section><section className="section"><div className="section-head"><div><div className="section-kicker">02 / SCENARIO REPLAY</div><h2>{ms?'Kesihatan perkhidmatan':'Service health'}</h2></div><span className={`status ${finding.severity}`}>{finding.severity==='healthy'?<CheckCircle2 size={15}/>:<CircleAlert size={15}/>} {finding.severity.toUpperCase()}</span></div><div className="metrics"><div className="metric"><div><Gauge size={18}/> {ms ? 'LATENSI TERKINI' : 'LATEST LATENCY'}</div><strong>{samples.at(-1)?.latency}<small> ms</small></strong><span>Illustrative response time</span></div><div className="metric"><div><Activity size={18}/> ERROR RATE</div><strong>{samples.at(-1)?.errors.toFixed(1)}<small> %</small></strong><span>Failed requests</span></div><div className="metric"><div><Cpu size={18}/> CPU UTILIZATION</div><strong>{samples.at(-1)?.cpu}<small> %</small></strong><span>Compute pressure</span></div></div><div className="plots"><Plot data={samples} field="latency" max={800} label="Latency / ms"/><Plot data={samples} field="errors" max={15} label="Errors / %"/><Plot data={samples} field="cpu" max={100} label="CPU / %"/></div></section>
-    <DiagnosisPanel key={scenario} baseline={{ scenario, result }} ms={ms}/>
-    <footer>ATLAS AI / COMPETITION PROTOTYPE <span>Evidence first. Actions require approval.</span></footer></div></main></div>;
+  const last = samples[samples.length - 1];
+  const primary = storyMetric(scenario);
+  const [metric, setMetric] = useState<Metric>(primary);
+  const [index, setIndex] = useState(samples.length - 1);
+  const cursor = useRef<HTMLInputElement>(null);
+  const phase = result.diagnosis.severity;
+
+  function locate(nextMetric: Metric, nextIndex: number) {
+    setMetric(nextMetric);
+    setIndex(nextIndex);
+    cursor.current?.focus();
+  }
+  function cite(evidence: Evidence) {
+    const position = samples.findIndex(s => s.time === evidence.observedAt && s[evidence.metric] === evidence.value);
+    if (position >= 0) locate(evidence.metric, position);
+  }
+
+  return <div className="replay">
+    <div className="hero">
+      <div><p className="label accent"><i className="index-mark"/>{ms ? 'Analisis insiden' : 'Incident diagnostics'}</p>
+        <h1>{scenarioLabels[scenario][ms ? 1 : 0]}</h1>
+        <p className="window"><Clock3 size={15}/><span className="mono">{samples[0].time} — {last.time}</span><span aria-hidden="true">/</span>
+          {samples.length} {ms ? 'cerapan' : 'observations'}</p>
+      </div>
+      <span className={`severity ${phase}`}><CircleDot size={14}/>{severityLabel(phase, ms)}</span>
+    </div>
+    <div className="metrics" role="group" aria-label={ms ? 'Pilih metrik carta' : 'Choose chart metric'}>
+      {metrics.map(key => {
+        const Icon = metricIcons[key];
+        const label = key === 'latency' ? (ms ? 'Latensi terkini' : 'Latest latency') : metricLabel(key, ms);
+        return <button className="metric" key={key} aria-pressed={metric === key} onClick={() => setMetric(key)}>
+          <span className="metric-name"><Icon size={16}/>{label}<ArrowDownRight size={14}/></span>
+          <span className="metric-data"><strong>{metricValue(key, last[key])}</strong><Sparkline values={samples.map(s => s[key])}/></span>
+        </button>;
+      })}
+    </div>
+    <div className="analysis-grid">
+      <ObservationChart samples={samples} metric={metric} index={index} ms={ms} onIndex={setIndex} cursor={cursor}/>
+      <section className="panel timeline" aria-labelledby="timeline-title">
+        <div className="panel-head"><div><p className="label">{ms ? 'Urutan peristiwa' : 'Event sequence'}</p>
+          <h2 id="timeline-title">{ms ? 'Garis masa insiden' : 'Incident timeline'}</h2></div><ChartNoAxesColumn size={19}/></div>
+        <ol>{timeline(samples, primary).map(event => {
+          const selected = metric === primary && index === event.index;
+          const label = event.kind === 'initial' ? (ms ? 'Cerapan awal' : 'Initial observation')
+            : event.kind === 'crossing' ? (ms ? 'Ambang pertama dicapai' : 'First threshold crossing') : (ms ? 'Cerapan terkini' : 'Latest observation');
+          return <li key={event.kind} className={event.kind}>
+            <button aria-pressed={selected} onClick={() => locate(primary, event.index)}>
+              <time className="mono">{event.sample.time}</time><b>{label}</b>
+              <span>{metricValue(primary, event.sample[primary])} · {severityLabel(event.severity, ms)}</span>
+            </button>
+          </li>;
+        })}</ol>
+        <p className="timeline-foot"><Activity size={15}/>{metricLabel(primary, ms)} · {ms ? 'Ambang' : 'Threshold'} {metricValue(primary, incidentThresholds[primary])}</p>
+      </section>
+    </div>
+    <DiagnosisPanel baseline={{ scenario, result }} ms={ms} onCite={cite}/>
+  </div>;
+}
+
+export default function App() {
+  const [scenario, setScenario] = useState<Scenario>('healthy');
+  const [ms, setMs] = useState(false);
+  useEffect(() => { document.documentElement.lang = ms ? 'ms' : 'en'; }, [ms]);
+  return <>
+    <a className="skip" href="#workspace">{ms ? 'Langkau ke analisis' : 'Skip to diagnostics'}</a>
+    <header className="topbar">
+      <div className="brand"><span className="brand-symbol"><Layers3 size={22}/></span>ATLAS <em>AI</em></div>
+      <div className="breadcrumb">{ms ? 'Ruang kerja' : 'Workspace'}<ChevronRight size={14}/><b>{ms ? 'Diagnostik' : 'Diagnostics'}</b></div>
+      <button className="language" aria-label={ms ? 'EN / BM — Tukar bahasa ke bahasa Inggeris' : 'EN / BM — Switch language to Bahasa Melayu'} onClick={() => setMs(v => !v)}>
+        <Globe2 size={15}/><span lang="en" className={!ms ? 'current' : ''}>EN</span><span aria-hidden="true">/</span><span lang="ms" className={ms ? 'current' : ''}>BM</span>
+      </button>
+    </header>
+    <div className="shell">
+      <aside>
+        <div className="side-head"><p className="label">{ms ? 'Senario' : 'Scenarios'}</p><button className="reset" title={ms ? 'Tetapkan semula' : 'Reset scenario'} aria-label={ms ? 'Tetapkan semula senario' : 'Reset scenario'} onClick={() => setScenario('healthy')}><RotateCcw size={15}/></button></div>
+        <div className="scenarios">{scenarios.map(id => {
+          const Icon = icons[id];
+          return <button key={id} className="scenario" aria-pressed={scenario === id} onClick={() => setScenario(id)}>
+            <Icon size={17}/><span>{scenarioLabels[id][ms ? 1 : 0]}</span>{id === scenario && <Check size={14}/>}
+          </button>;
+        })}</div>
+        <nav aria-label={ms ? 'Bahagian analisis' : 'Diagnostic sections'}>
+          <p className="label">{ms ? 'Dalam senario ini' : 'In this replay'}</p>
+          <a href="#signals"><Activity size={15}/>{ms ? 'Penjelajah isyarat' : 'Signal explorer'}<ArrowUpRight size={14}/></a>
+          <a href="#assessment"><ShieldCheck size={15}/>{ms ? 'Penilaian insiden' : 'Incident assessment'}<ArrowUpRight size={14}/></a>
+        </nav>
+      </aside>
+      <main id="workspace" tabIndex={-1}>
+        <div className="notice"><span className="demo-tag"><i/>{ms ? 'Data simulasi' : 'Simulated data'}</span>
+          <span>{ms ? 'Inferens AI dinyahaktifkan secara lalai.' : 'AI inference is disabled by default.'}</span></div>
+        <Replay key={scenario} scenario={scenario} ms={ms}/>
+      </main>
+    </div>
+  </>;
 }
