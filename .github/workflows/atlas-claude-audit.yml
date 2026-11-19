@@ -1,10 +1,6 @@
 name: ATLAS Claude audit (manual only)
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'docs/CLAUDE_M2_RUN_ONCE.md'
   workflow_dispatch:
     inputs:
       task:
