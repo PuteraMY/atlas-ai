@@ -3,7 +3,9 @@ on:
   push:
     paths:
       - 'src/**'
+      - 'server/**'
       - 'package.json'
+      - 'package-lock.json'
       - 'tsconfig.json'
       - 'vite.config.ts'
       - 'eslint.config.js'
@@ -21,7 +23,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund
       - run: npm run typecheck
       - run: npm run lint
       - run: npm test

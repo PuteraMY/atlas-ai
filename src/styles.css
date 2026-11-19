@@ -2,3 +2,5 @@
 
 /* M2 evidence provenance and approval boundary */
 .evidence-source{display:block;color:#8297ad;font-size:10px;margin-top:5px;overflow-wrap:anywhere}.uncertainty{border-left:2px solid #e7b66b;padding-left:12px}.approval-note{display:flex;align-items:center;gap:8px;color:#82cbb9!important;font-size:11px!important}
+.diagnosis .diagnosis-grid { margin-top: 20px; }
+.diagnosis button:disabled { cursor: wait; opacity: .7; }
