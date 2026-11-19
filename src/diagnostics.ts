@@ -22,7 +22,7 @@ export type Diagnosis = {
 export type DiagnosticResult = {
   diagnosis: Diagnosis;
   evidence: Evidence[];
-  fallbackReason: 'none' | 'invalid-output' | 'missing-data';
+  fallbackReason: 'none' | 'disabled' | 'timeout' | 'provider-error' | 'invalid-output' | 'missing-data';
 };
 
 const metrics = [
@@ -62,11 +62,20 @@ function fallback(samples: Signal[], evidence: Evidence[], reason: DiagnosticRes
   };
 }
 
+/** A disabled provider is an expected operating mode, not a rejected model response. */
+export function ruleDiagnosis(samples: Signal[]): DiagnosticResult {
+  const evidence = snapshot(samples);
+  if (!evidence.length || evidence.some((item) => !Number.isFinite(item.value))) {
+    return fallback([], [], 'missing-data');
+  }
+  return fallback(samples, evidence, 'disabled');
+}
+
 /** Reject untrusted model text unless every evidence reference and output field is valid. */
 export function validateDiagnosis(samples: Signal[], candidate: unknown): DiagnosticResult {
   const evidence = snapshot(samples);
   if (!evidence.length || evidence.some((item) => !Number.isFinite(item.value))) {
-    return fallback(samples, evidence, 'missing-data');
+    return fallback([], [], 'missing-data');
   }
   if (typeof candidate !== 'object' || candidate === null || Array.isArray(candidate)) {
     return fallback(samples, evidence, 'invalid-output');
