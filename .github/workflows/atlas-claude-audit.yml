@@ -1,6 +1,10 @@
 name: ATLAS Claude audit (manual only)
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/CLAUDE_M2_RUN_ONCE.md'
   workflow_dispatch:
     inputs:
       task:
@@ -62,7 +66,7 @@ jobs:
           echo "OPENCODE_CONFIG=$RUNNER_TEMP/opencode.json" >> "$GITHUB_ENV"
       - name: Claude focused read-only review
         env:
-          USER_TASK: ${{ inputs.task }}
+          USER_TASK: ${{ inputs.task || 'Design M2 evidence-grounded AI reasoning for ATLAS: typed diagnosis schema, injection-resistant prompt, strict output validation, 12 adversarial deterministic evaluations, safe fallback and Astra handoff. Use supplied source only. No tools, no code edits. Under 900 words.' }}
         shell: bash
         run: |
           set -o pipefail
