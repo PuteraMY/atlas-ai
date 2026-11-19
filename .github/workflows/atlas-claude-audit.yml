@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       task:
-        description: "Read-only ATLAS architecture or competition review question"
+        description: "One small read-only question (no GitHub issue URLs)"
         required: true
         type: string
 
@@ -18,7 +18,7 @@ concurrency:
 jobs:
   audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
     env:
       CLASSAI_API_KEY: ${{ secrets.CLASSAI_API_KEY }}
       CI: "true"
@@ -27,6 +27,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Verify secret
+        shell: bash
         run: |
           if [[ -z "$CLASSAI_API_KEY" ]]; then
             echo "::error::Add CLASSAI_API_KEY in this repository's Actions secrets."
@@ -59,17 +60,25 @@ jobs:
           }
           EOF
           echo "OPENCODE_CONFIG=$RUNNER_TEMP/opencode.json" >> "$GITHUB_ENV"
-      - name: Claude read-only review
+      - name: Claude focused read-only review
         env:
           USER_TASK: ${{ inputs.task }}
         shell: bash
         run: |
           set -o pipefail
           {
-            printf '%s\n' 'Read AGENTS.md and docs/PRODUCT_BRIEF.md. Review only.'
-            printf '%s\n' 'Use read-only inspection tools. Do not edit files, execute shell commands, push, merge, deploy or spend cloud resources.'
-            printf '%s\n' 'Distinguish implemented functionality from plans and assumptions.'
-            printf '\nReview request:\n%s\n' "$USER_TASK"
+            printf '%s\n' 'You are producing a concise read-only architecture note.'
+            printf '%s\n' 'Use ONLY the source excerpts below. Do not call tools, spawn subagents, access external directories, browse private GitHub issues, or modify files.'
+            printf '%s\n' 'Keep your answer below 900 words. Label recommendations separately from verified implementation.'
+            printf '%s\n' 'If the question needs missing information, state what is missing rather than browsing.'
+            printf '\nTASK:\n%s\n' "$USER_TASK"
+            for f in docs/PRODUCT_BRIEF.md docs/M1_IMPLEMENTATION.md src/engine.ts; do
+              if [[ -f "$f" ]]; then
+                printf '\n--- SOURCE: %s ---\n' "$f"
+                head -c 6500 "$f"
+                printf '\n'
+              fi
+            done
           } > "$RUNNER_TEMP/atlas-prompt.txt"
           opencode run --agent plan --model classai/claude-opus-5.5 "$(cat "$RUNNER_TEMP/atlas-prompt.txt")" 2>&1 | tee "$RUNNER_TEMP/atlas-audit.log"
       - name: Upload audit log
