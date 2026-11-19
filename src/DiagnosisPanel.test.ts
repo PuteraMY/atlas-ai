@@ -13,7 +13,7 @@ const errors = assessScenario({ scenario: 'errors' });
 const healthy = assessScenario({ scenario: 'healthy' });
 
 async function show(baseline: DiagnosisResponse, ms = false) {
-  await act(() => root.render(createElement(DiagnosisPanel, { baseline, ms, key: baseline.scenario })));
+  await act(() => root.render(createElement(DiagnosisPanel, { baseline, ms, onCite: vi.fn(), key: baseline.scenario })));
 }
 
 function click() {
@@ -73,6 +73,10 @@ describe('incident assessment interactions', () => {
     await click();
     expect(status()).toContain('AI selected a read-only check');
     expect(container.textContent).toContain(selected.result.diagnosis.nextStep);
+    await show(errors, true);
+    expect(status()).toContain('AI memilih semakan');
+    expect(container.textContent).toContain('kod status');
+    await show(errors);
     await click();
     expect(status()).toContain('AI output failed validation');
     expect(container.textContent).toContain(errors.result.diagnosis.nextStep);
@@ -102,7 +106,7 @@ describe('incident assessment interactions', () => {
     await show(healthy);
     await click();
     await act(() => vi.advanceTimersByTimeAsync(5000));
-    expect(status()).toContain('Server check failed');
+    expect(status()).toContain('Server check timed out');
     expect(container.querySelector('button')?.disabled).toBe(false);
   });
 });

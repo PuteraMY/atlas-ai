@@ -21,3 +21,9 @@ M3A adds a same-origin Node handler to Vite development and local build preview.
 The server exposes an optional adapter interface for selecting a read-only investigation check from a canonical snapshot. Its only accepted output is a known check ID and a single matching evidence ID whose metric exceeds the corresponding M1 threshold (inclusive). The application owns all displayed text. The existing M2 validator binds the diagnosis to the snapshot and preserves deterministic severity and approval. Both server and client validate this selection. Errors, invalid output or a two-second adapter deadline return the rule result. Only automated tests inject an adapter. The shipped route has no provider configured.
 
 A live provider still requires an approved integration, a scoped prompt, authorization, quotas and spend controls. The existing M2 candidate validator alone cannot establish whether arbitrary prose follows from a cited metric.
+
+## ADR-005 — Link the replay cursor to canonical evidence
+
+The client derives timeline events from the selected scenario's samples, using the same inclusive thresholds and severity precedence as the diagnostic engine. Historical replay points are observations. The M2 diagnosis continues to cite its latest snapshot. The selected chart point can change without changing that diagnosis.
+
+A citation resolves against the active fixture by metric, observation time and value. Changing scenarios remounts the replay, resets its selection and cancels a pending M3A confirmation. A native range control, a text readout and an observation table expose the same data to touch, keyboard and screen-reader users. The local font and SVG chart need no remote requests. Translations apply to application-owned findings and validated investigation choices in the presentation layer. The diagnostic wire contract remains canonical.
