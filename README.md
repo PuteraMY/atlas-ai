@@ -3,7 +3,7 @@ ATLAS AI — An autonomous cloud intelligence platform for infrastructure monito
 
 ## Run the M3A demo locally
 
-Use Node 22 or later. Run `npm install` and `npm run dev`. Select a synthetic scenario and choose **Check on server** under **Incident assessment**. The local finding appears immediately. A successful request confirms the rule-based assessment and its cited evidence. If the request fails, the dashboard keeps the local assessment and offers a retry.
+Use Node 22 or later. Run `npm ci` and `npm run dev`. Select a synthetic scenario and choose **Check on server** under **Incident assessment**. The local finding appears immediately. A successful request confirms the rule-based assessment and its cited evidence. If the request fails, the dashboard keeps the local assessment and offers a retry.
 
 For a built-client check, run `npm run build` followed by `npx vite preview`. Both local servers handle `POST /api/diagnose` with an `application/json` body such as `{"scenario":"latency"}`. Allowed scenarios are `healthy`, `latency`, `errors` and `saturation`. The response contains the scenario and M2 diagnostic result including source, observation time, citations, uncertainty and approval requirement. Invalid JSON or fields return 400, unsupported methods 405, oversized bodies 413 and incompatible media types 415.
 
