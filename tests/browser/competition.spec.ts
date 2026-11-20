@@ -1,0 +1,60 @@
+import { expect, test } from '@playwright/test';
+
+test('rejects a mismatched server reply and preserves the cited observation through retry', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Error surge', exact: true }).click();
+  const citation = page.getByRole('button', { name: /synthetic:errors:09:55/ });
+  await citation.click();
+  const cursor = page.getByRole('slider');
+  const value = '09:55 · 11.8% · Threshold 5%';
+  await expect(cursor).toHaveAttribute('aria-valuetext', value);
+  await page.route('**/api/diagnose', async route => {
+    // Both scenarios use the same timestamp and IDs. Different values must be rejected.
+    const reply = await route.fetch({ postData: { scenario: 'healthy' } });
+    const body = await reply.json();
+    await route.fulfill({ json: { ...body, scenario: 'errors' } });
+  }, { times: 1 });
+  await page.getByRole('button', { name: 'Check on server' }).click();
+  await expect(page.getByRole('status')).toContainText('Server check failed');
+  await expect(cursor).toHaveAttribute('aria-valuetext', value);
+  await expect(citation).toContainText('11.8%');
+  await page.getByRole('button', { name: 'Retry server check' }).click();
+  await expect(page.getByRole('status')).toContainText('AI inference is disabled');
+  await expect(cursor).toHaveAttribute('aria-valuetext', value);
+});
+
+test.describe('narrow mobile rehearsal', () => {
+  test.use({ viewport: { width: 320, height: 740 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
+  test('keeps keyboard evidence usable offline and translates an in-flight deadline', async ({ page, context }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'CPU saturation', exact: true }).tap();
+    await page.route('**/api/diagnose', () => {}, { times: 1 });
+    await page.getByRole('button', { name: 'Check on server' }).tap();
+    await expect(page.getByRole('status')).toContainText('Checking evidence');
+    await page.getByRole('button', { name: 'Switch language to Bahasa Melayu' }).tap();
+    await expect(page.getByRole('status')).toContainText('Menyemak bukti');
+    await expect(page.getByRole('status')).toContainText('Masa semakan pelayan tamat', { timeout: 8500 });
+    await context.setOffline(true);
+    await page.getByRole('button', { name: 'Cuba semula' }).tap();
+    await expect(page.getByRole('status')).toContainText('Semakan pelayan gagal');
+    const summary = page.getByText('Jadual cerapan', { exact: true });
+    await summary.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('table').getByRole('row')).toHaveCount(13);
+    await page.getByRole('button', { name: /synthetic:cpu:09:55/ }).focus();
+    await page.keyboard.press('Enter');
+    const cursor = page.getByRole('slider', { name: 'Pilih cerapan carta' });
+    await expect(cursor).toBeFocused();
+    await expect(cursor).toHaveAttribute('aria-valuetext', '09:55 · 99% · Ambang 85%');
+    await page.keyboard.press('Home');
+    await expect(cursor).toHaveValue('0');
+    await expect(page.locator('.replay')).toHaveCSS('animation-name', 'none');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await context.setOffline(false);
+    await page.getByRole('button', { name: 'Cuba semula' }).tap();
+    await expect(page.getByRole('status')).toContainText('Inferens AI dinyahaktifkan');
+    await page.getByRole('button', { name: /Tukar bahasa ke bahasa Inggeris/ }).tap();
+    await expect(page.getByRole('status')).toContainText('Server confirmed');
+    await expect(page.getByRole('slider')).toHaveValue('0');
+  });
+});

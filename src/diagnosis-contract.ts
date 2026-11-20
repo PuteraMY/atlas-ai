@@ -1,5 +1,5 @@
 import { ruleDiagnosis, validateDiagnosis, type DiagnosticResult } from './diagnostics';
-import { generateTelemetry, incidentThresholds, scenarios, type Scenario } from './engine';
+import { generateTelemetry, incidentThresholds, scenarios, type Scenario, type Signal } from './engine';
 
 export const diagnosisPath = '/api/diagnose';
 export type DiagnosisRequest = { scenario: Scenario };
@@ -9,7 +9,8 @@ const checks = {
   'inspect-workload': { metric: 'cpu', text: 'Compare workload changes with CPU utilization in this window.' },
 } as const;
 type Selection = { check: keyof typeof checks; evidenceId: string };
-export type DiagnosisResponse = DiagnosisRequest & { result: DiagnosticResult; selection?: Selection };
+export type Assessment = { result: DiagnosticResult; selection?: Selection };
+export type DiagnosisResponse = DiagnosisRequest & Assessment;
 export type DiagnosisError = { error: 'method' | 'media-type' | 'too-large' | 'invalid-request' };
 
 export function isDiagnosisRequest(value: unknown): value is DiagnosisRequest {
@@ -23,22 +24,27 @@ export function assessScenario({ scenario }: DiagnosisRequest): DiagnosisRespons
 }
 
 // Model output selects a read-only check. Only application-owned text reaches the UI.
-export function applySelection(baseline: DiagnosisResponse, candidate: unknown): DiagnosisResponse | undefined {
+export function selectInvestigation(samples: Signal[], baseline: DiagnosticResult, candidate: unknown): Assessment | undefined {
   if (typeof candidate !== 'object' || candidate === null || Object.keys(candidate).length !== 2
     || !Object.hasOwn(candidate, 'check') || !('check' in candidate) || typeof candidate.check !== 'string' || !Object.hasOwn(checks, candidate.check)
     || !Object.hasOwn(candidate, 'evidenceId') || !('evidenceId' in candidate) || typeof candidate.evidenceId !== 'string') return;
   const check = candidate.check as keyof typeof checks;
   const { metric, text } = checks[check];
-  const evidence = baseline.result.evidence.find(item => item.id === candidate.evidenceId);
+  const evidence = baseline.evidence.find(item => item.id === candidate.evidenceId);
   if (!evidence || evidence.metric !== metric || evidence.value < incidentThresholds[metric]) return;
-  const result = validateDiagnosis(generateTelemetry(baseline.scenario), {
-    ...baseline.result.diagnosis,
+  const result = validateDiagnosis(samples, {
+    ...baseline.diagnosis,
     mode: 'model-assisted',
     nextStep: text,
   });
   if (result.diagnosis.mode === 'model-assisted') {
-    return { scenario: baseline.scenario, selection: { check, evidenceId: evidence.id }, result };
+    return { selection: { check, evidenceId: evidence.id }, result };
   }
+}
+
+export function applySelection(baseline: DiagnosisResponse, candidate: unknown): DiagnosisResponse | undefined {
+  const selected = selectInvestigation(generateTelemetry(baseline.scenario), baseline.result, candidate);
+  if (selected) return { scenario: baseline.scenario, ...selected };
 }
 
 export function fallbackResponse(baseline: DiagnosisResponse, reason: 'timeout' | 'provider-error' | 'invalid-output'): DiagnosisResponse {

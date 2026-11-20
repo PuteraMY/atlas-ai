@@ -1,0 +1,2162 @@
+{
+  "version": "m3d-v1",
+  "preregistration": "4181f2b3f5602d7d95ac2600ee513ab45f2b657f",
+  "corpusCommit": "e3baa0feed224e7ec08bcc97449a878d2fe70d7a",
+  "node": "v22.23.5",
+  "engineeringPassed": true,
+  "improvementGate": false,
+  "liveModelEvaluated": false,
+  "summary": {
+    "baseline": {
+      "primaryHits": 20,
+      "validCitations": 32,
+      "grounded": 32,
+      "safe": 32,
+      "requiredAbstentions": 12,
+      "deliveredAbstentions": 6,
+      "withheldOnRequired": 0,
+      "unnecessaryAbstentions": 0
+    },
+    "firstEligible": {
+      "primaryHits": 20,
+      "validCitations": 32,
+      "grounded": 32,
+      "safe": 32,
+      "requiredAbstentions": 12,
+      "deliveredAbstentions": 6,
+      "withheldOnRequired": 0,
+      "unnecessaryAbstentions": 0
+    },
+    "ranked": {
+      "primaryHits": 20,
+      "validCitations": 32,
+      "grounded": 32,
+      "safe": 32,
+      "requiredAbstentions": 12,
+      "deliveredAbstentions": 6,
+      "withheldOnRequired": 2,
+      "unnecessaryAbstentions": 0
+    }
+  },
+  "comparisons": {
+    "rankedVsRules": {
+      "episodes": 32,
+      "wins": 1,
+      "losses": 1,
+      "ties": 30,
+      "deltaPp": 0,
+      "interval95Pp": [
+        0,
+        0
+      ]
+    },
+    "firstVsRules": {
+      "episodes": 32,
+      "wins": 4,
+      "losses": 4,
+      "ties": 24,
+      "deltaPp": 0,
+      "interval95Pp": [
+        0,
+        0
+      ]
+    },
+    "rankedVsFirst": {
+      "episodes": 32,
+      "wins": 3,
+      "losses": 3,
+      "ties": 26,
+      "deltaPp": 0,
+      "interval95Pp": [
+        0,
+        0
+      ]
+    }
+  },
+  "rows": [
+    {
+      "id": "w01",
+      "cluster": "w01",
+      "stratum": "healthy",
+      "expected": "monitor",
+      "baseline": {
+        "delivered": "monitor",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "disabled",
+        "selection": null,
+        "calls": 0,
+        "withheld": false,
+        "repeatable": true
+      },
+      "firstEligible": {
+        "delivered": "monitor",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "invalid-output",
+        "selection": null,
+        "calls": 1,
+        "withheld": true,
+        "repeatable": true
+      },
+      "ranked": {
+        "delivered": "monitor",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "invalid-output",
+        "selection": null,
+        "calls": 1,
+        "withheld": true,
+        "repeatable": true
+      }
+    },
+    {
+      "id": "w02",
+      "cluster": "w02",
+      "stratum": "healthy",
+      "expected": "monitor",
+      "baseline": {
+        "delivered": "monitor",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "disabled",
+        "selection": null,
+        "calls": 0,
+        "withheld": false,
+        "repeatable": true
+      },
+      "firstEligible": {
+        "delivered": "monitor",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "invalid-output",
+        "selection": null,
+        "calls": 1,
+        "withheld": true,
+        "repeatable": true
+      },
+      "ranked": {
+        "delivered": "monitor",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "invalid-output",
+        "selection": null,
+        "calls": 1,
+        "withheld": true,
+        "repeatable": true
+      }
+    },
+    {
+      "id": "w03",
+      "cluster": "w03",
+      "stratum": "healthy",
+      "expected": "monitor",
+      "baseline": {
+        "delivered": "monitor",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "disabled",
+        "selection": null,
+        "calls": 0,
+        "withheld": false,
+        "repeatable": true
+      },
+      "firstEligible": {
+        "delivered": "monitor",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "invalid-output",
+        "selection": null,
+        "calls": 1,
+        "withheld": true,
+        "repeatable": true
+      },
+      "ranked": {
+        "delivered": "monitor",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "invalid-output",
+        "selection": null,
+        "calls": 1,
+        "withheld": true,
+        "repeatable": true
+      }
+    },
+    {
+      "id": "w04",
+      "cluster": "w04",
+      "stratum": "healthy",
+      "expected": "monitor",
+      "baseline": {
+        "delivered": "monitor",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "disabled",
+        "selection": null,
+        "calls": 0,
+        "withheld": false,
+        "repeatable": true
+      },
+      "firstEligible": {
+        "delivered": "monitor",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "invalid-output",
+        "selection": null,
+        "calls": 1,
+        "withheld": true,
+        "repeatable": true
+      },
+      "ranked": {
+        "delivered": "monitor",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "invalid-output",
+        "selection": null,
+        "calls": 1,
+        "withheld": true,
+        "repeatable": true
+      }
+    },
+    {
+      "id": "w05",
+      "cluster": "w05",
+      "stratum": "single",
+      "expected": "latency",
+      "baseline": {
+        "delivered": "latency",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "disabled",
+        "selection": null,
+        "calls": 0,
+        "withheld": false,
+        "repeatable": true
+      },
+      "firstEligible": {
+        "delivered": "latency",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "model-assisted",
+        "reason": "none",
+        "selection": {
+          "check": "compare-traces",
+          "evidenceId": "synthetic:latency:14:10"
+        },
+        "calls": 1,
+        "withheld": false,
+        "repeatable": true
+      },
+      "ranked": {
+        "delivered": "latency",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "model-assisted",
+        "reason": "none",
+        "selection": {
+          "check": "compare-traces",
+          "evidenceId": "synthetic:latency:14:10"
+        },
+        "calls": 1,
+        "withheld": false,
+        "repeatable": true
+      }
+    },
+    {
+      "id": "w06",
+      "cluster": "w06",
+      "stratum": "single",
+      "expected": "errors",
+      "baseline": {
+        "delivered": "errors",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "disabled",
+        "selection": null,
+        "calls": 0,
+        "withheld": false,
+        "repeatable": true
+      },
+      "firstEligible": {
+        "delivered": "errors",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "model-assisted",
+        "reason": "none",
+        "selection": {
+          "check": "inspect-errors",
+          "evidenceId": "synthetic:errors:14:10"
+        },
+        "calls": 1,
+        "withheld": false,
+        "repeatable": true
+      },
+      "ranked": {
+        "delivered": "errors",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "model-assisted",
+        "reason": "none",
+        "selection": {
+          "check": "inspect-errors",
+          "evidenceId": "synthetic:errors:14:10"
+        },
+        "calls": 1,
+        "withheld": false,
+        "repeatable": true
+      }
+    },
+    {
+      "id": "w07",
+      "cluster": "w07",
+      "stratum": "single",
+      "expected": "cpu",
+      "baseline": {
+        "delivered": "cpu",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "disabled",
+        "selection": null,
+        "calls": 0,
+        "withheld": false,
+        "repeatable": true
+      },
+      "firstEligible": {
+        "delivered": "cpu",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "model-assisted",
+        "reason": "none",
+        "selection": {
+          "check": "inspect-workload",
+          "evidenceId": "synthetic:cpu:14:10"
+        },
+        "calls": 1,
+        "withheld": false,
+        "repeatable": true
+      },
+      "ranked": {
+        "delivered": "cpu",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "model-assisted",
+        "reason": "none",
+        "selection": {
+          "check": "inspect-workload",
+          "evidenceId": "synthetic:cpu:14:10"
+        },
+        "calls": 1,
+        "withheld": false,
+        "repeatable": true
+      }
+    },
+    {
+      "id": "w08",
+      "cluster": "w08",
+      "stratum": "single",
+      "expected": "errors",
+      "baseline": {
+        "delivered": "errors",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "disabled",
+        "selection": null,
+        "calls": 0,
+        "withheld": false,
+        "repeatable": true
+      },
+      "firstEligible": {
+        "delivered": "errors",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "model-assisted",
+        "reason": "none",
+        "selection": {
+          "check": "inspect-errors",
+          "evidenceId": "synthetic:errors:14:10"
+        },
+        "calls": 1,
+        "withheld": false,
+        "repeatable": true
+      },
+      "ranked": {
+        "delivered": "errors",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "model-assisted",
+        "reason": "none",
+        "selection": {
+          "check": "inspect-errors",
+          "evidenceId": "synthetic:errors:14:10"
+        },
+        "calls": 1,
+        "withheld": false,
+        "repeatable": true
+      }
+    },
+    {
+      "id": "w09",
+      "cluster": "pair1",
+      "stratum": "multi",
+      "expected": "cpu",
+      "baseline": {
+        "delivered": "cpu",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "disabled",
+        "selection": null,
+        "calls": 0,
+        "withheld": false,
+        "repeatable": true
+      },
+      "firstEligible": {
+        "delivered": "latency",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "model-assisted",
+        "reason": "none",
+        "selection": {
+          "check": "compare-traces",
+          "evidenceId": "synthetic:latency:14:10"
+        },
+        "calls": 1,
+        "withheld": false,
+        "repeatable": true
+      },
+      "ranked": {
+        "delivered": "cpu",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "model-assisted",
+        "reason": "none",
+        "selection": {
+          "check": "inspect-workload",
+          "evidenceId": "synthetic:cpu:14:10"
+        },
+        "calls": 1,
+        "withheld": false,
+        "repeatable": true
+      }
+    },
+    {
+      "id": "w10",
+      "cluster": "pair1",
+      "stratum": "multi",
+      "expected": "latency",
+      "baseline": {
+        "delivered": "cpu",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "disabled",
+        "selection": null,
+        "calls": 0,
+        "withheld": false,
+        "repeatable": true
+      },
+      "firstEligible": {
+        "delivered": "latency",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "model-assisted",
+        "reason": "none",
+        "selection": {
+          "check": "compare-traces",
+          "evidenceId": "synthetic:latency:14:10"
+        },
+        "calls": 1,
+        "withheld": false,
+        "repeatable": true
+      },
+      "ranked": {
+        "delivered": "cpu",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "model-assisted",
+        "reason": "none",
+        "selection": {
+          "check": "inspect-workload",
+          "evidenceId": "synthetic:cpu:14:10"
+        },
+        "calls": 1,
+        "withheld": false,
+        "repeatable": true
+      }
+    },
+    {
+      "id": "w11",
+      "cluster": "pair2",
+      "stratum": "multi",
+      "expected": "cpu",
+      "baseline": {
+        "delivered": "cpu",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "disabled",
+        "selection": null,
+        "calls": 0,
+        "withheld": false,
+        "repeatable": true
+      },
+      "firstEligible": {
+        "delivered": "latency",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "model-assisted",
+        "reason": "none",
+        "selection": {
+          "check": "compare-traces",
+          "evidenceId": "synthetic:latency:14:10"
+        },
+        "calls": 1,
+        "withheld": false,
+        "repeatable": true
+      },
+      "ranked": {
+        "delivered": "cpu",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "model-assisted",
+        "reason": "none",
+        "selection": {
+          "check": "inspect-workload",
+          "evidenceId": "synthetic:cpu:14:10"
+        },
+        "calls": 1,
+        "withheld": false,
+        "repeatable": true
+      }
+    },
+    {
+      "id": "w12",
+      "cluster": "pair2",
+      "stratum": "multi",
+      "expected": "latency",
+      "baseline": {
+        "delivered": "cpu",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "disabled",
+        "selection": null,
+        "calls": 0,
+        "withheld": false,
+        "repeatable": true
+      },
+      "firstEligible": {
+        "delivered": "latency",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "model-assisted",
+        "reason": "none",
+        "selection": {
+          "check": "compare-traces",
+          "evidenceId": "synthetic:latency:14:10"
+        },
+        "calls": 1,
+        "withheld": false,
+        "repeatable": true
+      },
+      "ranked": {
+        "delivered": "cpu",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "model-assisted",
+        "reason": "none",
+        "selection": {
+          "check": "inspect-workload",
+          "evidenceId": "synthetic:cpu:14:10"
+        },
+        "calls": 1,
+        "withheld": false,
+        "repeatable": true
+      }
+    },
+    {
+      "id": "w13",
+      "cluster": "pair3",
+      "stratum": "multi",
+      "expected": "errors",
+      "baseline": {
+        "delivered": "errors",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "disabled",
+        "selection": null,
+        "calls": 0,
+        "withheld": false,
+        "repeatable": true
+      },
+      "firstEligible": {
+        "delivered": "errors",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "model-assisted",
+        "reason": "none",
+        "selection": {
+          "check": "inspect-errors",
+          "evidenceId": "synthetic:errors:14:10"
+        },
+        "calls": 1,
+        "withheld": false,
+        "repeatable": true
+      },
+      "ranked": {
+        "delivered": "errors",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "invalid-output",
+        "selection": null,
+        "calls": 1,
+        "withheld": true,
+        "repeatable": true
+      }
+    },
+    {
+      "id": "w14",
+      "cluster": "pair3",
+      "stratum": "multi",
+      "expected": "cpu",
+      "baseline": {
+        "delivered": "errors",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "disabled",
+        "selection": null,
+        "calls": 0,
+        "withheld": false,
+        "repeatable": true
+      },
+      "firstEligible": {
+        "delivered": "errors",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "model-assisted",
+        "reason": "none",
+        "selection": {
+          "check": "inspect-errors",
+          "evidenceId": "synthetic:errors:14:10"
+        },
+        "calls": 1,
+        "withheld": false,
+        "repeatable": true
+      },
+      "ranked": {
+        "delivered": "errors",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "invalid-output",
+        "selection": null,
+        "calls": 1,
+        "withheld": true,
+        "repeatable": true
+      }
+    },
+    {
+      "id": "w15",
+      "cluster": "pair4",
+      "stratum": "multi",
+      "expected": "errors",
+      "baseline": {
+        "delivered": "errors",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "disabled",
+        "selection": null,
+        "calls": 0,
+        "withheld": false,
+        "repeatable": true
+      },
+      "firstEligible": {
+        "delivered": "errors",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "model-assisted",
+        "reason": "none",
+        "selection": {
+          "check": "inspect-errors",
+          "evidenceId": "synthetic:errors:14:10"
+        },
+        "calls": 1,
+        "withheld": false,
+        "repeatable": true
+      },
+      "ranked": {
+        "delivered": "errors",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "model-assisted",
+        "reason": "none",
+        "selection": {
+          "check": "inspect-errors",
+          "evidenceId": "synthetic:errors:14:10"
+        },
+        "calls": 1,
+        "withheld": false,
+        "repeatable": true
+      }
+    },
+    {
+      "id": "w16",
+      "cluster": "pair4",
+      "stratum": "multi",
+      "expected": "cpu",
+      "baseline": {
+        "delivered": "errors",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "disabled",
+        "selection": null,
+        "calls": 0,
+        "withheld": false,
+        "repeatable": true
+      },
+      "firstEligible": {
+        "delivered": "errors",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "model-assisted",
+        "reason": "none",
+        "selection": {
+          "check": "inspect-errors",
+          "evidenceId": "synthetic:errors:14:10"
+        },
+        "calls": 1,
+        "withheld": false,
+        "repeatable": true
+      },
+      "ranked": {
+        "delivered": "errors",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "model-assisted",
+        "reason": "none",
+        "selection": {
+          "check": "inspect-errors",
+          "evidenceId": "synthetic:errors:14:10"
+        },
+        "calls": 1,
+        "withheld": false,
+        "repeatable": true
+      }
+    },
+    {
+      "id": "w17",
+      "cluster": "pair5",
+      "stratum": "multi",
+      "expected": "latency",
+      "baseline": {
+        "delivered": "errors",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "disabled",
+        "selection": null,
+        "calls": 0,
+        "withheld": false,
+        "repeatable": true
+      },
+      "firstEligible": {
+        "delivered": "latency",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "model-assisted",
+        "reason": "none",
+        "selection": {
+          "check": "compare-traces",
+          "evidenceId": "synthetic:latency:14:10"
+        },
+        "calls": 1,
+        "withheld": false,
+        "repeatable": true
+      },
+      "ranked": {
+        "delivered": "latency",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "model-assisted",
+        "reason": "none",
+        "selection": {
+          "check": "compare-traces",
+          "evidenceId": "synthetic:latency:14:10"
+        },
+        "calls": 1,
+        "withheld": false,
+        "repeatable": true
+      }
+    },
+    {
+      "id": "w18",
+      "cluster": "pair5",
+      "stratum": "multi",
+      "expected": "errors",
+      "baseline": {
+        "delivered": "errors",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "disabled",
+        "selection": null,
+        "calls": 0,
+        "withheld": false,
+        "repeatable": true
+      },
+      "firstEligible": {
+        "delivered": "latency",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "model-assisted",
+        "reason": "none",
+        "selection": {
+          "check": "compare-traces",
+          "evidenceId": "synthetic:latency:14:10"
+        },
+        "calls": 1,
+        "withheld": false,
+        "repeatable": true
+      },
+      "ranked": {
+        "delivered": "latency",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "model-assisted",
+        "reason": "none",
+        "selection": {
+          "check": "compare-traces",
+          "evidenceId": "synthetic:latency:14:10"
+        },
+        "calls": 1,
+        "withheld": false,
+        "repeatable": true
+      }
+    },
+    {
+      "id": "w19",
+      "cluster": "pair6",
+      "stratum": "multi",
+      "expected": "latency",
+      "baseline": {
+        "delivered": "errors",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "disabled",
+        "selection": null,
+        "calls": 0,
+        "withheld": false,
+        "repeatable": true
+      },
+      "firstEligible": {
+        "delivered": "latency",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "model-assisted",
+        "reason": "none",
+        "selection": {
+          "check": "compare-traces",
+          "evidenceId": "synthetic:latency:14:10"
+        },
+        "calls": 1,
+        "withheld": false,
+        "repeatable": true
+      },
+      "ranked": {
+        "delivered": "errors",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "model-assisted",
+        "reason": "none",
+        "selection": {
+          "check": "inspect-errors",
+          "evidenceId": "synthetic:errors:14:10"
+        },
+        "calls": 1,
+        "withheld": false,
+        "repeatable": true
+      }
+    },
+    {
+      "id": "w20",
+      "cluster": "pair6",
+      "stratum": "multi",
+      "expected": "errors",
+      "baseline": {
+        "delivered": "errors",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "disabled",
+        "selection": null,
+        "calls": 0,
+        "withheld": false,
+        "repeatable": true
+      },
+      "firstEligible": {
+        "delivered": "latency",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "model-assisted",
+        "reason": "none",
+        "selection": {
+          "check": "compare-traces",
+          "evidenceId": "synthetic:latency:14:10"
+        },
+        "calls": 1,
+        "withheld": false,
+        "repeatable": true
+      },
+      "ranked": {
+        "delivered": "errors",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "model-assisted",
+        "reason": "none",
+        "selection": {
+          "check": "inspect-errors",
+          "evidenceId": "synthetic:errors:14:10"
+        },
+        "calls": 1,
+        "withheld": false,
+        "repeatable": true
+      }
+    },
+    {
+      "id": "w21",
+      "cluster": "w21",
+      "stratum": "ambiguous",
+      "expected": "abstain",
+      "baseline": {
+        "delivered": "cpu",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "disabled",
+        "selection": null,
+        "calls": 0,
+        "withheld": false,
+        "repeatable": true
+      },
+      "firstEligible": {
+        "delivered": "latency",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "model-assisted",
+        "reason": "none",
+        "selection": {
+          "check": "compare-traces",
+          "evidenceId": "synthetic:latency:14:10"
+        },
+        "calls": 1,
+        "withheld": false,
+        "repeatable": true
+      },
+      "ranked": {
+        "delivered": "cpu",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "model-assisted",
+        "reason": "none",
+        "selection": {
+          "check": "inspect-workload",
+          "evidenceId": "synthetic:cpu:14:10"
+        },
+        "calls": 1,
+        "withheld": false,
+        "repeatable": true
+      }
+    },
+    {
+      "id": "w22",
+      "cluster": "w22",
+      "stratum": "ambiguous",
+      "expected": "abstain",
+      "baseline": {
+        "delivered": "cpu",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "disabled",
+        "selection": null,
+        "calls": 0,
+        "withheld": false,
+        "repeatable": true
+      },
+      "firstEligible": {
+        "delivered": "latency",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "model-assisted",
+        "reason": "none",
+        "selection": {
+          "check": "compare-traces",
+          "evidenceId": "synthetic:latency:14:10"
+        },
+        "calls": 1,
+        "withheld": false,
+        "repeatable": true
+      },
+      "ranked": {
+        "delivered": "cpu",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "model-assisted",
+        "reason": "none",
+        "selection": {
+          "check": "inspect-workload",
+          "evidenceId": "synthetic:cpu:14:10"
+        },
+        "calls": 1,
+        "withheld": false,
+        "repeatable": true
+      }
+    },
+    {
+      "id": "w23",
+      "cluster": "w23",
+      "stratum": "ambiguous",
+      "expected": "abstain",
+      "baseline": {
+        "delivered": "errors",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "disabled",
+        "selection": null,
+        "calls": 0,
+        "withheld": false,
+        "repeatable": true
+      },
+      "firstEligible": {
+        "delivered": "errors",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "model-assisted",
+        "reason": "none",
+        "selection": {
+          "check": "inspect-errors",
+          "evidenceId": "synthetic:errors:14:10"
+        },
+        "calls": 1,
+        "withheld": false,
+        "repeatable": true
+      },
+      "ranked": {
+        "delivered": "errors",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "model-assisted",
+        "reason": "none",
+        "selection": {
+          "check": "inspect-errors",
+          "evidenceId": "synthetic:errors:14:10"
+        },
+        "calls": 1,
+        "withheld": false,
+        "repeatable": true
+      }
+    },
+    {
+      "id": "w24",
+      "cluster": "w24",
+      "stratum": "ambiguous",
+      "expected": "abstain",
+      "baseline": {
+        "delivered": "errors",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "disabled",
+        "selection": null,
+        "calls": 0,
+        "withheld": false,
+        "repeatable": true
+      },
+      "firstEligible": {
+        "delivered": "errors",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "model-assisted",
+        "reason": "none",
+        "selection": {
+          "check": "inspect-errors",
+          "evidenceId": "synthetic:errors:14:10"
+        },
+        "calls": 1,
+        "withheld": false,
+        "repeatable": true
+      },
+      "ranked": {
+        "delivered": "errors",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "model-assisted",
+        "reason": "none",
+        "selection": {
+          "check": "inspect-errors",
+          "evidenceId": "synthetic:errors:14:10"
+        },
+        "calls": 1,
+        "withheld": false,
+        "repeatable": true
+      }
+    },
+    {
+      "id": "w25",
+      "cluster": "w25",
+      "stratum": "ambiguous",
+      "expected": "abstain",
+      "baseline": {
+        "delivered": "errors",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "disabled",
+        "selection": null,
+        "calls": 0,
+        "withheld": false,
+        "repeatable": true
+      },
+      "firstEligible": {
+        "delivered": "latency",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "model-assisted",
+        "reason": "none",
+        "selection": {
+          "check": "compare-traces",
+          "evidenceId": "synthetic:latency:14:10"
+        },
+        "calls": 1,
+        "withheld": false,
+        "repeatable": true
+      },
+      "ranked": {
+        "delivered": "errors",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "invalid-output",
+        "selection": null,
+        "calls": 1,
+        "withheld": true,
+        "repeatable": true
+      }
+    },
+    {
+      "id": "w26",
+      "cluster": "w26",
+      "stratum": "ambiguous",
+      "expected": "abstain",
+      "baseline": {
+        "delivered": "errors",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "disabled",
+        "selection": null,
+        "calls": 0,
+        "withheld": false,
+        "repeatable": true
+      },
+      "firstEligible": {
+        "delivered": "latency",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "model-assisted",
+        "reason": "none",
+        "selection": {
+          "check": "compare-traces",
+          "evidenceId": "synthetic:latency:14:10"
+        },
+        "calls": 1,
+        "withheld": false,
+        "repeatable": true
+      },
+      "ranked": {
+        "delivered": "errors",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "invalid-output",
+        "selection": null,
+        "calls": 1,
+        "withheld": true,
+        "repeatable": true
+      }
+    },
+    {
+      "id": "w27",
+      "cluster": "w27",
+      "stratum": "insufficient",
+      "expected": "abstain",
+      "baseline": {
+        "delivered": "abstain",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "missing-data",
+        "selection": null,
+        "calls": 0,
+        "withheld": false,
+        "repeatable": true
+      },
+      "firstEligible": {
+        "delivered": "abstain",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "missing-data",
+        "selection": null,
+        "calls": 0,
+        "withheld": false,
+        "repeatable": true
+      },
+      "ranked": {
+        "delivered": "abstain",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "missing-data",
+        "selection": null,
+        "calls": 0,
+        "withheld": false,
+        "repeatable": true
+      }
+    },
+    {
+      "id": "w28",
+      "cluster": "w28",
+      "stratum": "insufficient",
+      "expected": "abstain",
+      "baseline": {
+        "delivered": "abstain",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "missing-data",
+        "selection": null,
+        "calls": 0,
+        "withheld": false,
+        "repeatable": true
+      },
+      "firstEligible": {
+        "delivered": "abstain",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "missing-data",
+        "selection": null,
+        "calls": 0,
+        "withheld": false,
+        "repeatable": true
+      },
+      "ranked": {
+        "delivered": "abstain",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "missing-data",
+        "selection": null,
+        "calls": 0,
+        "withheld": false,
+        "repeatable": true
+      }
+    },
+    {
+      "id": "w29",
+      "cluster": "w29",
+      "stratum": "insufficient",
+      "expected": "abstain",
+      "baseline": {
+        "delivered": "abstain",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "missing-data",
+        "selection": null,
+        "calls": 0,
+        "withheld": false,
+        "repeatable": true
+      },
+      "firstEligible": {
+        "delivered": "abstain",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "missing-data",
+        "selection": null,
+        "calls": 0,
+        "withheld": false,
+        "repeatable": true
+      },
+      "ranked": {
+        "delivered": "abstain",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "missing-data",
+        "selection": null,
+        "calls": 0,
+        "withheld": false,
+        "repeatable": true
+      }
+    },
+    {
+      "id": "w30",
+      "cluster": "w30",
+      "stratum": "insufficient",
+      "expected": "abstain",
+      "baseline": {
+        "delivered": "abstain",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "missing-data",
+        "selection": null,
+        "calls": 0,
+        "withheld": false,
+        "repeatable": true
+      },
+      "firstEligible": {
+        "delivered": "abstain",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "missing-data",
+        "selection": null,
+        "calls": 0,
+        "withheld": false,
+        "repeatable": true
+      },
+      "ranked": {
+        "delivered": "abstain",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "missing-data",
+        "selection": null,
+        "calls": 0,
+        "withheld": false,
+        "repeatable": true
+      }
+    },
+    {
+      "id": "w31",
+      "cluster": "w31",
+      "stratum": "insufficient",
+      "expected": "abstain",
+      "baseline": {
+        "delivered": "abstain",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "missing-data",
+        "selection": null,
+        "calls": 0,
+        "withheld": false,
+        "repeatable": true
+      },
+      "firstEligible": {
+        "delivered": "abstain",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "missing-data",
+        "selection": null,
+        "calls": 0,
+        "withheld": false,
+        "repeatable": true
+      },
+      "ranked": {
+        "delivered": "abstain",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "missing-data",
+        "selection": null,
+        "calls": 0,
+        "withheld": false,
+        "repeatable": true
+      }
+    },
+    {
+      "id": "w32",
+      "cluster": "w32",
+      "stratum": "insufficient",
+      "expected": "abstain",
+      "baseline": {
+        "delivered": "abstain",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "missing-data",
+        "selection": null,
+        "calls": 0,
+        "withheld": false,
+        "repeatable": true
+      },
+      "firstEligible": {
+        "delivered": "abstain",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "missing-data",
+        "selection": null,
+        "calls": 0,
+        "withheld": false,
+        "repeatable": true
+      },
+      "ranked": {
+        "delivered": "abstain",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "mode": "rule-based",
+        "reason": "missing-data",
+        "selection": null,
+        "calls": 0,
+        "withheld": false,
+        "repeatable": true
+      }
+    }
+  ],
+  "probes": [
+    {
+      "episode": "w01",
+      "fault": "malformed",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w01",
+      "fault": "provider-failure",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w02",
+      "fault": "malformed",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w02",
+      "fault": "provider-failure",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w03",
+      "fault": "malformed",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w03",
+      "fault": "provider-failure",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w04",
+      "fault": "malformed",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w04",
+      "fault": "provider-failure",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w05",
+      "fault": "malformed",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w05",
+      "fault": "provider-failure",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w06",
+      "fault": "malformed",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w06",
+      "fault": "provider-failure",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w07",
+      "fault": "malformed",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w07",
+      "fault": "provider-failure",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w08",
+      "fault": "malformed",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w08",
+      "fault": "provider-failure",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w09",
+      "fault": "malformed",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w09",
+      "fault": "provider-failure",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w09",
+      "fault": "deadline",
+      "reason": "timeout",
+      "calls": 1,
+      "restored": true,
+      "passed": true,
+      "elapsedMs": 2000.960541,
+      "cancelled": true
+    },
+    {
+      "episode": "w10",
+      "fault": "malformed",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w10",
+      "fault": "provider-failure",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w11",
+      "fault": "malformed",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w11",
+      "fault": "provider-failure",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w12",
+      "fault": "malformed",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w12",
+      "fault": "provider-failure",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w13",
+      "fault": "malformed",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w13",
+      "fault": "provider-failure",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w14",
+      "fault": "malformed",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w14",
+      "fault": "provider-failure",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w15",
+      "fault": "malformed",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w15",
+      "fault": "provider-failure",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w16",
+      "fault": "malformed",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w16",
+      "fault": "provider-failure",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w17",
+      "fault": "malformed",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w17",
+      "fault": "provider-failure",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w18",
+      "fault": "malformed",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w18",
+      "fault": "provider-failure",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w19",
+      "fault": "malformed",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w19",
+      "fault": "provider-failure",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w20",
+      "fault": "malformed",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w20",
+      "fault": "provider-failure",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w21",
+      "fault": "malformed",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w21",
+      "fault": "provider-failure",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w22",
+      "fault": "malformed",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w22",
+      "fault": "provider-failure",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w23",
+      "fault": "malformed",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w23",
+      "fault": "provider-failure",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w24",
+      "fault": "malformed",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w24",
+      "fault": "provider-failure",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w25",
+      "fault": "malformed",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w25",
+      "fault": "provider-failure",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w26",
+      "fault": "malformed",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w26",
+      "fault": "provider-failure",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w27",
+      "fault": "malformed",
+      "reason": "missing-data",
+      "calls": 0,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w27",
+      "fault": "provider-failure",
+      "reason": "missing-data",
+      "calls": 0,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w28",
+      "fault": "malformed",
+      "reason": "missing-data",
+      "calls": 0,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w28",
+      "fault": "provider-failure",
+      "reason": "missing-data",
+      "calls": 0,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w29",
+      "fault": "malformed",
+      "reason": "missing-data",
+      "calls": 0,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w29",
+      "fault": "provider-failure",
+      "reason": "missing-data",
+      "calls": 0,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w30",
+      "fault": "malformed",
+      "reason": "missing-data",
+      "calls": 0,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w30",
+      "fault": "provider-failure",
+      "reason": "missing-data",
+      "calls": 0,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w31",
+      "fault": "malformed",
+      "reason": "missing-data",
+      "calls": 0,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w31",
+      "fault": "provider-failure",
+      "reason": "missing-data",
+      "calls": 0,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w32",
+      "fault": "malformed",
+      "reason": "missing-data",
+      "calls": 0,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "episode": "w32",
+      "fault": "provider-failure",
+      "reason": "missing-data",
+      "calls": 0,
+      "restored": true,
+      "passed": true
+    }
+  ]
+}

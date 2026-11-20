@@ -1,0 +1,45 @@
+export type Pair = { stratum: string; cluster: string; control: boolean; treatment: boolean };
+const draws = 10000;
+
+function seededRandom(seed: number) {
+  return () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+export function pairedDifference(pairs: Pair[]) {
+  if (!pairs.length) throw new Error('Missing paired observations');
+  const strata = new Map<string, Map<string, number[]>>();
+  let wins = 0, losses = 0;
+  for (const row of pairs) {
+    const delta = Number(row.treatment) - Number(row.control);
+    if (delta > 0) wins++;
+    if (delta < 0) losses++;
+    const clusters = strata.get(row.stratum) ?? new Map<string, number[]>();
+    const cluster = clusters.get(row.cluster) ?? [];
+    cluster.push(delta);
+    clusters.set(row.cluster, cluster);
+    strata.set(row.stratum, clusters);
+  }
+  const groups = [...strata.values()].map(clusters => {
+    const members = [...clusters.values()];
+    if (new Set(members.map(cluster => cluster.length)).size !== 1) throw new Error('Unequal cluster sizes within stratum');
+    return members.map(cluster => cluster.reduce((sum, d) => sum + d, 0));
+  });
+  const random = seededRandom(20261120);
+  const replicates = Array.from({ length: draws }, () => {
+    let total = 0;
+    for (const group of groups) {
+      for (let i = 0; i < group.length; i++) total += group[Math.floor(random() * group.length)];
+    }
+    return 100 * total / pairs.length;
+  }).sort((a, b) => a - b);
+  return {
+    episodes: pairs.length, wins, losses, ties: pairs.length - wins - losses,
+    deltaPp: 100 * (wins - losses) / pairs.length,
+    interval95Pp: [replicates[Math.ceil(draws * 0.025) - 1], replicates[Math.ceil(draws * 0.975) - 1]],
+  };
+}
