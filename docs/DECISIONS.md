@@ -73,3 +73,9 @@ Retain M2 in the demo. The operator budgets, label rubric and designed counterfa
 The offline M3J experiment uses receiver uncertainty to determine packet visibility, a synthetic control-plane ledger to identify source epochs and cadence segments, and calibration plus drift to bound observation time. Verify telemetry when a required end cannot be certified across those bounds. Only observations in the active epoch and segment can support the observed breach order. Fingerprint the earlier selector before constructing new cases so the comparison continues to exercise the merged implementation.
 
 Keep M2 in the competition route. The positive synthetic result justifies validation of clock assumptions and control-plane provenance before any product proposal. [M3J measurements and limits](evaluation/M3J.md)
+
+## ADR-014 — Reconstruct calibration and restart authority at decision time
+
+In the offline M3K experiment, distinguish when a control record took effect from when the receiver could first rely on it. Resolve each required source's calibration and restart chains as of the replay cutoff. A missing parent, fork, revocation or uncertain boundary requests telemetry verification. Bind numeric citations to the packet, active calibration and restart, so later revisions cannot rewrite an earlier decision.
+
+M2 serves the competition demo. The experiment assumes a single fixture-attested registry and a declared uncertainty bound. Production consideration requires independently reviewed trust and cost assumptions and a way to detect missing registry events. [M3K study](evaluation/M3K.md)

@@ -89,6 +89,15 @@ jobs:
         with:
           name: clock-trust-v1
           path: ${{ runner.temp }}/clock-trust.json
+      - name: Evaluate calibration and restart provenance offline
+        id: provenance
+        run: npm run --silent --offline evaluate:provenance > "$RUNNER_TEMP/provenance.json"
+      - name: Retain provenance outcomes and recovery measurements
+        if: "!cancelled() && (steps.provenance.outcome == 'success' || steps.provenance.outcome == 'failure')"
+        uses: actions/upload-artifact@v4
+        with:
+          name: calibration-provenance-v1
+          path: ${{ runner.temp }}/provenance.json
       # The Playwright webServer builds the production client before starting its local Node preview.
       - name: Exercise the competition demo in the runner's Chrome
         run: |

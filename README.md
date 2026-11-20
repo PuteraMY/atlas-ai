@@ -30,3 +30,5 @@ Run `npm run --silent --offline evaluate:freshness` to reproduce M3H's paired co
 Run `npm run --silent --offline evaluate:sources` for M3I's paired study of independent metric clocks, packet arrival order and calendar boundaries. [Measurements, compatibility limits and reproduction](docs/evaluation/M3I.md)
 
 Run `npm run --silent --offline evaluate:clock-trust` to compare frozen M3I with clock- and restart-aware policies on 32 new matched pairs. [Clock trust, decision costs and reproduction](docs/evaluation/M3J.md)
+
+Run `npm run --silent --offline evaluate:provenance` to replay M3K's frozen pairs around delayed calibrations, restarts, supersessions and revocations. The report links each M3K numeric citation to the control records available at its decision time. [Results, gates and reproduction](docs/evaluation/M3K.md)

@@ -1,0 +1,5 @@
+# M3K synthetic holdout v1
+
+A separate AI author constructed the episodes from the registered protocol using seed 27027. The author supplied the inputs and designer labels. A second AI reviewer received the protocols and raw inputs and independently assigned primary and degraded labels without the designer labels, implementation or scores. Both agreed on all 64 primary and degraded labels. Each of eight strata contains four matched pairs. Scientific uncertainty is estimated across pairs within strata.
+
+The JSON files in this directory are the frozen source of truth. Input rows exclude grading labels and cluster identifiers. The loader checks all three byte digests before scoring. The registered [protocol](../../../docs/evaluation/M3K-PROTOCOL-v1.md) describes the decision-time and cost assumptions. An [independent human review request](https://github.com/PuteraMY/atlas-ai/issues/27#issuecomment-7051029124) was open at freeze. No independent human response had been received. Thresholds, costs and conclusions remain provisional.
