@@ -32,10 +32,17 @@ export async function assessWindow(samples: Signal[], adapter: HistoryAdapter,
   }
   try {
     const deadline = new Promise<never>((_, reject) => {
-      timer = setTimeout(() => {
+      function onDeadline() {
+        const remaining = expiresAt - performance.now();
+        if (remaining > 0) {
+          // A timer wake-up can precede its monotonic deadline on the runner.
+          timer = setTimeout(onDeadline, Math.ceil(remaining));
+          return;
+        }
         controller.abort();
         reject(new Error('History assessment deadline'));
-      }, 2000);
+      }
+      timer = setTimeout(onDeadline, 2000);
     });
     const raw = await Promise.race([adapter(history, controller.signal), deadline]);
     if (expired()) return fallback('timeout');
