@@ -115,6 +115,26 @@ describe('delivered decisions and independent validation', () => {
     expect(await failing).toEqual({ mode: 'fallback', reason: 'provider-error', baseline: original });
   });
 
+  it('rearms an early timer callback until the monotonic deadline is reached', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    const now = vi.spyOn(performance, 'now').mockReturnValue(0);
+    try {
+      const samples = episode('h13').samples;
+      const aborted = vi.fn();
+      const pending = assessHistory(samples, (_, signal) => new Promise(() => signal.addEventListener('abort', aborted)));
+      now.mockReturnValue(1998.9);
+      await vi.advanceTimersByTimeAsync(2000);
+      expect(aborted).not.toHaveBeenCalled();
+      now.mockReturnValue(2000);
+      await vi.advanceTimersByTimeAsync(2);
+      expect(aborted).toHaveBeenCalledOnce();
+      expect(await pending).toEqual({ mode: 'fallback', reason: 'timeout', baseline: ruleDiagnosis(samples) });
+    } finally {
+      now.mockRestore();
+      vi.useRealTimers();
+    }
+  });
+
   it('restores exact M2 on a deadline even if the adapter settles in its abort listener', async () => {
     vi.useFakeTimers();
     try {

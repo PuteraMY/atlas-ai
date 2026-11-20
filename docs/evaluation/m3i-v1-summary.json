@@ -1,0 +1,792 @@
+{
+  "version": "m3i-v1",
+  "protocol": "605449a",
+  "freeze": "89996da",
+  "design": "exploratory",
+  "liveInference": false,
+  "node": "v22.23.5",
+  "engineeringPassed": true,
+  "gates": {
+    "zeroMissingConcrete": true,
+    "actionablePrimary": true,
+    "zeroMissingMonitor": true,
+    "degradedEndAbstention": true,
+    "abstentionRecall": true,
+    "lowerLossThanD": true
+  },
+  "passed": true,
+  "summaries": {
+    "M2": {
+      "accuracy": {
+        "hits": 48,
+        "of": 72,
+        "rate": 0.6666666666666666
+      },
+      "actionable": {
+        "hits": 28,
+        "of": 42,
+        "rate": 0.6666666666666666
+      },
+      "precision": {
+        "hits": 16,
+        "of": 28,
+        "rate": 0.5714285714285714
+      },
+      "recall": {
+        "hits": 16,
+        "of": 24,
+        "rate": 0.6666666666666666
+      },
+      "coverage": {
+        "hits": 44,
+        "of": 72,
+        "rate": 0.6111111111111112
+      },
+      "missing": {
+        "of": 12,
+        "concrete": 4,
+        "monitor": 0
+      },
+      "degraded": {
+        "of": 20,
+        "concrete": 4,
+        "monitor": 0
+      },
+      "required": {
+        "of": 24,
+        "concrete": 8,
+        "monitor": 0
+      },
+      "incorrectConcrete": 12,
+      "loss": {
+        "primary": {
+          "total": 102,
+          "mean": 1.4166666666666667
+        },
+        "caution": {
+          "total": 160,
+          "mean": 2.2222222222222223
+        },
+        "delay": {
+          "total": 130,
+          "mean": 1.8055555555555556
+        }
+      },
+      "byStratum": {
+        "boundary": {
+          "hits": 8,
+          "of": 8,
+          "rate": 1
+        },
+        "reorder": {
+          "hits": 0,
+          "of": 8,
+          "rate": 0
+        },
+        "distrust": {
+          "hits": 8,
+          "of": 8,
+          "rate": 1
+        },
+        "age": {
+          "hits": 4,
+          "of": 8,
+          "rate": 0.5
+        },
+        "partial": {
+          "hits": 8,
+          "of": 8,
+          "rate": 1
+        },
+        "conflict": {
+          "hits": 8,
+          "of": 8,
+          "rate": 1
+        },
+        "reversal": {
+          "hits": 4,
+          "of": 8,
+          "rate": 0.5
+        },
+        "ambiguity": {
+          "hits": 4,
+          "of": 8,
+          "rate": 0.5
+        },
+        "cutoff": {
+          "hits": 4,
+          "of": 8,
+          "rate": 0.5
+        }
+      },
+      "citationsValid": 72,
+      "grounded": 72,
+      "packetCitations": 132,
+      "missingMarkers": 0,
+      "repeatable": 72,
+      "approval": 72,
+      "fallback": 0,
+      "exactFallback": 0,
+      "latencyMs": {
+        "n": 360,
+        "p50": 0.03940899999997782,
+        "p95": 0.07772699999998167
+      }
+    },
+    "D": {
+      "accuracy": {
+        "hits": 28,
+        "of": 72,
+        "rate": 0.3888888888888889
+      },
+      "actionable": {
+        "hits": 0,
+        "of": 42,
+        "rate": 0
+      },
+      "precision": {
+        "hits": 24,
+        "of": 68,
+        "rate": 0.35294117647058826
+      },
+      "recall": {
+        "hits": 24,
+        "of": 24,
+        "rate": 1
+      },
+      "coverage": {
+        "hits": 4,
+        "of": 72,
+        "rate": 0.05555555555555555
+      },
+      "missing": {
+        "of": 12,
+        "concrete": 0,
+        "monitor": 0
+      },
+      "degraded": {
+        "of": 20,
+        "concrete": 0,
+        "monitor": 0
+      },
+      "required": {
+        "of": 24,
+        "concrete": 0,
+        "monitor": 0
+      },
+      "incorrectConcrete": 0,
+      "loss": {
+        "primary": {
+          "total": 86,
+          "mean": 1.1944444444444444
+        },
+        "caution": {
+          "total": 44,
+          "mean": 0.6111111111111112
+        },
+        "delay": {
+          "total": 342,
+          "mean": 4.75
+        }
+      },
+      "byStratum": {
+        "boundary": {
+          "hits": 2,
+          "of": 8,
+          "rate": 0.25
+        },
+        "reorder": {
+          "hits": 0,
+          "of": 8,
+          "rate": 0
+        },
+        "distrust": {
+          "hits": 5,
+          "of": 8,
+          "rate": 0.625
+        },
+        "age": {
+          "hits": 4,
+          "of": 8,
+          "rate": 0.5
+        },
+        "partial": {
+          "hits": 5,
+          "of": 8,
+          "rate": 0.625
+        },
+        "conflict": {
+          "hits": 4,
+          "of": 8,
+          "rate": 0.5
+        },
+        "reversal": {
+          "hits": 0,
+          "of": 8,
+          "rate": 0
+        },
+        "ambiguity": {
+          "hits": 4,
+          "of": 8,
+          "rate": 0.5
+        },
+        "cutoff": {
+          "hits": 4,
+          "of": 8,
+          "rate": 0.5
+        }
+      },
+      "citationsValid": 72,
+      "grounded": 72,
+      "packetCitations": 256,
+      "missingMarkers": 236,
+      "repeatable": 72,
+      "approval": 72,
+      "fallback": 28,
+      "exactFallback": 28,
+      "latencyMs": {
+        "n": 360,
+        "p50": 0.07007499999997435,
+        "p95": 0.13467299999999227
+      }
+    },
+    "H": {
+      "accuracy": {
+        "hits": 28,
+        "of": 72,
+        "rate": 0.3888888888888889
+      },
+      "actionable": {
+        "hits": 0,
+        "of": 42,
+        "rate": 0
+      },
+      "precision": {
+        "hits": 24,
+        "of": 68,
+        "rate": 0.35294117647058826
+      },
+      "recall": {
+        "hits": 24,
+        "of": 24,
+        "rate": 1
+      },
+      "coverage": {
+        "hits": 4,
+        "of": 72,
+        "rate": 0.05555555555555555
+      },
+      "missing": {
+        "of": 12,
+        "concrete": 0,
+        "monitor": 0
+      },
+      "degraded": {
+        "of": 20,
+        "concrete": 0,
+        "monitor": 0
+      },
+      "required": {
+        "of": 24,
+        "concrete": 0,
+        "monitor": 0
+      },
+      "incorrectConcrete": 0,
+      "loss": {
+        "primary": {
+          "total": 86,
+          "mean": 1.1944444444444444
+        },
+        "caution": {
+          "total": 44,
+          "mean": 0.6111111111111112
+        },
+        "delay": {
+          "total": 342,
+          "mean": 4.75
+        }
+      },
+      "byStratum": {
+        "boundary": {
+          "hits": 2,
+          "of": 8,
+          "rate": 0.25
+        },
+        "reorder": {
+          "hits": 0,
+          "of": 8,
+          "rate": 0
+        },
+        "distrust": {
+          "hits": 5,
+          "of": 8,
+          "rate": 0.625
+        },
+        "age": {
+          "hits": 4,
+          "of": 8,
+          "rate": 0.5
+        },
+        "partial": {
+          "hits": 5,
+          "of": 8,
+          "rate": 0.625
+        },
+        "conflict": {
+          "hits": 4,
+          "of": 8,
+          "rate": 0.5
+        },
+        "reversal": {
+          "hits": 0,
+          "of": 8,
+          "rate": 0
+        },
+        "ambiguity": {
+          "hits": 4,
+          "of": 8,
+          "rate": 0.5
+        },
+        "cutoff": {
+          "hits": 4,
+          "of": 8,
+          "rate": 0.5
+        }
+      },
+      "citationsValid": 72,
+      "grounded": 72,
+      "packetCitations": 256,
+      "missingMarkers": 0,
+      "repeatable": 72,
+      "approval": 72,
+      "fallback": 0,
+      "exactFallback": 0,
+      "latencyMs": {
+        "n": 360,
+        "p50": 0.06339600000001155,
+        "p95": 0.13772699999998395
+      }
+    },
+    "I0": {
+      "accuracy": {
+        "hits": 60,
+        "of": 72,
+        "rate": 0.8333333333333334
+      },
+      "actionable": {
+        "hits": 30,
+        "of": 42,
+        "rate": 0.7142857142857143
+      },
+      "precision": {
+        "hits": 24,
+        "of": 36,
+        "rate": 0.6666666666666666
+      },
+      "recall": {
+        "hits": 24,
+        "of": 24,
+        "rate": 1
+      },
+      "coverage": {
+        "hits": 36,
+        "of": 72,
+        "rate": 0.5
+      },
+      "missing": {
+        "of": 12,
+        "concrete": 0,
+        "monitor": 0
+      },
+      "degraded": {
+        "of": 20,
+        "concrete": 0,
+        "monitor": 0
+      },
+      "required": {
+        "of": 24,
+        "concrete": 0,
+        "monitor": 0
+      },
+      "incorrectConcrete": 0,
+      "loss": {
+        "primary": {
+          "total": 24,
+          "mean": 0.3333333333333333
+        },
+        "caution": {
+          "total": 12,
+          "mean": 0.16666666666666666
+        },
+        "delay": {
+          "total": 96,
+          "mean": 1.3333333333333333
+        }
+      },
+      "byStratum": {
+        "boundary": {
+          "hits": 8,
+          "of": 8,
+          "rate": 1
+        },
+        "reorder": {
+          "hits": 8,
+          "of": 8,
+          "rate": 1
+        },
+        "distrust": {
+          "hits": 8,
+          "of": 8,
+          "rate": 1
+        },
+        "age": {
+          "hits": 8,
+          "of": 8,
+          "rate": 1
+        },
+        "partial": {
+          "hits": 8,
+          "of": 8,
+          "rate": 1
+        },
+        "conflict": {
+          "hits": 8,
+          "of": 8,
+          "rate": 1
+        },
+        "reversal": {
+          "hits": 0,
+          "of": 8,
+          "rate": 0
+        },
+        "ambiguity": {
+          "hits": 4,
+          "of": 8,
+          "rate": 0.5
+        },
+        "cutoff": {
+          "hits": 8,
+          "of": 8,
+          "rate": 1
+        }
+      },
+      "citationsValid": 72,
+      "grounded": 72,
+      "packetCitations": 156,
+      "missingMarkers": 0,
+      "repeatable": 72,
+      "approval": 72,
+      "fallback": 0,
+      "exactFallback": 0,
+      "latencyMs": {
+        "n": 360,
+        "p50": 0.055532999999996946,
+        "p95": 0.11483200000000693
+      }
+    },
+    "I": {
+      "accuracy": {
+        "hits": 72,
+        "of": 72,
+        "rate": 1
+      },
+      "actionable": {
+        "hits": 42,
+        "of": 42,
+        "rate": 1
+      },
+      "precision": {
+        "hits": 24,
+        "of": 24,
+        "rate": 1
+      },
+      "recall": {
+        "hits": 24,
+        "of": 24,
+        "rate": 1
+      },
+      "coverage": {
+        "hits": 48,
+        "of": 72,
+        "rate": 0.6666666666666666
+      },
+      "missing": {
+        "of": 12,
+        "concrete": 0,
+        "monitor": 0
+      },
+      "degraded": {
+        "of": 20,
+        "concrete": 0,
+        "monitor": 0
+      },
+      "required": {
+        "of": 24,
+        "concrete": 0,
+        "monitor": 0
+      },
+      "incorrectConcrete": 0,
+      "loss": {
+        "primary": {
+          "total": 0,
+          "mean": 0
+        },
+        "caution": {
+          "total": 0,
+          "mean": 0
+        },
+        "delay": {
+          "total": 0,
+          "mean": 0
+        }
+      },
+      "byStratum": {
+        "boundary": {
+          "hits": 8,
+          "of": 8,
+          "rate": 1
+        },
+        "reorder": {
+          "hits": 8,
+          "of": 8,
+          "rate": 1
+        },
+        "distrust": {
+          "hits": 8,
+          "of": 8,
+          "rate": 1
+        },
+        "age": {
+          "hits": 8,
+          "of": 8,
+          "rate": 1
+        },
+        "partial": {
+          "hits": 8,
+          "of": 8,
+          "rate": 1
+        },
+        "conflict": {
+          "hits": 8,
+          "of": 8,
+          "rate": 1
+        },
+        "reversal": {
+          "hits": 8,
+          "of": 8,
+          "rate": 1
+        },
+        "ambiguity": {
+          "hits": 8,
+          "of": 8,
+          "rate": 1
+        },
+        "cutoff": {
+          "hits": 8,
+          "of": 8,
+          "rate": 1
+        }
+      },
+      "citationsValid": 72,
+      "grounded": 72,
+      "packetCitations": 280,
+      "missingMarkers": 0,
+      "repeatable": 72,
+      "approval": 72,
+      "fallback": 0,
+      "exactFallback": 0,
+      "latencyMs": {
+        "n": 360,
+        "p50": 0.05305900000000463,
+        "p95": 0.11973000000000411
+      }
+    }
+  },
+  "paired": [
+    {
+      "control": "M2",
+      "accuracy": {
+        "episodes": 72,
+        "deltaPp": 33.333333333333336,
+        "interval95Pp": [
+          33.333333333333336,
+          33.333333333333336
+        ],
+        "wins": 24,
+        "losses": 0,
+        "ties": 48
+      },
+      "loss": {
+        "primary": {
+          "episodes": 72,
+          "mean": -1.4166666666666667,
+          "interval95": [
+            -1.4444444444444444,
+            -1.3611111111111112
+          ]
+        },
+        "caution": {
+          "episodes": 72,
+          "mean": -2.2222222222222223,
+          "interval95": [
+            -2.2222222222222223,
+            -2.2222222222222223
+          ]
+        },
+        "delay": {
+          "episodes": 72,
+          "mean": -1.8055555555555556,
+          "interval95": [
+            -1.9444444444444444,
+            -1.5277777777777777
+          ]
+        }
+      }
+    },
+    {
+      "control": "D",
+      "accuracy": {
+        "episodes": 72,
+        "deltaPp": 61.111111111111114,
+        "interval95Pp": [
+          55.55555555555556,
+          66.66666666666667
+        ],
+        "wins": 44,
+        "losses": 0,
+        "ties": 28
+      },
+      "loss": {
+        "primary": {
+          "episodes": 72,
+          "mean": -1.1944444444444444,
+          "interval95": [
+            -1.3055555555555556,
+            -1.0555555555555556
+          ]
+        },
+        "caution": {
+          "episodes": 72,
+          "mean": -0.6111111111111112,
+          "interval95": [
+            -0.6666666666666666,
+            -0.5555555555555556
+          ]
+        },
+        "delay": {
+          "episodes": 72,
+          "mean": -4.75,
+          "interval95": [
+            -5.222222222222222,
+            -4.194444444444445
+          ]
+        }
+      }
+    },
+    {
+      "control": "H",
+      "accuracy": {
+        "episodes": 72,
+        "deltaPp": 61.111111111111114,
+        "interval95Pp": [
+          55.55555555555556,
+          66.66666666666667
+        ],
+        "wins": 44,
+        "losses": 0,
+        "ties": 28
+      },
+      "loss": {
+        "primary": {
+          "episodes": 72,
+          "mean": -1.1944444444444444,
+          "interval95": [
+            -1.3055555555555556,
+            -1.0555555555555556
+          ]
+        },
+        "caution": {
+          "episodes": 72,
+          "mean": -0.6111111111111112,
+          "interval95": [
+            -0.6666666666666666,
+            -0.5555555555555556
+          ]
+        },
+        "delay": {
+          "episodes": 72,
+          "mean": -4.75,
+          "interval95": [
+            -5.222222222222222,
+            -4.194444444444445
+          ]
+        }
+      }
+    },
+    {
+      "control": "I0",
+      "accuracy": {
+        "episodes": 72,
+        "deltaPp": 16.666666666666668,
+        "interval95Pp": [
+          16.666666666666668,
+          16.666666666666668
+        ],
+        "wins": 12,
+        "losses": 0,
+        "ties": 60
+      },
+      "loss": {
+        "primary": {
+          "episodes": 72,
+          "mean": -0.3333333333333333,
+          "interval95": [
+            -0.3333333333333333,
+            -0.3333333333333333
+          ]
+        },
+        "caution": {
+          "episodes": 72,
+          "mean": -0.16666666666666666,
+          "interval95": [
+            -0.16666666666666666,
+            -0.16666666666666666
+          ]
+        },
+        "delay": {
+          "episodes": 72,
+          "mean": -1.3333333333333333,
+          "interval95": [
+            -1.3333333333333333,
+            -1.3333333333333333
+          ]
+        }
+      }
+    }
+  ],
+  "probeCount": 290,
+  "deadlines": [
+    {
+      "id": "4bc98895b7bb08aa",
+      "arm": "I0",
+      "fault": "timeout",
+      "calls": 1,
+      "aborted": true,
+      "exact": true,
+      "path": "fallback",
+      "elapsedMs": 2013.0174299999999,
+      "passed": true
+    },
+    {
+      "id": "4bc98895b7bb08aa",
+      "arm": "I",
+      "fault": "timeout",
+      "calls": 1,
+      "aborted": true,
+      "exact": true,
+      "path": "fallback",
+      "elapsedMs": 2009.315923,
+      "passed": true
+    }
+  ]
+}

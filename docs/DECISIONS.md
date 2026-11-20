@@ -61,3 +61,9 @@ Retain M2 for the demo. The history-aware arm reduced expected synthetic loss bu
 Give the offline experiment a trusted synthetic schedule independent of observation arrival. Classify the frame at the replay decision time and retain missing-slot information even when the last observation is stale. A degraded end bypasses the selector entirely. Eligible observations use the bounded history dispatch, and selection failures deliver an explicit request to verify telemetry. The paired strict-cadence arm measures the effect of allowing irregular intervals.
 
 Keep M2 in the application. The new contract was evaluated on a deliberately balanced synthetic corpus using provisional shared-frame assumptions. A product contract needs independently reviewed freshness budgets for the actual sources and metrics. [M3H study](evaluation/M3H.md)
+
+## ADR-012 — Use a replay cutoff and a separate expected slot for each required source
+
+M3I evaluates three independently sampled synthetic streams. The receiver clock determines which packets exist at decision time. Validated UTC observation times establish the latest value and observed breach order. A source-specific skew window expresses uncertainty in that order. The experiment verifies telemetry on an untrusted, conflicting, stale or missing required end. The packet selector and compatibility bridge are used only by the offline runner.
+
+Retain M2 in the demo. The operator budgets, label rubric and designed counterfactual population need independent external validation before changing a product decision. [Source-clock study](evaluation/M3I.md)
