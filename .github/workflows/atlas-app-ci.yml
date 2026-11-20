@@ -71,6 +71,15 @@ jobs:
         with:
           name: freshness-v1
           path: ${{ runner.temp }}/freshness.json
+      - name: Evaluate per-source clocks offline
+        id: sources
+        run: npm run --silent --offline evaluate:sources > "$RUNNER_TEMP/sources.json"
+      - name: Retain source-clock outcomes and fault measurements
+        if: "!cancelled() && (steps.sources.outcome == 'success' || steps.sources.outcome == 'failure')"
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-freshness-v1
+          path: ${{ runner.temp }}/sources.json
       # The Playwright webServer builds the production client before starting its local Node preview.
       - name: Exercise the competition demo in the runner's Chrome
         run: |
