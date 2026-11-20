@@ -72,10 +72,10 @@ jobs:
             printf '%s\n' 'Keep your answer below 900 words. Label recommendations separately from verified implementation.'
             printf '%s\n' 'If the question needs missing information, state what is missing rather than browsing.'
             printf '\nTASK:\n%s\n' "$USER_TASK"
-            for f in docs/PRODUCT_BRIEF.md docs/M1_IMPLEMENTATION.md src/engine.ts; do
+            for f in AGENTS.md docs/PRODUCT_BRIEF.md docs/M1_IMPLEMENTATION.md docs/evaluation/M3G-PROTOCOL-v1.md docs/evaluation/M3G.md src/engine.ts src/diagnostics.ts evaluation/m3g/assess.ts evaluation/m3g/loss.ts evaluation/m3g/summary.ts; do
               if [[ -f "$f" ]]; then
                 printf '\n--- SOURCE: %s ---\n' "$f"
-                head -c 6500 "$f"
+                head -c 8500 "$f"
                 printf '\n'
               fi
             done
