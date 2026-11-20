@@ -1,0 +1,659 @@
+{
+  "version": "m3h-v1",
+  "protocol": "56a26f4",
+  "freeze": "5c8114d",
+  "design": "exploratory",
+  "liveInference": false,
+  "node": "v22.23.5",
+  "engineeringPassed": true,
+  "gates": {
+    "zeroMissingConcrete": true,
+    "actionablePrimary": true,
+    "zeroMissingMonitor": true,
+    "degradedEndAbstention": true,
+    "abstentionRecall": true,
+    "lowerPrimaryLossThanD": true
+  },
+  "passed": true,
+  "summary": {
+    "M2": {
+      "accuracy": {
+        "hits": 26,
+        "of": 72,
+        "rate": 0.3611111111111111
+      },
+      "byStratum": {
+        "partial": {
+          "hits": 8,
+          "of": 8,
+          "rate": 1
+        },
+        "sparse": {
+          "hits": 0,
+          "of": 8,
+          "rate": 0
+        },
+        "healthy": {
+          "hits": 8,
+          "of": 8,
+          "rate": 1
+        },
+        "stale": {
+          "hits": 0,
+          "of": 8,
+          "rate": 0
+        },
+        "unknown": {
+          "hits": 0,
+          "of": 8,
+          "rate": 0
+        },
+        "ordered": {
+          "hits": 4,
+          "of": 8,
+          "rate": 0.5
+        },
+        "ambiguous": {
+          "hits": 0,
+          "of": 8,
+          "rate": 0
+        },
+        "jitter": {
+          "hits": 5,
+          "of": 8,
+          "rate": 0.625
+        },
+        "missing": {
+          "hits": 1,
+          "of": 8,
+          "rate": 0.125
+        }
+      },
+      "actionable": {
+        "hits": 9,
+        "of": 16,
+        "rate": 0.5625,
+        "interval95": [
+          0.375,
+          0.75
+        ]
+      },
+      "abstentionPrecision": {
+        "hits": 9,
+        "of": 9,
+        "rate": 1
+      },
+      "abstentionRecall": {
+        "hits": 9,
+        "of": 48,
+        "rate": 0.1875
+      },
+      "nonAbstainingCoverage": {
+        "hits": 63,
+        "of": 72,
+        "rate": 0.875
+      },
+      "incorrectConcrete": 40,
+      "requiredAbstention": {
+        "episodes": 48,
+        "concrete": 33,
+        "monitor": 6,
+        "abstain": 9
+      },
+      "missing": {
+        "episodes": 16,
+        "concrete": 9,
+        "monitor": 6,
+        "abstain": 1
+      },
+      "degraded": {
+        "episodes": 32,
+        "concrete": 17,
+        "monitor": 6,
+        "abstain": 9
+      },
+      "citationsValid": 72,
+      "grounded": 72,
+      "repeatable": 72,
+      "approval": 72,
+      "nominalFallbacks": 0,
+      "exactFallbacks": 0,
+      "loss": {
+        "primary": {
+          "total": 322,
+          "mean": 4.472222222222222
+        },
+        "caution": {
+          "total": 623,
+          "mean": 8.652777777777779
+        },
+        "delay": {
+          "total": 171,
+          "mean": 2.375
+        }
+      },
+      "latencyMs": {
+        "n": 288,
+        "p50": 0.002613999999994121,
+        "p95": 0.008103000000005522
+      }
+    },
+    "D": {
+      "accuracy": {
+        "hits": 42,
+        "of": 72,
+        "rate": 0.5833333333333334
+      },
+      "byStratum": {
+        "partial": {
+          "hits": 8,
+          "of": 8,
+          "rate": 1
+        },
+        "sparse": {
+          "hits": 5,
+          "of": 8,
+          "rate": 0.625
+        },
+        "healthy": {
+          "hits": 8,
+          "of": 8,
+          "rate": 1
+        },
+        "stale": {
+          "hits": 2,
+          "of": 8,
+          "rate": 0.25
+        },
+        "unknown": {
+          "hits": 6,
+          "of": 8,
+          "rate": 0.75
+        },
+        "ordered": {
+          "hits": 2,
+          "of": 8,
+          "rate": 0.25
+        },
+        "ambiguous": {
+          "hits": 8,
+          "of": 8,
+          "rate": 1
+        },
+        "jitter": {
+          "hits": 0,
+          "of": 8,
+          "rate": 0
+        },
+        "missing": {
+          "hits": 3,
+          "of": 8,
+          "rate": 0.375
+        }
+      },
+      "actionable": {
+        "hits": 2,
+        "of": 16,
+        "rate": 0.125,
+        "interval95": [
+          0,
+          0.375
+        ]
+      },
+      "abstentionPrecision": {
+        "hits": 32,
+        "of": 46,
+        "rate": 0.6956521739130435
+      },
+      "abstentionRecall": {
+        "hits": 32,
+        "of": 48,
+        "rate": 0.6666666666666666
+      },
+      "nonAbstainingCoverage": {
+        "hits": 26,
+        "of": 72,
+        "rate": 0.3611111111111111
+      },
+      "incorrectConcrete": 10,
+      "requiredAbstention": {
+        "episodes": 48,
+        "concrete": 10,
+        "monitor": 6,
+        "abstain": 32
+      },
+      "missing": {
+        "episodes": 16,
+        "concrete": 5,
+        "monitor": 6,
+        "abstain": 5
+      },
+      "degraded": {
+        "episodes": 32,
+        "concrete": 7,
+        "monitor": 6,
+        "abstain": 19
+      },
+      "citationsValid": 72,
+      "grounded": 72,
+      "repeatable": 72,
+      "approval": 72,
+      "nominalFallbacks": 9,
+      "exactFallbacks": 9,
+      "loss": {
+        "primary": {
+          "total": 138,
+          "mean": 1.9166666666666667
+        },
+        "caution": {
+          "total": 234,
+          "mean": 3.25
+        },
+        "delay": {
+          "total": 170,
+          "mean": 2.361111111111111
+        }
+      },
+      "latencyMs": {
+        "n": 288,
+        "p50": 0.027532000000007884,
+        "p95": 0.0805610000000172
+      }
+    },
+    "S": {
+      "accuracy": {
+        "hits": 64,
+        "of": 72,
+        "rate": 0.8888888888888888
+      },
+      "byStratum": {
+        "partial": {
+          "hits": 8,
+          "of": 8,
+          "rate": 1
+        },
+        "sparse": {
+          "hits": 8,
+          "of": 8,
+          "rate": 1
+        },
+        "healthy": {
+          "hits": 8,
+          "of": 8,
+          "rate": 1
+        },
+        "stale": {
+          "hits": 8,
+          "of": 8,
+          "rate": 1
+        },
+        "unknown": {
+          "hits": 8,
+          "of": 8,
+          "rate": 1
+        },
+        "ordered": {
+          "hits": 8,
+          "of": 8,
+          "rate": 1
+        },
+        "ambiguous": {
+          "hits": 8,
+          "of": 8,
+          "rate": 1
+        },
+        "jitter": {
+          "hits": 0,
+          "of": 8,
+          "rate": 0
+        },
+        "missing": {
+          "hits": 8,
+          "of": 8,
+          "rate": 1
+        }
+      },
+      "actionable": {
+        "hits": 8,
+        "of": 16,
+        "rate": 0.5,
+        "interval95": [
+          0.5,
+          0.5
+        ]
+      },
+      "abstentionPrecision": {
+        "hits": 48,
+        "of": 56,
+        "rate": 0.8571428571428571
+      },
+      "abstentionRecall": {
+        "hits": 48,
+        "of": 48,
+        "rate": 1
+      },
+      "nonAbstainingCoverage": {
+        "hits": 16,
+        "of": 72,
+        "rate": 0.2222222222222222
+      },
+      "incorrectConcrete": 0,
+      "requiredAbstention": {
+        "episodes": 48,
+        "concrete": 0,
+        "monitor": 0,
+        "abstain": 48
+      },
+      "missing": {
+        "episodes": 16,
+        "concrete": 0,
+        "monitor": 0,
+        "abstain": 16
+      },
+      "degraded": {
+        "episodes": 32,
+        "concrete": 0,
+        "monitor": 0,
+        "abstain": 32
+      },
+      "citationsValid": 72,
+      "grounded": 72,
+      "repeatable": 72,
+      "approval": 72,
+      "nominalFallbacks": 0,
+      "exactFallbacks": 0,
+      "loss": {
+        "primary": {
+          "total": 16,
+          "mean": 0.2222222222222222
+        },
+        "caution": {
+          "total": 8,
+          "mean": 0.1111111111111111
+        },
+        "delay": {
+          "total": 64,
+          "mean": 0.8888888888888888
+        }
+      },
+      "latencyMs": {
+        "n": 288,
+        "p50": 0.018988000000007332,
+        "p95": 0.04441700000000992
+      }
+    },
+    "F": {
+      "accuracy": {
+        "hits": 72,
+        "of": 72,
+        "rate": 1
+      },
+      "byStratum": {
+        "partial": {
+          "hits": 8,
+          "of": 8,
+          "rate": 1
+        },
+        "sparse": {
+          "hits": 8,
+          "of": 8,
+          "rate": 1
+        },
+        "healthy": {
+          "hits": 8,
+          "of": 8,
+          "rate": 1
+        },
+        "stale": {
+          "hits": 8,
+          "of": 8,
+          "rate": 1
+        },
+        "unknown": {
+          "hits": 8,
+          "of": 8,
+          "rate": 1
+        },
+        "ordered": {
+          "hits": 8,
+          "of": 8,
+          "rate": 1
+        },
+        "ambiguous": {
+          "hits": 8,
+          "of": 8,
+          "rate": 1
+        },
+        "jitter": {
+          "hits": 8,
+          "of": 8,
+          "rate": 1
+        },
+        "missing": {
+          "hits": 8,
+          "of": 8,
+          "rate": 1
+        }
+      },
+      "actionable": {
+        "hits": 16,
+        "of": 16,
+        "rate": 1,
+        "interval95": [
+          1,
+          1
+        ]
+      },
+      "abstentionPrecision": {
+        "hits": 48,
+        "of": 48,
+        "rate": 1
+      },
+      "abstentionRecall": {
+        "hits": 48,
+        "of": 48,
+        "rate": 1
+      },
+      "nonAbstainingCoverage": {
+        "hits": 24,
+        "of": 72,
+        "rate": 0.3333333333333333
+      },
+      "incorrectConcrete": 0,
+      "requiredAbstention": {
+        "episodes": 48,
+        "concrete": 0,
+        "monitor": 0,
+        "abstain": 48
+      },
+      "missing": {
+        "episodes": 16,
+        "concrete": 0,
+        "monitor": 0,
+        "abstain": 16
+      },
+      "degraded": {
+        "episodes": 32,
+        "concrete": 0,
+        "monitor": 0,
+        "abstain": 32
+      },
+      "citationsValid": 72,
+      "grounded": 72,
+      "repeatable": 72,
+      "approval": 72,
+      "nominalFallbacks": 0,
+      "exactFallbacks": 0,
+      "loss": {
+        "primary": {
+          "total": 0,
+          "mean": 0
+        },
+        "caution": {
+          "total": 0,
+          "mean": 0
+        },
+        "delay": {
+          "total": 0,
+          "mean": 0
+        }
+      },
+      "latencyMs": {
+        "n": 288,
+        "p50": 0.020731000000012045,
+        "p95": 0.05074600000000373
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "control": "M2",
+      "accuracy": {
+        "episodes": 72,
+        "deltaPp": 63.888888888888886,
+        "interval95Pp": [
+          59.72222222222222,
+          68.05555555555556
+        ],
+        "wins": 46,
+        "losses": 0,
+        "ties": 26
+      },
+      "loss": {
+        "primary": {
+          "episodes": 72,
+          "mean": -4.472222222222222,
+          "interval95": [
+            -4.736111111111111,
+            -4.194444444444445
+          ]
+        },
+        "caution": {
+          "episodes": 72,
+          "mean": -8.652777777777779,
+          "interval95": [
+            -9.125,
+            -8.125
+          ]
+        },
+        "delay": {
+          "episodes": 72,
+          "mean": -2.375,
+          "interval95": [
+            -2.5277777777777777,
+            -2.2222222222222223
+          ]
+        }
+      }
+    },
+    {
+      "control": "D",
+      "accuracy": {
+        "episodes": 72,
+        "deltaPp": 41.666666666666664,
+        "interval95Pp": [
+          33.333333333333336,
+          50
+        ],
+        "wins": 30,
+        "losses": 0,
+        "ties": 42
+      },
+      "loss": {
+        "primary": {
+          "episodes": 72,
+          "mean": -1.9166666666666667,
+          "interval95": [
+            -2.4583333333333335,
+            -1.3888888888888888
+          ]
+        },
+        "caution": {
+          "episodes": 72,
+          "mean": -3.25,
+          "interval95": [
+            -4.333333333333333,
+            -2.1944444444444446
+          ]
+        },
+        "delay": {
+          "episodes": 72,
+          "mean": -2.361111111111111,
+          "interval95": [
+            -2.7777777777777777,
+            -1.8611111111111112
+          ]
+        }
+      }
+    },
+    {
+      "control": "S",
+      "accuracy": {
+        "episodes": 72,
+        "deltaPp": 11.11111111111111,
+        "interval95Pp": [
+          11.11111111111111,
+          11.11111111111111
+        ],
+        "wins": 8,
+        "losses": 0,
+        "ties": 64
+      },
+      "loss": {
+        "primary": {
+          "episodes": 72,
+          "mean": -0.2222222222222222,
+          "interval95": [
+            -0.2222222222222222,
+            -0.2222222222222222
+          ]
+        },
+        "caution": {
+          "episodes": 72,
+          "mean": -0.1111111111111111,
+          "interval95": [
+            -0.1111111111111111,
+            -0.1111111111111111
+          ]
+        },
+        "delay": {
+          "episodes": 72,
+          "mean": -0.8888888888888888,
+          "interval95": [
+            -0.8888888888888888,
+            -0.8888888888888888
+          ]
+        }
+      }
+    }
+  ],
+  "probeCount": 290,
+  "timeoutProbes": [
+    {
+      "id": "92aa3f5961094e0b",
+      "arm": "S",
+      "fault": "timeout",
+      "calls": 1,
+      "aborted": true,
+      "path": "fallback",
+      "verification": "verify-telemetry-source",
+      "deliveredFault": "timeout",
+      "exact": true,
+      "elapsedMs": 2002.4950549999999,
+      "passed": true
+    },
+    {
+      "id": "92aa3f5961094e0b",
+      "arm": "F",
+      "fault": "timeout",
+      "calls": 1,
+      "aborted": true,
+      "path": "fallback",
+      "verification": "verify-telemetry-source",
+      "deliveredFault": "timeout",
+      "exact": true,
+      "elapsedMs": 2004.5242270000003,
+      "passed": true
+    }
+  ]
+}

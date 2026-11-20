@@ -62,6 +62,15 @@ jobs:
         with:
           name: decision-cost-v1
           path: ${{ runner.temp }}/decision-cost.json
+      - name: Evaluate telemetry freshness offline
+        id: freshness
+        run: npm run --silent --offline evaluate:freshness > "$RUNNER_TEMP/freshness.json"
+      - name: Retain freshness outcomes and fault measurements
+        if: "!cancelled() && (steps.freshness.outcome == 'success' || steps.freshness.outcome == 'failure')"
+        uses: actions/upload-artifact@v4
+        with:
+          name: freshness-v1
+          path: ${{ runner.temp }}/freshness.json
       # The Playwright webServer builds the production client before starting its local Node preview.
       - name: Exercise the competition demo in the runner's Chrome
         run: |

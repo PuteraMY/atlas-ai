@@ -55,3 +55,9 @@ All four experimental arms share the selector, validation boundary, thresholds, 
 M3G evaluates M2 and the four frozen factorial arms on the readings that actually arrived. A separate expected terminal clock lets the grader distinguish missing measurements in an arrived frame from an entirely absent frame. Nominal fallbacks remain in the accuracy and cost denominators. Injected faults are tested separately for exact deterministic restoration.
 
 Retain M2 for the demo. The history-aware arm reduced expected synthetic loss but acted on stale observations in every absent-end episode. An offline contract with a decision clock and explicit stale-data handling is the next evaluation target. [Decision-cost study](evaluation/M3G.md)
+
+## ADR-011 — Verify the latest expected frame before recommending an investigation
+
+Give the offline experiment a trusted synthetic schedule independent of observation arrival. Classify the frame at the replay decision time and retain missing-slot information even when the last observation is stale. A degraded end bypasses the selector entirely. Eligible observations use the bounded history dispatch, and selection failures deliver an explicit request to verify telemetry. The paired strict-cadence arm measures the effect of allowing irregular intervals.
+
+Keep M2 in the application. The new contract was evaluated on a deliberately balanced synthetic corpus using provisional shared-frame assumptions. A product contract needs independently reviewed freshness budgets for the actual sources and metrics. [M3H study](evaluation/M3H.md)

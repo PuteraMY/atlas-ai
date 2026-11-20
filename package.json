@@ -14,7 +14,8 @@
     "evaluate:holdout": "tsx evaluation/m3d/cli.ts",
     "evaluate:history": "tsx evaluation/m3e/cli.ts",
     "evaluate:factorial": "tsx evaluation/m3f/cli.ts",
-    "evaluate:cost": "tsx evaluation/m3g/cli.ts"
+    "evaluate:cost": "tsx evaluation/m3g/cli.ts",
+    "evaluate:freshness": "tsx evaluation/m3h/cli.ts"
   },
   "dependencies": {
     "react": "^18.3.1",
