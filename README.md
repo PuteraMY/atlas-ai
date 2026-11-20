@@ -12,3 +12,7 @@ The frontend and endpoint use deterministic simulated telemetry. The default ser
 Follow the [three-minute competition walkthrough](docs/M3B_WALKTHROUGH.md) to explore the error-surge timeline, select evidence and demonstrate recovery. It includes browser verification instructions and English and Bahasa Melayu screenshots.
 
 Run `npm run typecheck`, `npm run lint`, `npm test` and `npm run build` to verify the checkpoint.
+
+## Evaluate investigation selection offline
+
+After `npm ci`, run `npm run --silent --offline evaluate:provider` to print the measured JSON report. The runner uses synthetic fixtures and injected adapters, including four real two-second timeout probes. It requires no credentials. See the [M3C protocol and reference results](docs/evaluation/M3C.md).

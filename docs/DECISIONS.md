@@ -27,3 +27,9 @@ A live provider still requires an approved integration, a scoped prompt, authori
 The client derives timeline events from the selected scenario's samples, using the same inclusive thresholds and severity precedence as the diagnostic engine. Historical replay points are observations. The M2 diagnosis continues to cite its latest snapshot. The selected chart point can change without changing that diagnosis.
 
 A citation resolves against the active fixture by metric, observation time and value. Changing scenarios remounts the replay, resets its selection and cancels a pending M3A confirmation. A native range control, a text readout and an observation table expose the same data to touch, keyboard and screen-reader users. The local font and SVG chart need no remote requests. Translations apply to application-owned findings and validated investigation choices in the presentation layer. The diagnostic wire contract remains canonical.
+
+## ADR-006 — Compare offline investigations against the shipped assessment
+
+M3C runs the existing server assessment with its disabled-provider path and with a scripted, evidence-only selector. The runner stays outside the application bundle. A predeclared scenario rubric scores the actual returned investigation and distinguishes citation validity, threshold support and primary-incident relevance. Fault cases require exact baseline restoration apart from the expected reason. Measured CLI timings use the real server deadline. Unit tests use virtual time for deadline assertions.
+
+The reliability gate and the comparison of usefulness are separate outcomes. A passing harness can report that the baseline outperformed the injected selector. See the [evaluation protocol and measurements](evaluation/M3C.md) and [provider enablement gates](evaluation/ENABLEMENT.md).
