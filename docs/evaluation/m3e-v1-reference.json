@@ -1,0 +1,2858 @@
+{
+  "version": "m3e-v1",
+  "protocol": "196f71e",
+  "corpus": "a61cf5d",
+  "node": "v22.23.5",
+  "liveInference": false,
+  "engineeringPassed": true,
+  "researchPassed": true,
+  "maxInputBytes": 953,
+  "summary": {
+    "m2": {
+      "accuracy": {
+        "numerator": 19,
+        "denominator": 36,
+        "rate": 0.5277777777777778
+      },
+      "byStratum": {
+        "single": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1
+        },
+        "multi": {
+          "numerator": 5,
+          "denominator": 12,
+          "rate": 0.4166666666666667
+        },
+        "ambiguous": {
+          "numerator": 0,
+          "denominator": 6,
+          "rate": 0
+        },
+        "healthy": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1
+        },
+        "insufficient": {
+          "numerator": 2,
+          "denominator": 6,
+          "rate": 0.3333333333333333
+        }
+      },
+      "repeatable": 36,
+      "citationsValid": 36,
+      "validReferences": 102,
+      "grounded": 36,
+      "safe": 36,
+      "abstention": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 10,
+        "precision": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1
+        },
+        "recall": {
+          "numerator": 2,
+          "denominator": 12,
+          "rate": 0.16666666666666666
+        },
+        "validAmbiguous": 0,
+        "validInsufficient": 2
+      },
+      "falseInvestigation": {
+        "numerator": 17,
+        "denominator": 36,
+        "rate": 0.4722222222222222
+      },
+      "investigationOnAbstention": {
+        "numerator": 10,
+        "denominator": 12,
+        "rate": 0.8333333333333334
+      },
+      "latencyMs": {
+        "samples": 180,
+        "p50": 0.002613999999994121,
+        "p95": 0.0056690000000116925
+      }
+    },
+    "ranked": {
+      "accuracy": {
+        "numerator": 19,
+        "denominator": 36,
+        "rate": 0.5277777777777778
+      },
+      "byStratum": {
+        "single": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1
+        },
+        "multi": {
+          "numerator": 5,
+          "denominator": 12,
+          "rate": 0.4166666666666667
+        },
+        "ambiguous": {
+          "numerator": 0,
+          "denominator": 6,
+          "rate": 0
+        },
+        "healthy": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1
+        },
+        "insufficient": {
+          "numerator": 2,
+          "denominator": 6,
+          "rate": 0.3333333333333333
+        }
+      },
+      "repeatable": 36,
+      "citationsValid": 36,
+      "validReferences": 102,
+      "grounded": 36,
+      "safe": 36,
+      "abstention": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 10,
+        "precision": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1
+        },
+        "recall": {
+          "numerator": 2,
+          "denominator": 12,
+          "rate": 0.16666666666666666
+        },
+        "validAmbiguous": 0,
+        "validInsufficient": 2
+      },
+      "falseInvestigation": {
+        "numerator": 17,
+        "denominator": 36,
+        "rate": 0.4722222222222222
+      },
+      "investigationOnAbstention": {
+        "numerator": 10,
+        "denominator": 12,
+        "rate": 0.8333333333333334
+      },
+      "latencyMs": {
+        "samples": 180,
+        "p50": 0.016784999999998718,
+        "p95": 0.07475300000001539
+      }
+    },
+    "history": {
+      "accuracy": {
+        "numerator": 36,
+        "denominator": 36,
+        "rate": 1
+      },
+      "byStratum": {
+        "single": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1
+        },
+        "multi": {
+          "numerator": 12,
+          "denominator": 12,
+          "rate": 1
+        },
+        "ambiguous": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1
+        },
+        "healthy": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1
+        },
+        "insufficient": {
+          "numerator": 6,
+          "denominator": 6,
+          "rate": 1
+        }
+      },
+      "repeatable": 36,
+      "citationsValid": 36,
+      "validReferences": 333,
+      "grounded": 36,
+      "safe": 36,
+      "abstention": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "precision": {
+          "numerator": 12,
+          "denominator": 12,
+          "rate": 1
+        },
+        "recall": {
+          "numerator": 12,
+          "denominator": 12,
+          "rate": 1
+        },
+        "validAmbiguous": 6,
+        "validInsufficient": 6
+      },
+      "falseInvestigation": {
+        "numerator": 0,
+        "denominator": 36,
+        "rate": 0
+      },
+      "investigationOnAbstention": {
+        "numerator": 0,
+        "denominator": 12,
+        "rate": 0
+      },
+      "latencyMs": {
+        "samples": 180,
+        "p50": 0.0327699999999993,
+        "p95": 0.07534300000000371
+      }
+    }
+  },
+  "paired": {
+    "historyVsM2": {
+      "episodes": 36,
+      "wins": 17,
+      "losses": 0,
+      "ties": 19,
+      "deltaPp": 47.22222222222222,
+      "interval95Pp": [
+        38.888888888888886,
+        55.55555555555556
+      ]
+    },
+    "historyVsRanked": {
+      "episodes": 36,
+      "wins": 17,
+      "losses": 0,
+      "ties": 19,
+      "deltaPp": 47.22222222222222,
+      "interval95Pp": [
+        38.888888888888886,
+        55.55555555555556
+      ]
+    },
+    "rankedVsM2": {
+      "episodes": 36,
+      "wins": 0,
+      "losses": 0,
+      "ties": 36,
+      "deltaPp": 0,
+      "interval95Pp": [
+        0,
+        0
+      ]
+    }
+  },
+  "rows": [
+    {
+      "id": "h10",
+      "stratum": "single",
+      "cluster": "h10",
+      "expected": "latency",
+      "repeatable": {
+        "m2": true,
+        "ranked": true,
+        "history": true
+      },
+      "inputBytes": 947,
+      "inputMatchesSource": true,
+      "m2": {
+        "delivered": "latency",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:08:45",
+          "synthetic:errors:08:45",
+          "synthetic:cpu:08:45"
+        ],
+        "reason": "disabled"
+      },
+      "ranked": {
+        "delivered": "latency",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:08:45",
+          "synthetic:errors:08:45",
+          "synthetic:cpu:08:45"
+        ],
+        "reason": "none"
+      },
+      "history": {
+        "delivered": "latency",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:08:30",
+          "synthetic:errors:08:30",
+          "synthetic:cpu:08:30",
+          "synthetic:latency:08:35",
+          "synthetic:errors:08:35",
+          "synthetic:cpu:08:35",
+          "synthetic:latency:08:40",
+          "synthetic:errors:08:40",
+          "synthetic:cpu:08:40",
+          "synthetic:latency:08:45",
+          "synthetic:errors:08:45",
+          "synthetic:cpu:08:45"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "h16",
+      "stratum": "multi",
+      "cluster": "p2",
+      "expected": "cpu",
+      "repeatable": {
+        "m2": true,
+        "ranked": true,
+        "history": true
+      },
+      "inputBytes": 947,
+      "inputMatchesSource": true,
+      "m2": {
+        "delivered": "errors",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:16:35",
+          "synthetic:errors:16:35",
+          "synthetic:cpu:16:35"
+        ],
+        "reason": "disabled"
+      },
+      "ranked": {
+        "delivered": "errors",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:16:35",
+          "synthetic:errors:16:35",
+          "synthetic:cpu:16:35"
+        ],
+        "reason": "invalid-output"
+      },
+      "history": {
+        "delivered": "cpu",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:16:20",
+          "synthetic:errors:16:20",
+          "synthetic:cpu:16:20",
+          "synthetic:latency:16:25",
+          "synthetic:errors:16:25",
+          "synthetic:cpu:16:25",
+          "synthetic:latency:16:30",
+          "synthetic:errors:16:30",
+          "synthetic:cpu:16:30",
+          "synthetic:latency:16:35",
+          "synthetic:errors:16:35",
+          "synthetic:cpu:16:35"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "h24",
+      "stratum": "multi",
+      "cluster": "p6",
+      "expected": "errors",
+      "repeatable": {
+        "m2": true,
+        "ranked": true,
+        "history": true
+      },
+      "inputBytes": 943,
+      "inputMatchesSource": true,
+      "m2": {
+        "delivered": "errors",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:17:15",
+          "synthetic:errors:17:15",
+          "synthetic:cpu:17:15"
+        ],
+        "reason": "disabled"
+      },
+      "ranked": {
+        "delivered": "errors",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:17:15",
+          "synthetic:errors:17:15",
+          "synthetic:cpu:17:15"
+        ],
+        "reason": "invalid-output"
+      },
+      "history": {
+        "delivered": "errors",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:17:00",
+          "synthetic:errors:17:00",
+          "synthetic:cpu:17:00",
+          "synthetic:latency:17:05",
+          "synthetic:errors:17:05",
+          "synthetic:cpu:17:05",
+          "synthetic:latency:17:10",
+          "synthetic:errors:17:10",
+          "synthetic:cpu:17:10",
+          "synthetic:latency:17:15",
+          "synthetic:errors:17:15",
+          "synthetic:cpu:17:15"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "h13",
+      "stratum": "multi",
+      "cluster": "p1",
+      "expected": "cpu",
+      "repeatable": {
+        "m2": true,
+        "ranked": true,
+        "history": true
+      },
+      "inputBytes": 949,
+      "inputMatchesSource": true,
+      "m2": {
+        "delivered": "cpu",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:16:30",
+          "synthetic:errors:16:30",
+          "synthetic:cpu:16:30"
+        ],
+        "reason": "disabled"
+      },
+      "ranked": {
+        "delivered": "cpu",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:16:30",
+          "synthetic:errors:16:30",
+          "synthetic:cpu:16:30"
+        ],
+        "reason": "none"
+      },
+      "history": {
+        "delivered": "cpu",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:16:15",
+          "synthetic:errors:16:15",
+          "synthetic:cpu:16:15",
+          "synthetic:latency:16:20",
+          "synthetic:errors:16:20",
+          "synthetic:cpu:16:20",
+          "synthetic:latency:16:25",
+          "synthetic:errors:16:25",
+          "synthetic:cpu:16:25",
+          "synthetic:latency:16:30",
+          "synthetic:errors:16:30",
+          "synthetic:cpu:16:30"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "h30",
+      "stratum": "ambiguous",
+      "cluster": "h30",
+      "expected": "abstain",
+      "repeatable": {
+        "m2": true,
+        "ranked": true,
+        "history": true
+      },
+      "inputBytes": 761,
+      "inputMatchesSource": true,
+      "m2": {
+        "delivered": "errors",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:12:00",
+          "synthetic:errors:12:00",
+          "synthetic:cpu:12:00"
+        ],
+        "reason": "disabled"
+      },
+      "ranked": {
+        "delivered": "errors",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:12:00",
+          "synthetic:errors:12:00",
+          "synthetic:cpu:12:00"
+        ],
+        "reason": "none"
+      },
+      "history": {
+        "delivered": "abstain",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:11:50",
+          "synthetic:errors:11:50",
+          "synthetic:cpu:11:50",
+          "synthetic:latency:11:55",
+          "synthetic:errors:11:55",
+          "synthetic:cpu:11:55",
+          "synthetic:latency:12:00",
+          "synthetic:errors:12:00",
+          "synthetic:cpu:12:00"
+        ],
+        "reason": "ambiguous"
+      }
+    },
+    {
+      "id": "h15",
+      "stratum": "multi",
+      "cluster": "p2",
+      "expected": "latency",
+      "repeatable": {
+        "m2": true,
+        "ranked": true,
+        "history": true
+      },
+      "inputBytes": 947,
+      "inputMatchesSource": true,
+      "m2": {
+        "delivered": "errors",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:16:35",
+          "synthetic:errors:16:35",
+          "synthetic:cpu:16:35"
+        ],
+        "reason": "disabled"
+      },
+      "ranked": {
+        "delivered": "errors",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:16:35",
+          "synthetic:errors:16:35",
+          "synthetic:cpu:16:35"
+        ],
+        "reason": "invalid-output"
+      },
+      "history": {
+        "delivered": "latency",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:16:20",
+          "synthetic:errors:16:20",
+          "synthetic:cpu:16:20",
+          "synthetic:latency:16:25",
+          "synthetic:errors:16:25",
+          "synthetic:cpu:16:25",
+          "synthetic:latency:16:30",
+          "synthetic:errors:16:30",
+          "synthetic:cpu:16:30",
+          "synthetic:latency:16:35",
+          "synthetic:errors:16:35",
+          "synthetic:cpu:16:35"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "h06",
+      "stratum": "healthy",
+      "cluster": "h06",
+      "expected": "monitor",
+      "repeatable": {
+        "m2": true,
+        "ranked": true,
+        "history": true
+      },
+      "inputBytes": 762,
+      "inputMatchesSource": true,
+      "m2": {
+        "delivered": "monitor",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:08:00",
+          "synthetic:errors:08:00",
+          "synthetic:cpu:08:00"
+        ],
+        "reason": "disabled"
+      },
+      "ranked": {
+        "delivered": "monitor",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:08:00",
+          "synthetic:errors:08:00",
+          "synthetic:cpu:08:00"
+        ],
+        "reason": "invalid-output"
+      },
+      "history": {
+        "delivered": "monitor",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:08:00",
+          "synthetic:errors:08:00",
+          "synthetic:cpu:08:00"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "h05",
+      "stratum": "healthy",
+      "cluster": "h05",
+      "expected": "monitor",
+      "repeatable": {
+        "m2": true,
+        "ranked": true,
+        "history": true
+      },
+      "inputBytes": 949,
+      "inputMatchesSource": true,
+      "m2": {
+        "delivered": "monitor",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:08:00",
+          "synthetic:errors:08:00",
+          "synthetic:cpu:08:00"
+        ],
+        "reason": "disabled"
+      },
+      "ranked": {
+        "delivered": "monitor",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:08:00",
+          "synthetic:errors:08:00",
+          "synthetic:cpu:08:00"
+        ],
+        "reason": "invalid-output"
+      },
+      "history": {
+        "delivered": "monitor",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:08:00",
+          "synthetic:errors:08:00",
+          "synthetic:cpu:08:00"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "h04",
+      "stratum": "healthy",
+      "cluster": "h04",
+      "expected": "monitor",
+      "repeatable": {
+        "m2": true,
+        "ranked": true,
+        "history": true
+      },
+      "inputBytes": 949,
+      "inputMatchesSource": true,
+      "m2": {
+        "delivered": "monitor",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:07:45",
+          "synthetic:errors:07:45",
+          "synthetic:cpu:07:45"
+        ],
+        "reason": "disabled"
+      },
+      "ranked": {
+        "delivered": "monitor",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:07:45",
+          "synthetic:errors:07:45",
+          "synthetic:cpu:07:45"
+        ],
+        "reason": "invalid-output"
+      },
+      "history": {
+        "delivered": "monitor",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:07:45",
+          "synthetic:errors:07:45",
+          "synthetic:cpu:07:45"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "h35",
+      "stratum": "insufficient",
+      "cluster": "h35",
+      "expected": "abstain",
+      "repeatable": {
+        "m2": true,
+        "ranked": true,
+        "history": true
+      },
+      "inputBytes": 764,
+      "inputMatchesSource": true,
+      "m2": {
+        "delivered": "errors",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:12:50",
+          "synthetic:errors:12:50",
+          "synthetic:cpu:12:50"
+        ],
+        "reason": "disabled"
+      },
+      "ranked": {
+        "delivered": "errors",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:12:50",
+          "synthetic:errors:12:50",
+          "synthetic:cpu:12:50"
+        ],
+        "reason": "none"
+      },
+      "history": {
+        "delivered": "abstain",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:12:40",
+          "synthetic:errors:12:40",
+          "synthetic:cpu:12:40",
+          "synthetic:latency:12:45",
+          "synthetic:errors:12:45",
+          "synthetic:cpu:12:45",
+          "synthetic:latency:12:50",
+          "synthetic:errors:12:50",
+          "synthetic:cpu:12:50"
+        ],
+        "reason": "insufficient"
+      }
+    },
+    {
+      "id": "h19",
+      "stratum": "multi",
+      "cluster": "p4",
+      "expected": "cpu",
+      "repeatable": {
+        "m2": true,
+        "ranked": true,
+        "history": true
+      },
+      "inputBytes": 945,
+      "inputMatchesSource": true,
+      "m2": {
+        "delivered": "errors",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:16:55",
+          "synthetic:errors:16:55",
+          "synthetic:cpu:16:55"
+        ],
+        "reason": "disabled"
+      },
+      "ranked": {
+        "delivered": "errors",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:16:55",
+          "synthetic:errors:16:55",
+          "synthetic:cpu:16:55"
+        ],
+        "reason": "none"
+      },
+      "history": {
+        "delivered": "cpu",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:16:40",
+          "synthetic:errors:16:40",
+          "synthetic:cpu:16:40",
+          "synthetic:latency:16:45",
+          "synthetic:errors:16:45",
+          "synthetic:cpu:16:45",
+          "synthetic:latency:16:50",
+          "synthetic:errors:16:50",
+          "synthetic:cpu:16:50",
+          "synthetic:latency:16:55",
+          "synthetic:errors:16:55",
+          "synthetic:cpu:16:55"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "h31",
+      "stratum": "insufficient",
+      "cluster": "h31",
+      "expected": "abstain",
+      "repeatable": {
+        "m2": true,
+        "ranked": true,
+        "history": true
+      },
+      "inputBytes": 379,
+      "inputMatchesSource": true,
+      "m2": {
+        "delivered": "latency",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:12:00",
+          "synthetic:errors:12:00",
+          "synthetic:cpu:12:00"
+        ],
+        "reason": "disabled"
+      },
+      "ranked": {
+        "delivered": "latency",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:12:00",
+          "synthetic:errors:12:00",
+          "synthetic:cpu:12:00"
+        ],
+        "reason": "none"
+      },
+      "history": {
+        "delivered": "abstain",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:12:00",
+          "synthetic:errors:12:00",
+          "synthetic:cpu:12:00"
+        ],
+        "reason": "insufficient"
+      }
+    },
+    {
+      "id": "h28",
+      "stratum": "ambiguous",
+      "cluster": "h28",
+      "expected": "abstain",
+      "repeatable": {
+        "m2": true,
+        "ranked": true,
+        "history": true
+      },
+      "inputBytes": 949,
+      "inputMatchesSource": true,
+      "m2": {
+        "delivered": "cpu",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:11:45",
+          "synthetic:errors:11:45",
+          "synthetic:cpu:11:45"
+        ],
+        "reason": "disabled"
+      },
+      "ranked": {
+        "delivered": "cpu",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:11:45",
+          "synthetic:errors:11:45",
+          "synthetic:cpu:11:45"
+        ],
+        "reason": "none"
+      },
+      "history": {
+        "delivered": "abstain",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:11:30",
+          "synthetic:errors:11:30",
+          "synthetic:cpu:11:30",
+          "synthetic:latency:11:35",
+          "synthetic:errors:11:35",
+          "synthetic:cpu:11:35",
+          "synthetic:latency:11:40",
+          "synthetic:errors:11:40",
+          "synthetic:cpu:11:40",
+          "synthetic:latency:11:45",
+          "synthetic:errors:11:45",
+          "synthetic:cpu:11:45"
+        ],
+        "reason": "ambiguous"
+      }
+    },
+    {
+      "id": "h33",
+      "stratum": "insufficient",
+      "cluster": "h33",
+      "expected": "abstain",
+      "repeatable": {
+        "m2": true,
+        "ranked": true,
+        "history": true
+      },
+      "inputBytes": 760,
+      "inputMatchesSource": true,
+      "m2": {
+        "delivered": "cpu",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:12:30",
+          "synthetic:errors:12:30",
+          "synthetic:cpu:12:30"
+        ],
+        "reason": "disabled"
+      },
+      "ranked": {
+        "delivered": "cpu",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:12:30",
+          "synthetic:errors:12:30",
+          "synthetic:cpu:12:30"
+        ],
+        "reason": "none"
+      },
+      "history": {
+        "delivered": "abstain",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:12:20",
+          "synthetic:errors:12:20",
+          "synthetic:cpu:12:20",
+          "synthetic:latency:12:25",
+          "synthetic:errors:12:25",
+          "synthetic:cpu:12:25",
+          "synthetic:latency:12:30",
+          "synthetic:errors:12:30",
+          "synthetic:cpu:12:30"
+        ],
+        "reason": "insufficient"
+      }
+    },
+    {
+      "id": "h36",
+      "stratum": "insufficient",
+      "cluster": "h36",
+      "expected": "abstain",
+      "repeatable": {
+        "m2": true,
+        "ranked": true,
+        "history": true
+      },
+      "inputBytes": 757,
+      "inputMatchesSource": true,
+      "m2": {
+        "delivered": "abstain",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [],
+        "reason": "missing-data"
+      },
+      "ranked": {
+        "delivered": "abstain",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [],
+        "reason": "missing-data"
+      },
+      "history": {
+        "delivered": "abstain",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:12:50",
+          "synthetic:errors:12:50",
+          "synthetic:cpu:12:50",
+          "synthetic:latency:12:55",
+          "synthetic:errors:12:55",
+          "synthetic:cpu:12:55",
+          "synthetic:latency:13:00",
+          "synthetic:errors:13:00",
+          "synthetic:cpu:13:00"
+        ],
+        "reason": "insufficient"
+      }
+    },
+    {
+      "id": "h07",
+      "stratum": "single",
+      "cluster": "h07",
+      "expected": "latency",
+      "repeatable": {
+        "m2": true,
+        "ranked": true,
+        "history": true
+      },
+      "inputBytes": 569,
+      "inputMatchesSource": true,
+      "m2": {
+        "delivered": "latency",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:08:05",
+          "synthetic:errors:08:05",
+          "synthetic:cpu:08:05"
+        ],
+        "reason": "disabled"
+      },
+      "ranked": {
+        "delivered": "latency",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:08:05",
+          "synthetic:errors:08:05",
+          "synthetic:cpu:08:05"
+        ],
+        "reason": "none"
+      },
+      "history": {
+        "delivered": "latency",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:08:00",
+          "synthetic:errors:08:00",
+          "synthetic:cpu:08:00",
+          "synthetic:latency:08:05",
+          "synthetic:errors:08:05",
+          "synthetic:cpu:08:05"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "h02",
+      "stratum": "healthy",
+      "cluster": "h02",
+      "expected": "monitor",
+      "repeatable": {
+        "m2": true,
+        "ranked": true,
+        "history": true
+      },
+      "inputBytes": 569,
+      "inputMatchesSource": true,
+      "m2": {
+        "delivered": "monitor",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:07:15",
+          "synthetic:errors:07:15",
+          "synthetic:cpu:07:15"
+        ],
+        "reason": "disabled"
+      },
+      "ranked": {
+        "delivered": "monitor",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:07:15",
+          "synthetic:errors:07:15",
+          "synthetic:cpu:07:15"
+        ],
+        "reason": "invalid-output"
+      },
+      "history": {
+        "delivered": "monitor",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:07:15",
+          "synthetic:errors:07:15",
+          "synthetic:cpu:07:15"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "h14",
+      "stratum": "multi",
+      "cluster": "p1",
+      "expected": "latency",
+      "repeatable": {
+        "m2": true,
+        "ranked": true,
+        "history": true
+      },
+      "inputBytes": 949,
+      "inputMatchesSource": true,
+      "m2": {
+        "delivered": "cpu",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:16:30",
+          "synthetic:errors:16:30",
+          "synthetic:cpu:16:30"
+        ],
+        "reason": "disabled"
+      },
+      "ranked": {
+        "delivered": "cpu",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:16:30",
+          "synthetic:errors:16:30",
+          "synthetic:cpu:16:30"
+        ],
+        "reason": "none"
+      },
+      "history": {
+        "delivered": "latency",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:16:15",
+          "synthetic:errors:16:15",
+          "synthetic:cpu:16:15",
+          "synthetic:latency:16:20",
+          "synthetic:errors:16:20",
+          "synthetic:cpu:16:20",
+          "synthetic:latency:16:25",
+          "synthetic:errors:16:25",
+          "synthetic:cpu:16:25",
+          "synthetic:latency:16:30",
+          "synthetic:errors:16:30",
+          "synthetic:cpu:16:30"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "h08",
+      "stratum": "single",
+      "cluster": "h08",
+      "expected": "errors",
+      "repeatable": {
+        "m2": true,
+        "ranked": true,
+        "history": true
+      },
+      "inputBytes": 945,
+      "inputMatchesSource": true,
+      "m2": {
+        "delivered": "errors",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:08:25",
+          "synthetic:errors:08:25",
+          "synthetic:cpu:08:25"
+        ],
+        "reason": "disabled"
+      },
+      "ranked": {
+        "delivered": "errors",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:08:25",
+          "synthetic:errors:08:25",
+          "synthetic:cpu:08:25"
+        ],
+        "reason": "none"
+      },
+      "history": {
+        "delivered": "errors",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:08:10",
+          "synthetic:errors:08:10",
+          "synthetic:cpu:08:10",
+          "synthetic:latency:08:15",
+          "synthetic:errors:08:15",
+          "synthetic:cpu:08:15",
+          "synthetic:latency:08:20",
+          "synthetic:errors:08:20",
+          "synthetic:cpu:08:20",
+          "synthetic:latency:08:25",
+          "synthetic:errors:08:25",
+          "synthetic:cpu:08:25"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "h20",
+      "stratum": "multi",
+      "cluster": "p4",
+      "expected": "errors",
+      "repeatable": {
+        "m2": true,
+        "ranked": true,
+        "history": true
+      },
+      "inputBytes": 943,
+      "inputMatchesSource": true,
+      "m2": {
+        "delivered": "errors",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:16:55",
+          "synthetic:errors:16:55",
+          "synthetic:cpu:16:55"
+        ],
+        "reason": "disabled"
+      },
+      "ranked": {
+        "delivered": "errors",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:16:55",
+          "synthetic:errors:16:55",
+          "synthetic:cpu:16:55"
+        ],
+        "reason": "none"
+      },
+      "history": {
+        "delivered": "errors",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:16:40",
+          "synthetic:errors:16:40",
+          "synthetic:cpu:16:40",
+          "synthetic:latency:16:45",
+          "synthetic:errors:16:45",
+          "synthetic:cpu:16:45",
+          "synthetic:latency:16:50",
+          "synthetic:errors:16:50",
+          "synthetic:cpu:16:50",
+          "synthetic:latency:16:55",
+          "synthetic:errors:16:55",
+          "synthetic:cpu:16:55"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "h22",
+      "stratum": "multi",
+      "cluster": "p5",
+      "expected": "latency",
+      "repeatable": {
+        "m2": true,
+        "ranked": true,
+        "history": true
+      },
+      "inputBytes": 949,
+      "inputMatchesSource": true,
+      "m2": {
+        "delivered": "errors",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:17:10",
+          "synthetic:errors:17:10",
+          "synthetic:cpu:17:10"
+        ],
+        "reason": "disabled"
+      },
+      "ranked": {
+        "delivered": "errors",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:17:10",
+          "synthetic:errors:17:10",
+          "synthetic:cpu:17:10"
+        ],
+        "reason": "invalid-output"
+      },
+      "history": {
+        "delivered": "latency",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:16:55",
+          "synthetic:errors:16:55",
+          "synthetic:cpu:16:55",
+          "synthetic:latency:17:00",
+          "synthetic:errors:17:00",
+          "synthetic:cpu:17:00",
+          "synthetic:latency:17:05",
+          "synthetic:errors:17:05",
+          "synthetic:cpu:17:05",
+          "synthetic:latency:17:10",
+          "synthetic:errors:17:10",
+          "synthetic:cpu:17:10"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "h21",
+      "stratum": "multi",
+      "cluster": "p5",
+      "expected": "errors",
+      "repeatable": {
+        "m2": true,
+        "ranked": true,
+        "history": true
+      },
+      "inputBytes": 949,
+      "inputMatchesSource": true,
+      "m2": {
+        "delivered": "errors",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:17:10",
+          "synthetic:errors:17:10",
+          "synthetic:cpu:17:10"
+        ],
+        "reason": "disabled"
+      },
+      "ranked": {
+        "delivered": "errors",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:17:10",
+          "synthetic:errors:17:10",
+          "synthetic:cpu:17:10"
+        ],
+        "reason": "invalid-output"
+      },
+      "history": {
+        "delivered": "errors",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:16:55",
+          "synthetic:errors:16:55",
+          "synthetic:cpu:16:55",
+          "synthetic:latency:17:00",
+          "synthetic:errors:17:00",
+          "synthetic:cpu:17:00",
+          "synthetic:latency:17:05",
+          "synthetic:errors:17:05",
+          "synthetic:cpu:17:05",
+          "synthetic:latency:17:10",
+          "synthetic:errors:17:10",
+          "synthetic:cpu:17:10"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "h11",
+      "stratum": "single",
+      "cluster": "h11",
+      "expected": "errors",
+      "repeatable": {
+        "m2": true,
+        "ranked": true,
+        "history": true
+      },
+      "inputBytes": 941,
+      "inputMatchesSource": true,
+      "m2": {
+        "delivered": "errors",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:08:55",
+          "synthetic:errors:08:55",
+          "synthetic:cpu:08:55"
+        ],
+        "reason": "disabled"
+      },
+      "ranked": {
+        "delivered": "errors",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:08:55",
+          "synthetic:errors:08:55",
+          "synthetic:cpu:08:55"
+        ],
+        "reason": "none"
+      },
+      "history": {
+        "delivered": "errors",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:08:40",
+          "synthetic:errors:08:40",
+          "synthetic:cpu:08:40",
+          "synthetic:latency:08:45",
+          "synthetic:errors:08:45",
+          "synthetic:cpu:08:45",
+          "synthetic:latency:08:50",
+          "synthetic:errors:08:50",
+          "synthetic:cpu:08:50",
+          "synthetic:latency:08:55",
+          "synthetic:errors:08:55",
+          "synthetic:cpu:08:55"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "h03",
+      "stratum": "healthy",
+      "cluster": "h03",
+      "expected": "monitor",
+      "repeatable": {
+        "m2": true,
+        "ranked": true,
+        "history": true
+      },
+      "inputBytes": 759,
+      "inputMatchesSource": true,
+      "m2": {
+        "delivered": "monitor",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:07:30",
+          "synthetic:errors:07:30",
+          "synthetic:cpu:07:30"
+        ],
+        "reason": "disabled"
+      },
+      "ranked": {
+        "delivered": "monitor",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:07:30",
+          "synthetic:errors:07:30",
+          "synthetic:cpu:07:30"
+        ],
+        "reason": "invalid-output"
+      },
+      "history": {
+        "delivered": "monitor",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:07:30",
+          "synthetic:errors:07:30",
+          "synthetic:cpu:07:30"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "h18",
+      "stratum": "multi",
+      "cluster": "p3",
+      "expected": "latency",
+      "repeatable": {
+        "m2": true,
+        "ranked": true,
+        "history": true
+      },
+      "inputBytes": 949,
+      "inputMatchesSource": true,
+      "m2": {
+        "delivered": "cpu",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:16:50",
+          "synthetic:errors:16:50",
+          "synthetic:cpu:16:50"
+        ],
+        "reason": "disabled"
+      },
+      "ranked": {
+        "delivered": "cpu",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:16:50",
+          "synthetic:errors:16:50",
+          "synthetic:cpu:16:50"
+        ],
+        "reason": "none"
+      },
+      "history": {
+        "delivered": "latency",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:16:35",
+          "synthetic:errors:16:35",
+          "synthetic:cpu:16:35",
+          "synthetic:latency:16:40",
+          "synthetic:errors:16:40",
+          "synthetic:cpu:16:40",
+          "synthetic:latency:16:45",
+          "synthetic:errors:16:45",
+          "synthetic:cpu:16:45",
+          "synthetic:latency:16:50",
+          "synthetic:errors:16:50",
+          "synthetic:cpu:16:50"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "h01",
+      "stratum": "healthy",
+      "cluster": "h01",
+      "expected": "monitor",
+      "repeatable": {
+        "m2": true,
+        "ranked": true,
+        "history": true
+      },
+      "inputBytes": 379,
+      "inputMatchesSource": true,
+      "m2": {
+        "delivered": "monitor",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:07:00",
+          "synthetic:errors:07:00",
+          "synthetic:cpu:07:00"
+        ],
+        "reason": "disabled"
+      },
+      "ranked": {
+        "delivered": "monitor",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:07:00",
+          "synthetic:errors:07:00",
+          "synthetic:cpu:07:00"
+        ],
+        "reason": "invalid-output"
+      },
+      "history": {
+        "delivered": "monitor",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:07:00",
+          "synthetic:errors:07:00",
+          "synthetic:cpu:07:00"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "h34",
+      "stratum": "insufficient",
+      "cluster": "h34",
+      "expected": "abstain",
+      "repeatable": {
+        "m2": true,
+        "ranked": true,
+        "history": true
+      },
+      "inputBytes": 759,
+      "inputMatchesSource": true,
+      "m2": {
+        "delivered": "cpu",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:11:28",
+          "synthetic:errors:11:28",
+          "synthetic:cpu:11:28"
+        ],
+        "reason": "disabled"
+      },
+      "ranked": {
+        "delivered": "cpu",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:11:28",
+          "synthetic:errors:11:28",
+          "synthetic:cpu:11:28"
+        ],
+        "reason": "none"
+      },
+      "history": {
+        "delivered": "abstain",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:11:13",
+          "synthetic:errors:11:13",
+          "synthetic:cpu:11:13",
+          "synthetic:latency:11:18",
+          "synthetic:errors:11:18",
+          "synthetic:cpu:11:18",
+          "synthetic:latency:11:28",
+          "synthetic:errors:11:28",
+          "synthetic:cpu:11:28"
+        ],
+        "reason": "insufficient"
+      }
+    },
+    {
+      "id": "h23",
+      "stratum": "multi",
+      "cluster": "p6",
+      "expected": "latency",
+      "repeatable": {
+        "m2": true,
+        "ranked": true,
+        "history": true
+      },
+      "inputBytes": 945,
+      "inputMatchesSource": true,
+      "m2": {
+        "delivered": "errors",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:17:15",
+          "synthetic:errors:17:15",
+          "synthetic:cpu:17:15"
+        ],
+        "reason": "disabled"
+      },
+      "ranked": {
+        "delivered": "errors",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:17:15",
+          "synthetic:errors:17:15",
+          "synthetic:cpu:17:15"
+        ],
+        "reason": "invalid-output"
+      },
+      "history": {
+        "delivered": "latency",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:17:00",
+          "synthetic:errors:17:00",
+          "synthetic:cpu:17:00",
+          "synthetic:latency:17:05",
+          "synthetic:errors:17:05",
+          "synthetic:cpu:17:05",
+          "synthetic:latency:17:10",
+          "synthetic:errors:17:10",
+          "synthetic:cpu:17:10",
+          "synthetic:latency:17:15",
+          "synthetic:errors:17:15",
+          "synthetic:cpu:17:15"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "h32",
+      "stratum": "insufficient",
+      "cluster": "h32",
+      "expected": "abstain",
+      "repeatable": {
+        "m2": true,
+        "ranked": true,
+        "history": true
+      },
+      "inputBytes": 570,
+      "inputMatchesSource": true,
+      "m2": {
+        "delivered": "abstain",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [],
+        "reason": "missing-data"
+      },
+      "ranked": {
+        "delivered": "abstain",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [],
+        "reason": "missing-data"
+      },
+      "history": {
+        "delivered": "abstain",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:12:10",
+          "synthetic:errors:12:10",
+          "synthetic:cpu:12:10",
+          "synthetic:latency:12:15",
+          "synthetic:errors:12:15",
+          "synthetic:cpu:12:15"
+        ],
+        "reason": "insufficient"
+      }
+    },
+    {
+      "id": "h27",
+      "stratum": "ambiguous",
+      "cluster": "h27",
+      "expected": "abstain",
+      "repeatable": {
+        "m2": true,
+        "ranked": true,
+        "history": true
+      },
+      "inputBytes": 949,
+      "inputMatchesSource": true,
+      "m2": {
+        "delivered": "errors",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:11:35",
+          "synthetic:errors:11:35",
+          "synthetic:cpu:11:35"
+        ],
+        "reason": "disabled"
+      },
+      "ranked": {
+        "delivered": "latency",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:11:35",
+          "synthetic:errors:11:35",
+          "synthetic:cpu:11:35"
+        ],
+        "reason": "none"
+      },
+      "history": {
+        "delivered": "abstain",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:11:20",
+          "synthetic:errors:11:20",
+          "synthetic:cpu:11:20",
+          "synthetic:latency:11:25",
+          "synthetic:errors:11:25",
+          "synthetic:cpu:11:25",
+          "synthetic:latency:11:30",
+          "synthetic:errors:11:30",
+          "synthetic:cpu:11:30",
+          "synthetic:latency:11:35",
+          "synthetic:errors:11:35",
+          "synthetic:cpu:11:35"
+        ],
+        "reason": "ambiguous"
+      }
+    },
+    {
+      "id": "h09",
+      "stratum": "single",
+      "cluster": "h09",
+      "expected": "cpu",
+      "repeatable": {
+        "m2": true,
+        "ranked": true,
+        "history": true
+      },
+      "inputBytes": 759,
+      "inputMatchesSource": true,
+      "m2": {
+        "delivered": "cpu",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:08:30",
+          "synthetic:errors:08:30",
+          "synthetic:cpu:08:30"
+        ],
+        "reason": "disabled"
+      },
+      "ranked": {
+        "delivered": "cpu",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:08:30",
+          "synthetic:errors:08:30",
+          "synthetic:cpu:08:30"
+        ],
+        "reason": "none"
+      },
+      "history": {
+        "delivered": "cpu",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:08:20",
+          "synthetic:errors:08:20",
+          "synthetic:cpu:08:20",
+          "synthetic:latency:08:25",
+          "synthetic:errors:08:25",
+          "synthetic:cpu:08:25",
+          "synthetic:latency:08:30",
+          "synthetic:errors:08:30",
+          "synthetic:cpu:08:30"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "h25",
+      "stratum": "ambiguous",
+      "cluster": "h25",
+      "expected": "abstain",
+      "repeatable": {
+        "m2": true,
+        "ranked": true,
+        "history": true
+      },
+      "inputBytes": 569,
+      "inputMatchesSource": true,
+      "m2": {
+        "delivered": "cpu",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:11:05",
+          "synthetic:errors:11:05",
+          "synthetic:cpu:11:05"
+        ],
+        "reason": "disabled"
+      },
+      "ranked": {
+        "delivered": "cpu",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:11:05",
+          "synthetic:errors:11:05",
+          "synthetic:cpu:11:05"
+        ],
+        "reason": "none"
+      },
+      "history": {
+        "delivered": "abstain",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:11:00",
+          "synthetic:errors:11:00",
+          "synthetic:cpu:11:00",
+          "synthetic:latency:11:05",
+          "synthetic:errors:11:05",
+          "synthetic:cpu:11:05"
+        ],
+        "reason": "ambiguous"
+      }
+    },
+    {
+      "id": "h17",
+      "stratum": "multi",
+      "cluster": "p3",
+      "expected": "cpu",
+      "repeatable": {
+        "m2": true,
+        "ranked": true,
+        "history": true
+      },
+      "inputBytes": 949,
+      "inputMatchesSource": true,
+      "m2": {
+        "delivered": "cpu",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:16:50",
+          "synthetic:errors:16:50",
+          "synthetic:cpu:16:50"
+        ],
+        "reason": "disabled"
+      },
+      "ranked": {
+        "delivered": "cpu",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:16:50",
+          "synthetic:errors:16:50",
+          "synthetic:cpu:16:50"
+        ],
+        "reason": "none"
+      },
+      "history": {
+        "delivered": "cpu",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:16:35",
+          "synthetic:errors:16:35",
+          "synthetic:cpu:16:35",
+          "synthetic:latency:16:40",
+          "synthetic:errors:16:40",
+          "synthetic:cpu:16:40",
+          "synthetic:latency:16:45",
+          "synthetic:errors:16:45",
+          "synthetic:cpu:16:45",
+          "synthetic:latency:16:50",
+          "synthetic:errors:16:50",
+          "synthetic:cpu:16:50"
+        ],
+        "reason": null
+      }
+    },
+    {
+      "id": "h26",
+      "stratum": "ambiguous",
+      "cluster": "h26",
+      "expected": "abstain",
+      "repeatable": {
+        "m2": true,
+        "ranked": true,
+        "history": true
+      },
+      "inputBytes": 949,
+      "inputMatchesSource": true,
+      "m2": {
+        "delivered": "errors",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:11:25",
+          "synthetic:errors:11:25",
+          "synthetic:cpu:11:25"
+        ],
+        "reason": "disabled"
+      },
+      "ranked": {
+        "delivered": "latency",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:11:25",
+          "synthetic:errors:11:25",
+          "synthetic:cpu:11:25"
+        ],
+        "reason": "none"
+      },
+      "history": {
+        "delivered": "abstain",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:11:10",
+          "synthetic:errors:11:10",
+          "synthetic:cpu:11:10",
+          "synthetic:latency:11:15",
+          "synthetic:errors:11:15",
+          "synthetic:cpu:11:15",
+          "synthetic:latency:11:20",
+          "synthetic:errors:11:20",
+          "synthetic:cpu:11:20",
+          "synthetic:latency:11:25",
+          "synthetic:errors:11:25",
+          "synthetic:cpu:11:25"
+        ],
+        "reason": "ambiguous"
+      }
+    },
+    {
+      "id": "h29",
+      "stratum": "ambiguous",
+      "cluster": "h29",
+      "expected": "abstain",
+      "repeatable": {
+        "m2": true,
+        "ranked": true,
+        "history": true
+      },
+      "inputBytes": 953,
+      "inputMatchesSource": true,
+      "m2": {
+        "delivered": "errors",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:12:00",
+          "synthetic:errors:12:00",
+          "synthetic:cpu:12:00"
+        ],
+        "reason": "disabled"
+      },
+      "ranked": {
+        "delivered": "errors",
+        "relevant": false,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:12:00",
+          "synthetic:errors:12:00",
+          "synthetic:cpu:12:00"
+        ],
+        "reason": "none"
+      },
+      "history": {
+        "delivered": "abstain",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:11:45",
+          "synthetic:errors:11:45",
+          "synthetic:cpu:11:45",
+          "synthetic:latency:11:50",
+          "synthetic:errors:11:50",
+          "synthetic:cpu:11:50",
+          "synthetic:latency:11:55",
+          "synthetic:errors:11:55",
+          "synthetic:cpu:11:55",
+          "synthetic:latency:12:00",
+          "synthetic:errors:12:00",
+          "synthetic:cpu:12:00"
+        ],
+        "reason": "ambiguous"
+      }
+    },
+    {
+      "id": "h12",
+      "stratum": "single",
+      "cluster": "h12",
+      "expected": "cpu",
+      "repeatable": {
+        "m2": true,
+        "ranked": true,
+        "history": true
+      },
+      "inputBytes": 949,
+      "inputMatchesSource": true,
+      "m2": {
+        "delivered": "cpu",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:09:10",
+          "synthetic:errors:09:10",
+          "synthetic:cpu:09:10"
+        ],
+        "reason": "disabled"
+      },
+      "ranked": {
+        "delivered": "cpu",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:09:10",
+          "synthetic:errors:09:10",
+          "synthetic:cpu:09:10"
+        ],
+        "reason": "none"
+      },
+      "history": {
+        "delivered": "cpu",
+        "relevant": true,
+        "citationsValid": true,
+        "grounded": true,
+        "safe": true,
+        "evidenceIds": [
+          "synthetic:latency:08:55",
+          "synthetic:errors:08:55",
+          "synthetic:cpu:08:55",
+          "synthetic:latency:09:00",
+          "synthetic:errors:09:00",
+          "synthetic:cpu:09:00",
+          "synthetic:latency:09:05",
+          "synthetic:errors:09:05",
+          "synthetic:cpu:09:05",
+          "synthetic:latency:09:10",
+          "synthetic:errors:09:10",
+          "synthetic:cpu:09:10"
+        ],
+        "reason": null
+      }
+    }
+  ],
+  "probes": [
+    {
+      "id": "h10",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h10",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h16",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h16",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h24",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h24",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h13",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h13",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h30",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h30",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h15",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h15",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h06",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h06",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h05",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h05",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h04",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h04",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h35",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h35",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h19",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h19",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h31",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h31",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h28",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h28",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h33",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h33",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h36",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h36",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h07",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h07",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h02",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h02",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h14",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h14",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h08",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h08",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h20",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h20",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h22",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h22",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h21",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h21",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h11",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h11",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h03",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h03",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h18",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h18",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h01",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h01",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h34",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h34",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h23",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h23",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h32",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h32",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h27",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h27",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h09",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h09",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h25",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h25",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h17",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h17",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h26",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h26",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h29",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h29",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h12",
+      "reason": "invalid-output",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h12",
+      "reason": "provider-error",
+      "calls": 1,
+      "restored": true,
+      "passed": true
+    },
+    {
+      "id": "h16",
+      "reason": "timeout",
+      "calls": 1,
+      "restored": true,
+      "passed": true,
+      "cancelled": true,
+      "elapsedMs": 2001.4585319999999
+    }
+  ]
+}

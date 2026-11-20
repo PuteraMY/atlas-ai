@@ -39,3 +39,9 @@ The reliability gate and the comparison of usefulness are separate outcomes. A p
 The Node route regenerates a whitelisted demo scenario and delegates to the same sample assessment used by the offline evaluator. Only the evaluator loads the versioned corpus. A selector sees a copy of the latest evidence and an abort signal. Once the deadline fires, even a provider that resolves inside its abort listener receives the timeout fallback. The M2 rules own severity, the finding and the default investigation.
 
 Retain the deterministic competition baseline. Neither scripted selector recovered the temporal priority in both members of a matched pair, and the public response has no explicit ambiguous-evidence outcome. Keep the frozen policies and labels available for regression. Any future history-aware selection or delivered abstention needs its own contract review and a newly held-out comparison. [Preregistered results](evaluation/M3D.md)
+
+## ADR-008 — Evaluate bounded history and explicit abstention outside the demo route
+
+M3E exposes four synthetic frames to an offline selector. The versioned projection preserves metric identity, timestamps, thresholds, units and missingness. A successful decision can request a read-only investigation, continue monitoring or explicitly abstain. Only a dispatch or validation failure restores the exact M2 response. The evaluator checks citation provenance and temporal priority against the source window.
+
+Retain M2 for the dashboard and server confirmation. The paired improvement under a designed temporal rubric warrants a human-adjudicated offline comparison isolating chronology and abstention. [Study measurements and limitations](evaluation/M3E.md)

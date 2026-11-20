@@ -18,3 +18,5 @@ Run `npm run typecheck`, `npm run lint`, `npm test` and `npm run build` to verif
 After `npm ci`, run `npm run --silent --offline evaluate:provider` to print the measured JSON report. The runner uses synthetic fixtures and injected adapters, including four real two-second timeout probes. It requires no credentials. See the [M3C protocol and reference results](docs/evaluation/M3C.md).
 
 Run `npm run --silent --offline evaluate:holdout` for M3D's frozen 32-episode corpus. All three policies matched 20 primary investigations. Each delivered six of twelve required abstentions. The shipped deterministic assessment remains the competition baseline. [M3D results and reproduction instructions](docs/evaluation/M3D.md)
+
+Run `npm run --silent --offline evaluate:history` for the frozen M3E history and explicit-abstention study. The experiment scored 36/36 on its synthetic temporal-priority rubric. M2 remains the baseline for the dashboard and server confirmation. [Results, contract and study limits](docs/evaluation/M3E.md)
