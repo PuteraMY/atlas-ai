@@ -36,6 +36,15 @@ jobs:
         run: npm run --offline evaluate:holdout
       - name: Compare frozen history policies offline
         run: npm run --offline evaluate:history
+      - name: Run paired factorial study offline
+        run: |
+          npm run --silent --offline evaluate:factorial > "$RUNNER_TEMP/factorial.json"
+          node -e "const {rows, probes, ...summary} = require(process.env.RUNNER_TEMP + '/factorial.json'); console.log(JSON.stringify({...summary, timeoutProbes: probes.filter(p => p.cancelled)}))"
+      - name: Retain per-episode outcomes and fault measurements
+        uses: actions/upload-artifact@v4
+        with:
+          name: factorial-v1
+          path: ${{ runner.temp }}/factorial.json
       # The Playwright webServer builds the production client before starting its local Node preview.
       - name: Exercise the competition demo in the runner's Chrome
         run: |

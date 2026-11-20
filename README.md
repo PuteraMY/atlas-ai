@@ -20,3 +20,5 @@ After `npm ci`, run `npm run --silent --offline evaluate:provider` to print the 
 Run `npm run --silent --offline evaluate:holdout` for M3D's frozen 32-episode corpus. All three policies matched 20 primary investigations. Each delivered six of twelve required abstentions. The shipped deterministic assessment remains the competition baseline. [M3D results and reproduction instructions](docs/evaluation/M3D.md)
 
 Run `npm run --silent --offline evaluate:history` for the frozen M3E history and explicit-abstention study. The experiment scored 36/36 on its synthetic temporal-priority rubric. M2 remains the baseline for the dashboard and server confirmation. [Results, contract and study limits](docs/evaluation/M3E.md)
+
+Run `npm run --silent --offline evaluate:factorial` for the preregistered M3F comparison of snapshot/history and forced selection/explicit abstention. The experiment runs outside the application. [Factorial effects, limitations and reproduction](docs/evaluation/M3F.md)

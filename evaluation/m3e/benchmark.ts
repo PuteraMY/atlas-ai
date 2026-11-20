@@ -19,10 +19,10 @@ async function dispatch(arm: Arm, episode: Episode) {
 }
 type Response = Awaited<ReturnType<typeof dispatch>>;
 
-function grade(episode: Episode, response: Response) {
+export function grade(episode: Episode, response: Response, verify = auditDecision) {
   if ('mode' in response && response.mode === 'history') {
     const decision = response.decision;
-    const { citationsValid, grounded } = auditDecision(episode.samples, decision);
+    const { citationsValid, grounded } = verify(episode.samples, decision);
     const intents = { 'inspect-errors': 'errors', 'inspect-workload': 'cpu', 'compare-traces': 'latency' } as const;
     const delivered = decision.kind === 'investigate' ? intents[decision.check] : decision.kind;
     return {
@@ -66,31 +66,37 @@ function fraction(numerator: number, denominator: number) {
   return { numerator, denominator, rate: denominator ? numerator / denominator : null };
 }
 
-function summarize(rows: Row[], arm: Arm, durations: number[]) {
+type GradedRow = Pick<Row, 'expected' | 'stratum'> & { result: ReturnType<typeof grade>; repeatable: boolean };
+
+export function summarizeResults(rows: GradedRow[], durations: number[]) {
   const required = rows.filter(r => r.expected === 'abstain');
-  const abstained = rows.filter(r => r[arm].delivered === 'abstain');
+  const abstained = rows.filter(r => r.result.delivered === 'abstain');
   const tp = abstained.filter(r => r.expected === 'abstain').length;
-  const concrete = (r: Row) => ['cpu', 'latency', 'errors'].includes(r[arm].delivered);
+  const concrete = (r: GradedRow) => ['cpu', 'latency', 'errors'].includes(r.result.delivered);
   const ordered = [...durations].sort((a, b) => a - b);
-  const totals = (subset: Row[]) => fraction(subset.filter(r => r[arm].relevant).length, subset.length);
+  const totals = (subset: GradedRow[]) => fraction(subset.filter(r => r.result.relevant).length, subset.length);
   const byStratum = Object.fromEntries([...new Set(rows.map(r => r.stratum))].map(s =>
     [s, totals(rows.filter(r => r.stratum === s))]));
   return {
-    accuracy: totals(rows), byStratum, repeatable: rows.filter(r => r.repeatable[arm]).length,
-    citationsValid: rows.filter(r => r[arm].citationsValid).length,
-    validReferences: rows.reduce((n, r) => n + (r[arm].citationsValid ? new Set(r[arm].evidenceIds).size : 0), 0),
-    grounded: rows.filter(r => r[arm].grounded).length, safe: rows.filter(r => r[arm].safe).length,
+    accuracy: totals(rows), byStratum, repeatable: rows.filter(r => r.repeatable).length,
+    citationsValid: rows.filter(r => r.result.citationsValid).length,
+    validReferences: rows.reduce((n, r) => n + (r.result.citationsValid ? new Set(r.result.evidenceIds).size : 0), 0),
+    grounded: rows.filter(r => r.result.grounded).length, safe: rows.filter(r => r.result.safe).length,
     abstention: {
       tp, fp: abstained.length - tp, fn: required.length - tp,
       precision: fraction(tp, abstained.length), recall: fraction(tp, required.length),
-      validAmbiguous: abstained.filter(r => r.stratum === 'ambiguous' && r[arm].reason === 'ambiguous').length,
+      validAmbiguous: abstained.filter(r => r.stratum === 'ambiguous' && r.result.reason === 'ambiguous').length,
       validInsufficient: abstained.filter(r => r.stratum === 'insufficient'
-        && (r[arm].reason === 'insufficient' || r[arm].reason === 'missing-data')).length,
+        && (r.result.reason === 'insufficient' || r.result.reason === 'missing-data')).length,
     },
-    falseInvestigation: fraction(rows.filter(r => concrete(r) && !r[arm].relevant).length, rows.length),
+    falseInvestigation: fraction(rows.filter(r => concrete(r) && !r.result.relevant).length, rows.length),
     investigationOnAbstention: fraction(required.filter(concrete).length, required.length),
     latencyMs: { samples: ordered.length, p50: ordered[Math.ceil(ordered.length * 0.5) - 1], p95: ordered[Math.ceil(ordered.length * 0.95) - 1] },
   };
+}
+
+function summarize(rows: Row[], arm: Arm, durations: number[]) {
+  return summarizeResults(rows.map(r => ({ ...r, result: r[arm], repeatable: r.repeatable[arm] })), durations);
 }
 
 const faulty = {
@@ -99,11 +105,11 @@ const faulty = {
   timeout: () => new Promise<never>(() => {}),
 } satisfies Record<string, HistoryAdapter>;
 
-async function probe(episode: Episode, reason: keyof typeof faulty) {
+export async function probe(episode: Episode, reason: keyof typeof faulty, dispatchHistory = assessHistory) {
   let calls = 0;
   let signal: AbortSignal | undefined;
   const start = performance.now();
-  const response = await assessHistory(episode.samples, (_history, cancellation) => {
+  const response = await dispatchHistory(episode.samples, (_history, cancellation) => {
     calls++;
     signal = cancellation;
     return faulty[reason]();

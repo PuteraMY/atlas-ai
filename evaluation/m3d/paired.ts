@@ -10,14 +10,14 @@ function seededRandom(seed: number) {
   };
 }
 
-export function pairedDifference(pairs: Pair[]) {
+// Supplying ordered within-episode contrasts preserves the same cluster draws for each effect.
+export function pairedMean(pairs: { stratum: string; cluster: string; delta: number }[]) {
   if (!pairs.length) throw new Error('Missing paired observations');
   const strata = new Map<string, Map<string, number[]>>();
-  let wins = 0, losses = 0;
+  let totalDelta = 0;
   for (const row of pairs) {
-    const delta = Number(row.treatment) - Number(row.control);
-    if (delta > 0) wins++;
-    if (delta < 0) losses++;
+    const delta = row.delta;
+    totalDelta += delta;
     const clusters = strata.get(row.stratum) ?? new Map<string, number[]>();
     const cluster = clusters.get(row.cluster) ?? [];
     cluster.push(delta);
@@ -38,8 +38,14 @@ export function pairedDifference(pairs: Pair[]) {
     return 100 * total / pairs.length;
   }).sort((a, b) => a - b);
   return {
-    episodes: pairs.length, wins, losses, ties: pairs.length - wins - losses,
-    deltaPp: 100 * (wins - losses) / pairs.length,
+    episodes: pairs.length, deltaPp: 100 * totalDelta / pairs.length,
     interval95Pp: [replicates[Math.ceil(draws * 0.025) - 1], replicates[Math.ceil(draws * 0.975) - 1]],
   };
+}
+
+export function pairedDifference(pairs: Pair[]) {
+  const wins = pairs.filter(p => p.treatment && !p.control).length;
+  const losses = pairs.filter(p => p.control && !p.treatment).length;
+  const estimate = pairedMean(pairs.map(p => ({ ...p, delta: Number(p.treatment) - Number(p.control) })));
+  return { ...estimate, wins, losses, ties: pairs.length - wins - losses };
 }

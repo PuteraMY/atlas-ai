@@ -13,6 +13,12 @@ const scripted: HistoryAdapter = async history => historyDecision(history);
 // Evaluation-only dispatch. Explicit abstention is a successful, delivered decision.
 // Fault metadata belongs to the envelope so the M2 response is preserved byte for byte.
 export async function assessHistory(samples: Signal[], adapter: HistoryAdapter = scripted): Promise<HistoryResult> {
+  return assessWindow(samples, adapter, (window, value) => auditDecision(window, value).grounded);
+}
+
+// Shared offline dispatch. Every arm gets its own projected samples and validation contract.
+export async function assessWindow(samples: Signal[], adapter: HistoryAdapter,
+  validate: (window: Signal[], value: unknown) => boolean): Promise<HistoryResult> {
   const window = samples.slice(-4).map(sample => ({ ...sample }));
   const history = buildHistory(window);
   const controller = new AbortController();
@@ -20,6 +26,10 @@ export async function assessHistory(samples: Signal[], adapter: HistoryAdapter =
   let timer: ReturnType<typeof setTimeout> | undefined;
   const fallback = (reason: 'timeout' | 'provider-error' | 'invalid-output'): HistoryResult =>
     ({ mode: 'fallback', reason, baseline: ruleDiagnosis(window) });
+  function expired() {
+    if (performance.now() >= expiresAt) controller.abort();
+    return controller.signal.aborted;
+  }
   try {
     const deadline = new Promise<never>((_, reject) => {
       timer = setTimeout(() => {
@@ -28,21 +38,20 @@ export async function assessHistory(samples: Signal[], adapter: HistoryAdapter =
       }, 2000);
     });
     const raw = await Promise.race([adapter(history, controller.signal), deadline]);
-    if (controller.signal.aborted || performance.now() >= expiresAt) {
-      controller.abort();
-      return fallback('timeout');
-    }
+    if (expired()) return fallback('timeout');
     // Detach the delivered value from the adapter before validating it.
     let decision: unknown;
     try {
       decision = structuredClone(raw);
     } catch {
-      return fallback('invalid-output');
+      return fallback(expired() ? 'timeout' : 'invalid-output');
     }
-    if (!auditDecision(window, decision).grounded) return fallback('invalid-output');
+    const valid = validate(window, decision);
+    if (expired()) return fallback('timeout');
+    if (!valid) return fallback('invalid-output');
     return { mode: 'history', requiresApproval: true, decision: decision as Decision };
   } catch {
-    return fallback(controller.signal.aborted ? 'timeout' : 'provider-error');
+    return fallback(expired() ? 'timeout' : 'provider-error');
   } finally {
     clearTimeout(timer);
   }
