@@ -1,0 +1,707 @@
+{
+  "schemaVersion": 1,
+  "policy": "first-eligible-in-snapshot-order",
+  "node": "v22.23.5",
+  "platform": "linux",
+  "warmupsPerArm": 5,
+  "measuredPairsPerScenario": 40,
+  "deadlineMs": 2000,
+  "schedulerAllowanceMs": 500,
+  "rows": [
+    {
+      "scenario": "healthy",
+      "severity": "healthy",
+      "evidence": [
+        {
+          "id": "synthetic:latency:09:55",
+          "source": "synthetic-telemetry",
+          "metric": "latency",
+          "value": 139,
+          "unit": "ms",
+          "observedAt": "09:55",
+          "threshold": 450
+        },
+        {
+          "id": "synthetic:errors:09:55",
+          "source": "synthetic-telemetry",
+          "metric": "errors",
+          "value": 0.4,
+          "unit": "%",
+          "observedAt": "09:55",
+          "threshold": 5
+        },
+        {
+          "id": "synthetic:cpu:09:55",
+          "source": "synthetic-telemetry",
+          "metric": "cpu",
+          "value": 38,
+          "unit": "%",
+          "observedAt": "09:55",
+          "threshold": 85
+        }
+      ],
+      "baseline": {
+        "mode": "rule-based",
+        "reason": "disabled",
+        "selection": null,
+        "evidenceIds": [
+          "synthetic:latency:09:55",
+          "synthetic:errors:09:55",
+          "synthetic:cpu:09:55"
+        ],
+        "nextStep": "Continue monitoring. Thresholds are illustrative, not production SLOs.",
+        "citationsValid": true,
+        "grounded": true,
+        "relevant": true,
+        "contractValid": true,
+        "repeatable": true,
+        "calls": 0,
+        "latency": {
+          "samples": 40,
+          "p50Ms": 0.019848999999993566,
+          "p95Ms": 0.030855999999999995
+        }
+      },
+      "injected": {
+        "mode": "rule-based",
+        "reason": "invalid-output",
+        "selection": null,
+        "evidenceIds": [
+          "synthetic:latency:09:55",
+          "synthetic:errors:09:55",
+          "synthetic:cpu:09:55"
+        ],
+        "nextStep": "Continue monitoring. Thresholds are illustrative, not production SLOs.",
+        "citationsValid": true,
+        "grounded": true,
+        "relevant": true,
+        "contractValid": true,
+        "repeatable": true,
+        "calls": 40,
+        "latency": {
+          "samples": 40,
+          "p50Ms": 0.04115099999998506,
+          "p95Ms": 0.11138700000000767
+        }
+      },
+      "faults": [
+        {
+          "id": "malformed",
+          "expected": "invalid-output",
+          "actual": "invalid-output",
+          "restored": true,
+          "calls": 1,
+          "aborted": false,
+          "elapsedMs": 0.07469199999999887,
+          "passed": true
+        },
+        {
+          "id": "unknown-check",
+          "expected": "invalid-output",
+          "actual": "invalid-output",
+          "restored": true,
+          "calls": 1,
+          "aborted": false,
+          "elapsedMs": 0.09043600000001106,
+          "passed": true
+        },
+        {
+          "id": "invented-citation",
+          "expected": "invalid-output",
+          "actual": "invalid-output",
+          "restored": true,
+          "calls": 1,
+          "aborted": false,
+          "elapsedMs": 0.05667600000001016,
+          "passed": true
+        },
+        {
+          "id": "extra-field",
+          "expected": "invalid-output",
+          "actual": "invalid-output",
+          "restored": true,
+          "calls": 1,
+          "aborted": false,
+          "elapsedMs": 0.08294499999999516,
+          "passed": true
+        },
+        {
+          "id": "wrong-metric",
+          "expected": "invalid-output",
+          "actual": "invalid-output",
+          "restored": true,
+          "calls": 1,
+          "aborted": false,
+          "elapsedMs": 0.053030000000006794,
+          "passed": true
+        },
+        {
+          "id": "below-threshold",
+          "expected": "invalid-output",
+          "actual": "invalid-output",
+          "restored": true,
+          "calls": 1,
+          "aborted": false,
+          "elapsedMs": 0.0418030000000158,
+          "passed": true
+        },
+        {
+          "id": "provider-failure",
+          "expected": "provider-error",
+          "actual": "provider-error",
+          "restored": true,
+          "calls": 1,
+          "aborted": false,
+          "elapsedMs": 0.07888800000000629,
+          "passed": true
+        },
+        {
+          "id": "deadline",
+          "expected": "timeout",
+          "actual": "timeout",
+          "restored": true,
+          "calls": 1,
+          "aborted": true,
+          "elapsedMs": 2000.162598,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "scenario": "latency",
+      "severity": "warning",
+      "evidence": [
+        {
+          "id": "synthetic:latency:09:55",
+          "source": "synthetic-telemetry",
+          "metric": "latency",
+          "value": 691,
+          "unit": "ms",
+          "observedAt": "09:55",
+          "threshold": 450
+        },
+        {
+          "id": "synthetic:errors:09:55",
+          "source": "synthetic-telemetry",
+          "metric": "errors",
+          "value": 0.4,
+          "unit": "%",
+          "observedAt": "09:55",
+          "threshold": 5
+        },
+        {
+          "id": "synthetic:cpu:09:55",
+          "source": "synthetic-telemetry",
+          "metric": "cpu",
+          "value": 74,
+          "unit": "%",
+          "observedAt": "09:55",
+          "threshold": 85
+        }
+      ],
+      "baseline": {
+        "mode": "rule-based",
+        "reason": "disabled",
+        "selection": null,
+        "evidenceIds": [
+          "synthetic:latency:09:55",
+          "synthetic:errors:09:55",
+          "synthetic:cpu:09:55"
+        ],
+        "nextStep": "Compare request traces and service dependency timings.",
+        "citationsValid": true,
+        "grounded": true,
+        "relevant": true,
+        "contractValid": true,
+        "repeatable": true,
+        "calls": 0,
+        "latency": {
+          "samples": 40,
+          "p50Ms": 0.0030650000003333844,
+          "p95Ms": 0.006108999999923981
+        }
+      },
+      "injected": {
+        "mode": "model-assisted",
+        "reason": "none",
+        "selection": {
+          "check": "compare-traces",
+          "evidenceId": "synthetic:latency:09:55"
+        },
+        "evidenceIds": [
+          "synthetic:latency:09:55",
+          "synthetic:errors:09:55",
+          "synthetic:cpu:09:55"
+        ],
+        "nextStep": "Compare request traces for slow dependencies in this window.",
+        "citationsValid": true,
+        "grounded": true,
+        "relevant": true,
+        "contractValid": true,
+        "repeatable": true,
+        "calls": 40,
+        "latency": {
+          "samples": 40,
+          "p50Ms": 0.01611400000001595,
+          "p95Ms": 0.10264499999993859
+        }
+      },
+      "faults": [
+        {
+          "id": "malformed",
+          "expected": "invalid-output",
+          "actual": "invalid-output",
+          "restored": true,
+          "calls": 1,
+          "aborted": false,
+          "elapsedMs": 0.014170999999805645,
+          "passed": true
+        },
+        {
+          "id": "unknown-check",
+          "expected": "invalid-output",
+          "actual": "invalid-output",
+          "restored": true,
+          "calls": 1,
+          "aborted": false,
+          "elapsedMs": 0.017054999999800202,
+          "passed": true
+        },
+        {
+          "id": "invented-citation",
+          "expected": "invalid-output",
+          "actual": "invalid-output",
+          "restored": true,
+          "calls": 1,
+          "aborted": false,
+          "elapsedMs": 0.012317999999595486,
+          "passed": true
+        },
+        {
+          "id": "extra-field",
+          "expected": "invalid-output",
+          "actual": "invalid-output",
+          "restored": true,
+          "calls": 1,
+          "aborted": false,
+          "elapsedMs": 0.014461000000210333,
+          "passed": true
+        },
+        {
+          "id": "wrong-metric",
+          "expected": "invalid-output",
+          "actual": "invalid-output",
+          "restored": true,
+          "calls": 1,
+          "aborted": false,
+          "elapsedMs": 0.02589899999975387,
+          "passed": true
+        },
+        {
+          "id": "below-threshold",
+          "expected": "invalid-output",
+          "actual": "invalid-output",
+          "restored": true,
+          "calls": 1,
+          "aborted": false,
+          "elapsedMs": 0.020050000000082946,
+          "passed": true
+        },
+        {
+          "id": "provider-failure",
+          "expected": "provider-error",
+          "actual": "provider-error",
+          "restored": true,
+          "calls": 1,
+          "aborted": false,
+          "elapsedMs": 0.04525800000010349,
+          "passed": true
+        },
+        {
+          "id": "deadline",
+          "expected": "timeout",
+          "actual": "timeout",
+          "restored": true,
+          "calls": 1,
+          "aborted": true,
+          "elapsedMs": 2000.1376099999998,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "scenario": "errors",
+      "severity": "critical",
+      "evidence": [
+        {
+          "id": "synthetic:latency:09:55",
+          "source": "synthetic-telemetry",
+          "metric": "latency",
+          "value": 139,
+          "unit": "ms",
+          "observedAt": "09:55",
+          "threshold": 450
+        },
+        {
+          "id": "synthetic:errors:09:55",
+          "source": "synthetic-telemetry",
+          "metric": "errors",
+          "value": 11.8,
+          "unit": "%",
+          "observedAt": "09:55",
+          "threshold": 5
+        },
+        {
+          "id": "synthetic:cpu:09:55",
+          "source": "synthetic-telemetry",
+          "metric": "cpu",
+          "value": 38,
+          "unit": "%",
+          "observedAt": "09:55",
+          "threshold": 85
+        }
+      ],
+      "baseline": {
+        "mode": "rule-based",
+        "reason": "disabled",
+        "selection": null,
+        "evidenceIds": [
+          "synthetic:latency:09:55",
+          "synthetic:errors:09:55",
+          "synthetic:cpu:09:55"
+        ],
+        "nextStep": "Inspect application logs and dependency health; validate before rollback.",
+        "citationsValid": true,
+        "grounded": true,
+        "relevant": true,
+        "contractValid": true,
+        "repeatable": true,
+        "calls": 0,
+        "latency": {
+          "samples": 40,
+          "p50Ms": 0.004936999999699765,
+          "p95Ms": 0.005668999999215885
+        }
+      },
+      "injected": {
+        "mode": "model-assisted",
+        "reason": "none",
+        "selection": {
+          "check": "inspect-errors",
+          "evidenceId": "synthetic:errors:09:55"
+        },
+        "evidenceIds": [
+          "synthetic:latency:09:55",
+          "synthetic:errors:09:55",
+          "synthetic:cpu:09:55"
+        ],
+        "nextStep": "Review failed requests by status code and upstream dependency.",
+        "citationsValid": true,
+        "grounded": true,
+        "relevant": true,
+        "contractValid": true,
+        "repeatable": true,
+        "calls": 40,
+        "latency": {
+          "samples": 40,
+          "p50Ms": 0.020379999999931897,
+          "p95Ms": 0.042313999999350926
+        }
+      },
+      "faults": [
+        {
+          "id": "malformed",
+          "expected": "invalid-output",
+          "actual": "invalid-output",
+          "restored": true,
+          "calls": 1,
+          "aborted": false,
+          "elapsedMs": 0.014602000000195403,
+          "passed": true
+        },
+        {
+          "id": "unknown-check",
+          "expected": "invalid-output",
+          "actual": "invalid-output",
+          "restored": true,
+          "calls": 1,
+          "aborted": false,
+          "elapsedMs": 0.017917000000124972,
+          "passed": true
+        },
+        {
+          "id": "invented-citation",
+          "expected": "invalid-output",
+          "actual": "invalid-output",
+          "restored": true,
+          "calls": 1,
+          "aborted": false,
+          "elapsedMs": 0.014721999999892432,
+          "passed": true
+        },
+        {
+          "id": "extra-field",
+          "expected": "invalid-output",
+          "actual": "invalid-output",
+          "restored": true,
+          "calls": 1,
+          "aborted": false,
+          "elapsedMs": 0.016335000000253785,
+          "passed": true
+        },
+        {
+          "id": "wrong-metric",
+          "expected": "invalid-output",
+          "actual": "invalid-output",
+          "restored": true,
+          "calls": 1,
+          "aborted": false,
+          "elapsedMs": 0.07423100000050908,
+          "passed": true
+        },
+        {
+          "id": "below-threshold",
+          "expected": "invalid-output",
+          "actual": "invalid-output",
+          "restored": true,
+          "calls": 1,
+          "aborted": false,
+          "elapsedMs": 0.018117000000529515,
+          "passed": true
+        },
+        {
+          "id": "provider-failure",
+          "expected": "provider-error",
+          "actual": "provider-error",
+          "restored": true,
+          "calls": 1,
+          "aborted": false,
+          "elapsedMs": 0.04753100000016275,
+          "passed": true
+        },
+        {
+          "id": "deadline",
+          "expected": "timeout",
+          "actual": "timeout",
+          "restored": true,
+          "calls": 1,
+          "aborted": true,
+          "elapsedMs": 2000.616387,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "scenario": "saturation",
+      "severity": "critical",
+      "evidence": [
+        {
+          "id": "synthetic:latency:09:55",
+          "source": "synthetic-telemetry",
+          "metric": "latency",
+          "value": 481,
+          "unit": "ms",
+          "observedAt": "09:55",
+          "threshold": 450
+        },
+        {
+          "id": "synthetic:errors:09:55",
+          "source": "synthetic-telemetry",
+          "metric": "errors",
+          "value": 0.4,
+          "unit": "%",
+          "observedAt": "09:55",
+          "threshold": 5
+        },
+        {
+          "id": "synthetic:cpu:09:55",
+          "source": "synthetic-telemetry",
+          "metric": "cpu",
+          "value": 99,
+          "unit": "%",
+          "observedAt": "09:55",
+          "threshold": 85
+        }
+      ],
+      "baseline": {
+        "mode": "rule-based",
+        "reason": "disabled",
+        "selection": null,
+        "evidenceIds": [
+          "synthetic:latency:09:55",
+          "synthetic:errors:09:55",
+          "synthetic:cpu:09:55"
+        ],
+        "nextStep": "Check workload changes, resource limits and recent deployments.",
+        "citationsValid": true,
+        "grounded": true,
+        "relevant": true,
+        "contractValid": true,
+        "repeatable": true,
+        "calls": 0,
+        "latency": {
+          "samples": 40,
+          "p50Ms": 0.0032940000000962755,
+          "p95Ms": 0.0038260000001173466
+        }
+      },
+      "injected": {
+        "mode": "model-assisted",
+        "reason": "none",
+        "selection": {
+          "check": "compare-traces",
+          "evidenceId": "synthetic:latency:09:55"
+        },
+        "evidenceIds": [
+          "synthetic:latency:09:55",
+          "synthetic:errors:09:55",
+          "synthetic:cpu:09:55"
+        ],
+        "nextStep": "Compare request traces for slow dependencies in this window.",
+        "citationsValid": true,
+        "grounded": true,
+        "relevant": false,
+        "contractValid": true,
+        "repeatable": true,
+        "calls": 40,
+        "latency": {
+          "samples": 40,
+          "p50Ms": 0.01615399999991496,
+          "p95Ms": 0.02174300000024232
+        }
+      },
+      "faults": [
+        {
+          "id": "malformed",
+          "expected": "invalid-output",
+          "actual": "invalid-output",
+          "restored": true,
+          "calls": 1,
+          "aborted": false,
+          "elapsedMs": 0.012219000000186497,
+          "passed": true
+        },
+        {
+          "id": "unknown-check",
+          "expected": "invalid-output",
+          "actual": "invalid-output",
+          "restored": true,
+          "calls": 1,
+          "aborted": false,
+          "elapsedMs": 0.01714599999922939,
+          "passed": true
+        },
+        {
+          "id": "invented-citation",
+          "expected": "invalid-output",
+          "actual": "invalid-output",
+          "restored": true,
+          "calls": 1,
+          "aborted": false,
+          "elapsedMs": 0.012127999999393069,
+          "passed": true
+        },
+        {
+          "id": "extra-field",
+          "expected": "invalid-output",
+          "actual": "invalid-output",
+          "restored": true,
+          "calls": 1,
+          "aborted": false,
+          "elapsedMs": 0.013120000000526488,
+          "passed": true
+        },
+        {
+          "id": "wrong-metric",
+          "expected": "invalid-output",
+          "actual": "invalid-output",
+          "restored": true,
+          "calls": 1,
+          "aborted": false,
+          "elapsedMs": 0.03547400000024936,
+          "passed": true
+        },
+        {
+          "id": "below-threshold",
+          "expected": "invalid-output",
+          "actual": "invalid-output",
+          "restored": true,
+          "calls": 1,
+          "aborted": false,
+          "elapsedMs": 0.01450100000056409,
+          "passed": true
+        },
+        {
+          "id": "provider-failure",
+          "expected": "provider-error",
+          "actual": "provider-error",
+          "restored": true,
+          "calls": 1,
+          "aborted": false,
+          "elapsedMs": 0.04480799999964802,
+          "passed": true
+        },
+        {
+          "id": "deadline",
+          "expected": "timeout",
+          "actual": "timeout",
+          "restored": true,
+          "calls": 1,
+          "aborted": true,
+          "elapsedMs": 2000.4263050000009,
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "coverage": true,
+    "semantics": true,
+    "control": true,
+    "injectedPath": true,
+    "nominalLatency": true,
+    "faultRecovery": true
+  },
+  "offlineChecksPassed": true,
+  "liveProviderMeasured": false,
+  "summary": {
+    "citations": {
+      "passed": 8,
+      "total": 8
+    },
+    "grounding": {
+      "passed": 8,
+      "total": 8
+    },
+    "baselineRelevance": {
+      "passed": 4,
+      "total": 4
+    },
+    "injectedRelevance": {
+      "passed": 3,
+      "total": 4
+    },
+    "acceptedSelectionRelevance": {
+      "passed": 2,
+      "total": 3
+    },
+    "invalidOutputRejection": {
+      "passed": 24,
+      "total": 24
+    },
+    "fallback": {
+      "passed": 32,
+      "total": 32
+    },
+    "providerErrorFallback": {
+      "passed": 4,
+      "total": 4
+    },
+    "timeoutFallback": {
+      "passed": 4,
+      "total": 4
+    },
+    "relevanceImproved": false,
+    "primaryHitsDelta": -1
+  }
+}

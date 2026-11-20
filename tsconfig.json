@@ -24,6 +24,7 @@
     "src",
     "vite.config.ts",
     "playwright.config.ts",
-    "tests/browser"
+    "tests/browser",
+    "evaluation"
   ]
 }

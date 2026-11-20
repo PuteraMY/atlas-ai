@@ -4,6 +4,7 @@ on:
     paths:
       - 'src/**'
       - 'server/**'
+      - 'evaluation/**'
       - 'package.json'
       - 'package-lock.json'
       - 'tsconfig.json'
@@ -27,4 +28,6 @@ jobs:
       - run: npm run typecheck
       - run: npm run lint
       - run: npm test
+      - name: Evaluate injected providers offline
+        run: npm run --offline evaluate:provider
       - run: npm run build
