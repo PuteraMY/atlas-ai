@@ -80,6 +80,15 @@ jobs:
         with:
           name: source-freshness-v1
           path: ${{ runner.temp }}/sources.json
+      - name: Evaluate receiver and source clock trust offline
+        id: clock_trust
+        run: npm run --silent --offline evaluate:clock-trust > "$RUNNER_TEMP/clock-trust.json"
+      - name: Retain clock-trust decisions and recovery measurements
+        if: "!cancelled() && (steps.clock_trust.outcome == 'success' || steps.clock_trust.outcome == 'failure')"
+        uses: actions/upload-artifact@v4
+        with:
+          name: clock-trust-v1
+          path: ${{ runner.temp }}/clock-trust.json
       # The Playwright webServer builds the production client before starting its local Node preview.
       - name: Exercise the competition demo in the runner's Chrome
         run: |

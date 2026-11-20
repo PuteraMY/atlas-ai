@@ -28,3 +28,5 @@ Run `npm run --silent --offline evaluate:cost` for the M3G study of missing fram
 Run `npm run --silent --offline evaluate:freshness` to reproduce M3H's paired comparison at a declared replay decision time. It measures the cost of acting on stale or missing observations and checks source verification on faults. [Freshness contract, results and limitations](docs/evaluation/M3H.md)
 
 Run `npm run --silent --offline evaluate:sources` for M3I's paired study of independent metric clocks, packet arrival order and calendar boundaries. [Measurements, compatibility limits and reproduction](docs/evaluation/M3I.md)
+
+Run `npm run --silent --offline evaluate:clock-trust` to compare frozen M3I with clock- and restart-aware policies on 32 new matched pairs. [Clock trust, decision costs and reproduction](docs/evaluation/M3J.md)

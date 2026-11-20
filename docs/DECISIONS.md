@@ -67,3 +67,9 @@ Keep M2 in the application. The new contract was evaluated on a deliberately bal
 M3I evaluates three independently sampled synthetic streams. The receiver clock determines which packets exist at decision time. Validated UTC observation times establish the latest value and observed breach order. A source-specific skew window expresses uncertainty in that order. The experiment verifies telemetry on an untrusted, conflicting, stale or missing required end. The packet selector and compatibility bridge are used only by the offline runner.
 
 Retain M2 in the demo. The operator budgets, label rubric and designed counterfactual population need independent external validation before changing a product decision. [Source-clock study](evaluation/M3I.md)
+
+## ADR-013 — Bound event time and isolate histories across restart and cadence changes
+
+The offline M3J experiment uses receiver uncertainty to determine packet visibility, a synthetic control-plane ledger to identify source epochs and cadence segments, and calibration plus drift to bound observation time. Verify telemetry when a required end cannot be certified across those bounds. Only observations in the active epoch and segment can support the observed breach order. Fingerprint the earlier selector before constructing new cases so the comparison continues to exercise the merged implementation.
+
+Keep M2 in the competition route. The positive synthetic result justifies validation of clock assumptions and control-plane provenance before any product proposal. [M3J measurements and limits](evaluation/M3J.md)

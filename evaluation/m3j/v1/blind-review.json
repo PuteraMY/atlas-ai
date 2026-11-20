@@ -1,0 +1,322 @@
+[
+  {
+    "id": "x03aa4e62729",
+    "primary": "latency",
+    "degraded": false
+  },
+  {
+    "id": "x0fcd047b6d8",
+    "primary": "abstain",
+    "degraded": true
+  },
+  {
+    "id": "x13c0607d2ec",
+    "primary": "abstain",
+    "degraded": true
+  },
+  {
+    "id": "x182ec03b24f",
+    "primary": "latency",
+    "degraded": false
+  },
+  {
+    "id": "x1a92005b685",
+    "primary": "errors",
+    "degraded": false
+  },
+  {
+    "id": "x24dce6aa8f6",
+    "primary": "abstain",
+    "degraded": true
+  },
+  {
+    "id": "x2743678db13",
+    "primary": "latency",
+    "degraded": false
+  },
+  {
+    "id": "x2a00e918a47",
+    "primary": "abstain",
+    "degraded": true
+  },
+  {
+    "id": "x2a0dfde7ffe",
+    "primary": "abstain",
+    "degraded": true
+  },
+  {
+    "id": "x327ece16168",
+    "primary": "abstain",
+    "degraded": true
+  },
+  {
+    "id": "x32bc2dc874e",
+    "primary": "cpu",
+    "degraded": false
+  },
+  {
+    "id": "x336adc77df6",
+    "primary": "cpu",
+    "degraded": false
+  },
+  {
+    "id": "x36dfe7f3a67",
+    "primary": "cpu",
+    "degraded": false
+  },
+  {
+    "id": "x3bed59f5b3c",
+    "primary": "abstain",
+    "degraded": true
+  },
+  {
+    "id": "x416ffb37f54",
+    "primary": "abstain",
+    "degraded": true
+  },
+  {
+    "id": "x443edc3e496",
+    "primary": "cpu",
+    "degraded": false
+  },
+  {
+    "id": "x458ef1a4e39",
+    "primary": "cpu",
+    "degraded": false
+  },
+  {
+    "id": "x45b37aa5a64",
+    "primary": "latency",
+    "degraded": false
+  },
+  {
+    "id": "x475551aa0c3",
+    "primary": "abstain",
+    "degraded": true
+  },
+  {
+    "id": "x47c19042fff",
+    "primary": "latency",
+    "degraded": false
+  },
+  {
+    "id": "x4a5f6ddda3f",
+    "primary": "cpu",
+    "degraded": false
+  },
+  {
+    "id": "x509bbde0eaa",
+    "primary": "abstain",
+    "degraded": true
+  },
+  {
+    "id": "x54aaa35e45f",
+    "primary": "monitor",
+    "degraded": false
+  },
+  {
+    "id": "x54deceabeae",
+    "primary": "abstain",
+    "degraded": true
+  },
+  {
+    "id": "x55aded1297a",
+    "primary": "abstain",
+    "degraded": true
+  },
+  {
+    "id": "x56ee0d228bd",
+    "primary": "abstain",
+    "degraded": false
+  },
+  {
+    "id": "x5903d51b725",
+    "primary": "monitor",
+    "degraded": false
+  },
+  {
+    "id": "x5ae561e7f1a",
+    "primary": "abstain",
+    "degraded": true
+  },
+  {
+    "id": "x5d9fe647903",
+    "primary": "abstain",
+    "degraded": false
+  },
+  {
+    "id": "x61f6b53cc4e",
+    "primary": "abstain",
+    "degraded": true
+  },
+  {
+    "id": "x62ece0ebce8",
+    "primary": "latency",
+    "degraded": false
+  },
+  {
+    "id": "x636237a75bc",
+    "primary": "monitor",
+    "degraded": false
+  },
+  {
+    "id": "x63c0c3f6a40",
+    "primary": "abstain",
+    "degraded": true
+  },
+  {
+    "id": "x676897ae8eb",
+    "primary": "monitor",
+    "degraded": false
+  },
+  {
+    "id": "x6924ca500e5",
+    "primary": "errors",
+    "degraded": false
+  },
+  {
+    "id": "x6f868eb01d5",
+    "primary": "abstain",
+    "degraded": false
+  },
+  {
+    "id": "x70960c29d9f",
+    "primary": "abstain",
+    "degraded": false
+  },
+  {
+    "id": "x7601b8e4480",
+    "primary": "errors",
+    "degraded": false
+  },
+  {
+    "id": "x7bcc1b80dba",
+    "primary": "latency",
+    "degraded": false
+  },
+  {
+    "id": "x7cfb2682618",
+    "primary": "latency",
+    "degraded": false
+  },
+  {
+    "id": "x7ef9b520552",
+    "primary": "abstain",
+    "degraded": true
+  },
+  {
+    "id": "x80f57247736",
+    "primary": "abstain",
+    "degraded": true
+  },
+  {
+    "id": "x8733ed34e0c",
+    "primary": "errors",
+    "degraded": false
+  },
+  {
+    "id": "x889235abb46",
+    "primary": "latency",
+    "degraded": false
+  },
+  {
+    "id": "x8da09b0f2cc",
+    "primary": "abstain",
+    "degraded": false
+  },
+  {
+    "id": "x8e56775f110",
+    "primary": "monitor",
+    "degraded": false
+  },
+  {
+    "id": "x8f9f54b28e4",
+    "primary": "abstain",
+    "degraded": true
+  },
+  {
+    "id": "xa23a9584f07",
+    "primary": "latency",
+    "degraded": false
+  },
+  {
+    "id": "xad48de76ab3",
+    "primary": "abstain",
+    "degraded": true
+  },
+  {
+    "id": "xc4d9c036a4f",
+    "primary": "cpu",
+    "degraded": false
+  },
+  {
+    "id": "xc8734d2b404",
+    "primary": "errors",
+    "degraded": false
+  },
+  {
+    "id": "xca142062adc",
+    "primary": "errors",
+    "degraded": false
+  },
+  {
+    "id": "xcb3d03c8c52",
+    "primary": "abstain",
+    "degraded": true
+  },
+  {
+    "id": "xd1f15297a2f",
+    "primary": "cpu",
+    "degraded": false
+  },
+  {
+    "id": "xd87c3dd5d42",
+    "primary": "abstain",
+    "degraded": true
+  },
+  {
+    "id": "xd966125d24a",
+    "primary": "latency",
+    "degraded": false
+  },
+  {
+    "id": "xdfabac78c66",
+    "primary": "cpu",
+    "degraded": false
+  },
+  {
+    "id": "xe9961b41b88",
+    "primary": "latency",
+    "degraded": false
+  },
+  {
+    "id": "xe99a436431b",
+    "primary": "errors",
+    "degraded": false
+  },
+  {
+    "id": "xee04cac14a9",
+    "primary": "errors",
+    "degraded": false
+  },
+  {
+    "id": "xf0abde41d75",
+    "primary": "latency",
+    "degraded": false
+  },
+  {
+    "id": "xf236819b21b",
+    "primary": "cpu",
+    "degraded": false
+  },
+  {
+    "id": "xf26bd0954ee",
+    "primary": "abstain",
+    "degraded": true
+  },
+  {
+    "id": "xfa51ce9f544",
+    "primary": "abstain",
+    "degraded": true
+  }
+]
