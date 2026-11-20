@@ -3,7 +3,7 @@ import type { DiagnosisResponse } from '../src/diagnosis-contract';
 import type { Evidence } from '../src/diagnostics';
 import { incidentThresholds } from '../src/engine';
 
-const checks: Record<Evidence['metric'], NonNullable<DiagnosisResponse['selection']>['check']> = {
+export const checks: Record<Evidence['metric'], NonNullable<DiagnosisResponse['selection']>['check']> = {
   latency: 'compare-traces', errors: 'inspect-errors', cpu: 'inspect-workload',
 };
 
