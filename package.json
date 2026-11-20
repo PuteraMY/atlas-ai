@@ -10,7 +10,8 @@
     "test": "vitest run",
     "lint": "eslint .",
     "test:browser": "playwright test",
-    "evaluate:provider": "tsx evaluation/cli.ts"
+    "evaluate:provider": "tsx evaluation/cli.ts",
+    "evaluate:holdout": "tsx evaluation/m3d/cli.ts"
   },
   "dependencies": {
     "react": "^18.3.1",

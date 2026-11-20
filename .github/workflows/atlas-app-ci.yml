@@ -5,6 +5,8 @@ on:
       - 'src/**'
       - 'server/**'
       - 'evaluation/**'
+      - 'tests/browser/**'
+      - 'playwright.config.ts'
       - 'package.json'
       - 'package-lock.json'
       - 'tsconfig.json'
@@ -30,4 +32,11 @@ jobs:
       - run: npm test
       - name: Evaluate injected providers offline
         run: npm run --offline evaluate:provider
-      - run: npm run build
+      - name: Score frozen synthetic holdout offline
+        run: npm run --offline evaluate:holdout
+      # The Playwright webServer builds the production client before starting its local Node preview.
+      - name: Exercise the competition demo in the runner's Chrome
+        run: |
+          export PLAYWRIGHT_CHROMIUM_EXECUTABLE="$(command -v google-chrome)"
+          "$PLAYWRIGHT_CHROMIUM_EXECUTABLE" --version
+          npm run test:browser

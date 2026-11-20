@@ -33,3 +33,9 @@ A citation resolves against the active fixture by metric, observation time and v
 M3C runs the existing server assessment with its disabled-provider path and with a scripted, evidence-only selector. The runner stays outside the application bundle. A predeclared scenario rubric scores the actual returned investigation and distinguishes citation validity, threshold support and primary-incident relevance. Fault cases require exact baseline restoration apart from the expected reason. Measured CLI timings use the real server deadline. Unit tests use virtual time for deadline assertions.
 
 The reliability gate and the comparison of usefulness are separate outcomes. A passing harness can report that the baseline outperformed the injected selector. See the [evaluation protocol and measurements](evaluation/M3C.md) and [provider enablement gates](evaluation/ENABLEMENT.md).
+
+## ADR-007 — Keep the ranking experiment offline and preserve the scenario boundary
+
+The Node route regenerates a whitelisted demo scenario and delegates to the same sample assessment used by the offline evaluator. Only the evaluator loads the versioned corpus. A selector sees a copy of the latest evidence and an abort signal. Once the deadline fires, even a provider that resolves inside its abort listener receives the timeout fallback. The M2 rules own severity, the finding and the default investigation.
+
+Retain the deterministic competition baseline. Neither scripted selector recovered the temporal priority in both members of a matched pair, and the public response has no explicit ambiguous-evidence outcome. Keep the frozen policies and labels available for regression. Any future history-aware selection or delivered abstention needs its own contract review and a newly held-out comparison. [Preregistered results](evaluation/M3D.md)
