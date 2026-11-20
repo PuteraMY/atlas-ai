@@ -45,3 +45,7 @@ Retain the deterministic competition baseline. Neither scripted selector recover
 M3E exposes four synthetic frames to an offline selector. The versioned projection preserves metric identity, timestamps, thresholds, units and missingness. A successful decision can request a read-only investigation, continue monitoring or explicitly abstain. Only a dispatch or validation failure restores the exact M2 response. The evaluator checks citation provenance and temporal priority against the source window.
 
 Retain M2 for the dashboard and server confirmation. The paired improvement under a designed temporal rubric warrants a human-adjudicated offline comparison isolating chronology and abstention. [Study measurements and limitations](evaluation/M3E.md)
+
+## ADR-009 — Separate chronology and permission to abstain in the offline evaluation
+
+All four experimental arms share the selector, validation boundary, thresholds, citation convention, tie-break and fault recovery. Evidence is projected before dispatch. An ambiguous snapshot can support several checks while providing no information about which breach started first. A visible history can resolve that ordering, or justify an explicit abstention for tied onsets or missing observations. Keep M2 in the competition demo and use a human-labeled offline checkpoint before considering any product change. [Factorial study](evaluation/M3F.md)
