@@ -1,0 +1,434 @@
+[
+  {
+    "id": "03752e446781b2ef",
+    "primary": "abstain",
+    "status": "missing-latest",
+    "latestMissing": true
+  },
+  {
+    "id": "043db79616fee751",
+    "primary": "cpu",
+    "status": "fresh-complete",
+    "latestMissing": false
+  },
+  {
+    "id": "04fb1177a7dd99a0",
+    "primary": "monitor",
+    "status": "fresh-complete",
+    "latestMissing": false
+  },
+  {
+    "id": "069d8ac8d1418030",
+    "primary": "monitor",
+    "status": "fresh-complete",
+    "latestMissing": false
+  },
+  {
+    "id": "07d5a2d30c362d36",
+    "primary": "errors",
+    "status": "fresh-complete",
+    "latestMissing": false
+  },
+  {
+    "id": "084c733945193806",
+    "primary": "abstain",
+    "status": "fresh-complete",
+    "latestMissing": false
+  },
+  {
+    "id": "0a855da39ebba1d1",
+    "primary": "abstain",
+    "status": "stale",
+    "latestMissing": true
+  },
+  {
+    "id": "0b5ce2722e9b025a",
+    "primary": "monitor",
+    "status": "fresh-complete",
+    "latestMissing": false
+  },
+  {
+    "id": "13051055c5d8ba3f",
+    "primary": "abstain",
+    "status": "missing-latest",
+    "latestMissing": true
+  },
+  {
+    "id": "1a89c3876fe1b63f",
+    "primary": "errors",
+    "status": "fresh-complete",
+    "latestMissing": false
+  },
+  {
+    "id": "1f880928f720329e",
+    "primary": "cpu",
+    "status": "fresh-complete",
+    "latestMissing": false
+  },
+  {
+    "id": "24fb02a984c210e1",
+    "primary": "abstain",
+    "status": "unknown",
+    "latestMissing": null
+  },
+  {
+    "id": "259bcea2bcd89297",
+    "primary": "abstain",
+    "status": "stale",
+    "latestMissing": true
+  },
+  {
+    "id": "261d323307e80574",
+    "primary": "latency",
+    "status": "fresh-complete",
+    "latestMissing": false
+  },
+  {
+    "id": "2623d427a27a2689",
+    "primary": "abstain",
+    "status": "stale",
+    "latestMissing": true
+  },
+  {
+    "id": "2d261e85cd34eeca",
+    "primary": "cpu",
+    "status": "fresh-complete",
+    "latestMissing": false
+  },
+  {
+    "id": "326751d85b202869",
+    "primary": "monitor",
+    "status": "fresh-complete",
+    "latestMissing": false
+  },
+  {
+    "id": "34ca6505d263de40",
+    "primary": "abstain",
+    "status": "fresh-complete",
+    "latestMissing": false
+  },
+  {
+    "id": "3ce7943f95713b64",
+    "primary": "abstain",
+    "status": "fresh-incomplete",
+    "latestMissing": false
+  },
+  {
+    "id": "3fbade19dff701ab",
+    "primary": "monitor",
+    "status": "fresh-complete",
+    "latestMissing": false
+  },
+  {
+    "id": "5141d610a1c142b0",
+    "primary": "latency",
+    "status": "fresh-complete",
+    "latestMissing": false
+  },
+  {
+    "id": "5184662d4e04ef91",
+    "primary": "latency",
+    "status": "fresh-complete",
+    "latestMissing": false
+  },
+  {
+    "id": "52b5d135813b7f4e",
+    "primary": "abstain",
+    "status": "fresh-incomplete",
+    "latestMissing": false
+  },
+  {
+    "id": "56c5020a3c1591d5",
+    "primary": "abstain",
+    "status": "fresh-complete",
+    "latestMissing": false
+  },
+  {
+    "id": "5c9bec5115a93e6f",
+    "primary": "abstain",
+    "status": "unknown",
+    "latestMissing": null
+  },
+  {
+    "id": "5ddf046974d2b15e",
+    "primary": "abstain",
+    "status": "fresh-complete",
+    "latestMissing": false
+  },
+  {
+    "id": "62791327bb2e12be",
+    "primary": "abstain",
+    "status": "missing-latest",
+    "latestMissing": true
+  },
+  {
+    "id": "648a1509ea6f2421",
+    "primary": "abstain",
+    "status": "stale",
+    "latestMissing": true
+  },
+  {
+    "id": "64cec042b143bec7",
+    "primary": "abstain",
+    "status": "unknown",
+    "latestMissing": null
+  },
+  {
+    "id": "69e05d3c60159fbd",
+    "primary": "monitor",
+    "status": "fresh-complete",
+    "latestMissing": false
+  },
+  {
+    "id": "700cf9e5469faeaa",
+    "primary": "abstain",
+    "status": "fresh-complete",
+    "latestMissing": false
+  },
+  {
+    "id": "754f1bb535d44de6",
+    "primary": "abstain",
+    "status": "missing-latest",
+    "latestMissing": true
+  },
+  {
+    "id": "792aa91376700264",
+    "primary": "latency",
+    "status": "fresh-complete",
+    "latestMissing": false
+  },
+  {
+    "id": "7bc9192fb254b1c1",
+    "primary": "abstain",
+    "status": "stale",
+    "latestMissing": true
+  },
+  {
+    "id": "7cbc7403c03fb5f8",
+    "primary": "abstain",
+    "status": "missing-latest",
+    "latestMissing": true
+  },
+  {
+    "id": "7fbcc2123670a56b",
+    "primary": "abstain",
+    "status": "unknown",
+    "latestMissing": null
+  },
+  {
+    "id": "84cf5ef0640706e4",
+    "primary": "abstain",
+    "status": "fresh-incomplete",
+    "latestMissing": false
+  },
+  {
+    "id": "85e69ae73d5a0bd6",
+    "primary": "abstain",
+    "status": "fresh-incomplete",
+    "latestMissing": false
+  },
+  {
+    "id": "86641075d5d4fbb0",
+    "primary": "abstain",
+    "status": "fresh-complete",
+    "latestMissing": false
+  },
+  {
+    "id": "8675009a2683f66e",
+    "primary": "abstain",
+    "status": "fresh-complete",
+    "latestMissing": false
+  },
+  {
+    "id": "927c0f63168adadd",
+    "primary": "abstain",
+    "status": "fresh-complete",
+    "latestMissing": false
+  },
+  {
+    "id": "92aa3f5961094e0b",
+    "primary": "latency",
+    "status": "fresh-complete",
+    "latestMissing": false
+  },
+  {
+    "id": "9480b9f2f06bf5bd",
+    "primary": "abstain",
+    "status": "unknown",
+    "latestMissing": null
+  },
+  {
+    "id": "98c2bb92ce178c72",
+    "primary": "abstain",
+    "status": "missing-latest",
+    "latestMissing": true
+  },
+  {
+    "id": "99182cf03c1cf969",
+    "primary": "abstain",
+    "status": "fresh-complete",
+    "latestMissing": false
+  },
+  {
+    "id": "99c367a685a717ab",
+    "primary": "abstain",
+    "status": "stale",
+    "latestMissing": true
+  },
+  {
+    "id": "a05df103758c2102",
+    "primary": "abstain",
+    "status": "fresh-complete",
+    "latestMissing": false
+  },
+  {
+    "id": "a0a674159312d27e",
+    "primary": "abstain",
+    "status": "unknown",
+    "latestMissing": null
+  },
+  {
+    "id": "a461b1c9b8bce2c3",
+    "primary": "errors",
+    "status": "fresh-complete",
+    "latestMissing": false
+  },
+  {
+    "id": "a9d384550eeb3214",
+    "primary": "abstain",
+    "status": "fresh-incomplete",
+    "latestMissing": false
+  },
+  {
+    "id": "ac43af81f3c84f1b",
+    "primary": "abstain",
+    "status": "missing-latest",
+    "latestMissing": true
+  },
+  {
+    "id": "bbd9ecf9250ae4c8",
+    "primary": "abstain",
+    "status": "stale",
+    "latestMissing": true
+  },
+  {
+    "id": "bc7b2807da9ed800",
+    "primary": "abstain",
+    "status": "fresh-complete",
+    "latestMissing": false
+  },
+  {
+    "id": "bd68af89da4b862a",
+    "primary": "abstain",
+    "status": "fresh-complete",
+    "latestMissing": false
+  },
+  {
+    "id": "bf71fc21b99270e3",
+    "primary": "abstain",
+    "status": "missing-latest",
+    "latestMissing": true
+  },
+  {
+    "id": "c0b0aa478fb1e616",
+    "primary": "abstain",
+    "status": "fresh-complete",
+    "latestMissing": false
+  },
+  {
+    "id": "c16202c323eefc93",
+    "primary": "cpu",
+    "status": "fresh-complete",
+    "latestMissing": false
+  },
+  {
+    "id": "c98841382e9eb86c",
+    "primary": "abstain",
+    "status": "fresh-complete",
+    "latestMissing": false
+  },
+  {
+    "id": "caf7c122f538d876",
+    "primary": "cpu",
+    "status": "fresh-complete",
+    "latestMissing": false
+  },
+  {
+    "id": "d3fcc0739f59ad0a",
+    "primary": "abstain",
+    "status": "fresh-incomplete",
+    "latestMissing": false
+  },
+  {
+    "id": "dd35d99476722d8a",
+    "primary": "cpu",
+    "status": "fresh-complete",
+    "latestMissing": false
+  },
+  {
+    "id": "dea0a0c37195b62f",
+    "primary": "abstain",
+    "status": "fresh-complete",
+    "latestMissing": false
+  },
+  {
+    "id": "debb06601b3c6af3",
+    "primary": "abstain",
+    "status": "fresh-complete",
+    "latestMissing": false
+  },
+  {
+    "id": "e443731ef5834aaa",
+    "primary": "errors",
+    "status": "fresh-complete",
+    "latestMissing": false
+  },
+  {
+    "id": "e84d619b214d211f",
+    "primary": "abstain",
+    "status": "stale",
+    "latestMissing": true
+  },
+  {
+    "id": "ecde0bf667e15039",
+    "primary": "monitor",
+    "status": "fresh-complete",
+    "latestMissing": false
+  },
+  {
+    "id": "ecea846801df7582",
+    "primary": "abstain",
+    "status": "unknown",
+    "latestMissing": null
+  },
+  {
+    "id": "f08f16568899164d",
+    "primary": "abstain",
+    "status": "fresh-incomplete",
+    "latestMissing": false
+  },
+  {
+    "id": "f3c1b34a8755ce4d",
+    "primary": "latency",
+    "status": "fresh-complete",
+    "latestMissing": false
+  },
+  {
+    "id": "f476035026b07cbe",
+    "primary": "abstain",
+    "status": "fresh-incomplete",
+    "latestMissing": false
+  },
+  {
+    "id": "f5f2b3861dd84be4",
+    "primary": "monitor",
+    "status": "fresh-complete",
+    "latestMissing": false
+  },
+  {
+    "id": "f7dabab2f9801bca",
+    "primary": "abstain",
+    "status": "unknown",
+    "latestMissing": null
+  }
+]
