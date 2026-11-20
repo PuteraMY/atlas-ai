@@ -11,7 +11,8 @@
     "lint": "eslint .",
     "test:browser": "playwright test",
     "evaluate:provider": "tsx evaluation/cli.ts",
-    "evaluate:holdout": "tsx evaluation/m3d/cli.ts"
+    "evaluate:holdout": "tsx evaluation/m3d/cli.ts",
+    "evaluate:history": "tsx evaluation/m3e/cli.ts"
   },
   "dependencies": {
     "react": "^18.3.1",

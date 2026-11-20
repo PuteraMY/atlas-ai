@@ -34,6 +34,8 @@ jobs:
         run: npm run --offline evaluate:provider
       - name: Score frozen synthetic holdout offline
         run: npm run --offline evaluate:holdout
+      - name: Compare frozen history policies offline
+        run: npm run --offline evaluate:history
       # The Playwright webServer builds the production client before starting its local Node preview.
       - name: Exercise the competition demo in the runner's Chrome
         run: |
