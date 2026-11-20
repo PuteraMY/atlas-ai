@@ -1,0 +1,298 @@
+[
+  {
+    "id": "046ffd012bf9b983",
+    "primary": "abstain",
+    "reason": "insufficient"
+  },
+  {
+    "id": "0ad2ec3633a91580",
+    "primary": "abstain",
+    "reason": "insufficient"
+  },
+  {
+    "id": "0f7b8e2c468363c5",
+    "primary": "latency"
+  },
+  {
+    "id": "0fac8d721e0dc8b8",
+    "primary": "abstain",
+    "reason": "ambiguous"
+  },
+  {
+    "id": "114cf38b3d419e32",
+    "primary": "abstain",
+    "reason": "ambiguous"
+  },
+  {
+    "id": "1a19091f8b23b0ce",
+    "primary": "abstain",
+    "reason": "insufficient"
+  },
+  {
+    "id": "1c64f76406384e23",
+    "primary": "abstain",
+    "reason": "ambiguous"
+  },
+  {
+    "id": "206655325d2d753a",
+    "primary": "abstain",
+    "reason": "insufficient"
+  },
+  {
+    "id": "23dbee3a0e5cd03c",
+    "primary": "abstain",
+    "reason": "ambiguous"
+  },
+  {
+    "id": "25027f73cef5fac1",
+    "primary": "latency"
+  },
+  {
+    "id": "2736d3faec92f53c",
+    "primary": "abstain",
+    "reason": "insufficient"
+  },
+  {
+    "id": "2b6e18e1117003c7",
+    "primary": "abstain",
+    "reason": "ambiguous"
+  },
+  {
+    "id": "2c96b635bb9b1e7a",
+    "primary": "abstain",
+    "reason": "ambiguous"
+  },
+  {
+    "id": "34215c8e235afb0b",
+    "primary": "monitor"
+  },
+  {
+    "id": "38dd4fc2c3fd2694",
+    "primary": "abstain",
+    "reason": "insufficient"
+  },
+  {
+    "id": "443773fbf7fd1e00",
+    "primary": "abstain",
+    "reason": "insufficient"
+  },
+  {
+    "id": "4582db0832d6079d",
+    "primary": "latency"
+  },
+  {
+    "id": "46611512b045779e",
+    "primary": "cpu"
+  },
+  {
+    "id": "46c40f86254c036a",
+    "primary": "abstain",
+    "reason": "ambiguous"
+  },
+  {
+    "id": "4988126d0c4b1c67",
+    "primary": "abstain",
+    "reason": "insufficient"
+  },
+  {
+    "id": "49a162e0ffed8c1e",
+    "primary": "monitor"
+  },
+  {
+    "id": "4b7a029be4c61450",
+    "primary": "abstain",
+    "reason": "insufficient"
+  },
+  {
+    "id": "4e5bb48e98664d53",
+    "primary": "abstain",
+    "reason": "insufficient"
+  },
+  {
+    "id": "4f4c1f8ce484bb7f",
+    "primary": "abstain",
+    "reason": "insufficient"
+  },
+  {
+    "id": "5885169bf5f078b2",
+    "primary": "cpu"
+  },
+  {
+    "id": "5a0f1d556bc35a24",
+    "primary": "cpu"
+  },
+  {
+    "id": "5a27047ce167793c",
+    "primary": "abstain",
+    "reason": "ambiguous"
+  },
+  {
+    "id": "5a59d9b79040e7c2",
+    "primary": "abstain",
+    "reason": "insufficient"
+  },
+  {
+    "id": "5def62940c4e8213",
+    "primary": "monitor"
+  },
+  {
+    "id": "6f16d10de5a48694",
+    "primary": "abstain",
+    "reason": "ambiguous"
+  },
+  {
+    "id": "6fa7a1c1901fb113",
+    "primary": "abstain",
+    "reason": "insufficient"
+  },
+  {
+    "id": "757987465763ad5a",
+    "primary": "monitor"
+  },
+  {
+    "id": "7a25c46663b68944",
+    "primary": "abstain",
+    "reason": "insufficient"
+  },
+  {
+    "id": "7c4fddb6b3661522",
+    "primary": "monitor"
+  },
+  {
+    "id": "7cbd924a7889d907",
+    "primary": "errors"
+  },
+  {
+    "id": "81c0d60078700801",
+    "primary": "abstain",
+    "reason": "insufficient"
+  },
+  {
+    "id": "81c1348ca633600b",
+    "primary": "cpu"
+  },
+  {
+    "id": "8347956ae9360313",
+    "primary": "abstain",
+    "reason": "insufficient"
+  },
+  {
+    "id": "89ada25837812fc7",
+    "primary": "abstain",
+    "reason": "ambiguous"
+  },
+  {
+    "id": "8b53c848d16502f3",
+    "primary": "abstain",
+    "reason": "insufficient"
+  },
+  {
+    "id": "8e7864357a58311f",
+    "primary": "monitor"
+  },
+  {
+    "id": "9289eaa7ab271ee0",
+    "primary": "abstain",
+    "reason": "insufficient"
+  },
+  {
+    "id": "94f98e83afc4cdc4",
+    "primary": "monitor"
+  },
+  {
+    "id": "9bce1f9f27ea1cf8",
+    "primary": "abstain",
+    "reason": "insufficient"
+  },
+  {
+    "id": "9d471ca7b181dffb",
+    "primary": "abstain",
+    "reason": "insufficient"
+  },
+  {
+    "id": "a5eedccd48dd7a84",
+    "primary": "errors"
+  },
+  {
+    "id": "a93d3105e842bc78",
+    "primary": "errors"
+  },
+  {
+    "id": "a976900c2139b277",
+    "primary": "monitor"
+  },
+  {
+    "id": "ab7e3da3dbecbd98",
+    "primary": "cpu"
+  },
+  {
+    "id": "b9089e83d17a24d9",
+    "primary": "abstain",
+    "reason": "ambiguous"
+  },
+  {
+    "id": "bd0f4f9616a14e48",
+    "primary": "abstain",
+    "reason": "ambiguous"
+  },
+  {
+    "id": "bda761f4d423092e",
+    "primary": "cpu"
+  },
+  {
+    "id": "c190a89c6e94954a",
+    "primary": "errors"
+  },
+  {
+    "id": "c3a4ae4df329a7ac",
+    "primary": "abstain",
+    "reason": "ambiguous"
+  },
+  {
+    "id": "c5760457089493f5",
+    "primary": "latency"
+  },
+  {
+    "id": "d3908f0e4204899d",
+    "primary": "abstain",
+    "reason": "ambiguous"
+  },
+  {
+    "id": "da3e63d2cd6dfce2",
+    "primary": "abstain",
+    "reason": "ambiguous"
+  },
+  {
+    "id": "dc31a513310a36c7",
+    "primary": "abstain",
+    "reason": "insufficient"
+  },
+  {
+    "id": "dde35b18c378691d",
+    "primary": "abstain",
+    "reason": "ambiguous"
+  },
+  {
+    "id": "e6afc1ac113f7866",
+    "primary": "abstain",
+    "reason": "insufficient"
+  },
+  {
+    "id": "ec8768c5ce90315b",
+    "primary": "latency"
+  },
+  {
+    "id": "f1f4261db6954e80",
+    "primary": "abstain",
+    "reason": "insufficient"
+  },
+  {
+    "id": "fe8a1ca8345ff813",
+    "primary": "abstain",
+    "reason": "insufficient"
+  },
+  {
+    "id": "ff372ec038185be7",
+    "primary": "latency"
+  }
+]
