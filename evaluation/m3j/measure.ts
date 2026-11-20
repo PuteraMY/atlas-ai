@@ -16,7 +16,7 @@ import { assess, type Variant } from './selector';
 export const arms = ['M2', 'I', 'J0', 'J'] as const;
 export type Arm = typeof arms[number];
 const intents = { 'compare-traces': 'latency', 'inspect-errors': 'errors', 'inspect-workload': 'cpu' } as const;
-export function legacyInput(input: Input): FrozenInput {
+export function legacyInput(input: Pick<Input, 'decisionAt' | 'slots' | 'packets'>): FrozenInput {
   const { decisionAt, slots } = input;
   const packets = input.packets.map(({ id, metric, source, observedAt, arrivedAt, value }) => ({ id, metric, source, observedAt, arrivedAt, value }));
   return { decisionAt, slots: { latency: slots.latency, errors: slots.errors, cpu: slots.cpu }, packets };
