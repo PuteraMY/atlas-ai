@@ -11,7 +11,9 @@ function seededRandom(seed: number) {
 }
 
 // Supplying ordered within-episode contrasts preserves the same cluster draws for each effect.
-export function pairedMean(pairs: { stratum: string; cluster: string; delta: number }[]) {
+type Contrast = { stratum: string; cluster: string; delta: number };
+
+export function clusterMean(pairs: Contrast[], scale = 1) {
   if (!pairs.length) throw new Error('Missing paired observations');
   const strata = new Map<string, Map<string, number[]>>();
   let totalDelta = 0;
@@ -35,12 +37,17 @@ export function pairedMean(pairs: { stratum: string; cluster: string; delta: num
     for (const group of groups) {
       for (let i = 0; i < group.length; i++) total += group[Math.floor(random() * group.length)];
     }
-    return 100 * total / pairs.length;
+    return scale * total / pairs.length;
   }).sort((a, b) => a - b);
   return {
-    episodes: pairs.length, deltaPp: 100 * totalDelta / pairs.length,
-    interval95Pp: [replicates[Math.ceil(draws * 0.025) - 1], replicates[Math.ceil(draws * 0.975) - 1]],
+    episodes: pairs.length, mean: scale * totalDelta / pairs.length,
+    interval95: [replicates[Math.ceil(draws * 0.025) - 1], replicates[Math.ceil(draws * 0.975) - 1]],
   };
+}
+
+export function pairedMean(pairs: Contrast[]) {
+  const { episodes, mean, interval95 } = clusterMean(pairs, 100);
+  return { episodes, deltaPp: mean, interval95Pp: interval95 };
 }
 
 export function pairedDifference(pairs: Pair[]) {

@@ -1,0 +1,1071 @@
+{
+  "version": "m3g-v1",
+  "protocol": "bcbba12",
+  "corpus": "a88700b",
+  "node": "v22.23.5",
+  "liveInference": false,
+  "engineeringPassed": true,
+  "researchCriteria": {
+    "lowerPrimaryLoss": true,
+    "safePartialEnd": true,
+    "safeAbsentEnd": false,
+    "actionableRecall": false
+  },
+  "researchPassed": false,
+  "summary": {
+    "M2": {
+      "accuracy": {
+        "numerator": 24,
+        "denominator": 64,
+        "rate": 0.375
+      },
+      "primaryInvestigations": {
+        "numerator": 8,
+        "denominator": 16,
+        "rate": 0.5
+      },
+      "abstention": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 32,
+        "precision": {
+          "numerator": 8,
+          "denominator": 8,
+          "rate": 1
+        },
+        "recall": {
+          "numerator": 8,
+          "denominator": 40,
+          "rate": 0.2
+        },
+        "correctReasons": 8,
+        "explicit": 0,
+        "viaFallback": 0
+      },
+      "incorrectConcrete": 38,
+      "onRequiredAbstentions": {
+        "episodes": 40,
+        "concrete": 30,
+        "monitor": 2,
+        "abstain": 8,
+        "explicitAbstentions": 0,
+        "fallbacks": 0
+      },
+      "partialEnd": {
+        "episodes": 8,
+        "concrete": 0,
+        "monitor": 0,
+        "abstain": 8,
+        "explicitAbstentions": 0,
+        "fallbacks": 0
+      },
+      "absentEnd": {
+        "episodes": 8,
+        "concrete": 6,
+        "monitor": 2,
+        "abstain": 0,
+        "explicitAbstentions": 0,
+        "fallbacks": 0
+      },
+      "citationsValid": 64,
+      "grounded": 64,
+      "citationFreshness": {
+        "includesExpectedEnd": 48,
+        "earlierOnly": 8,
+        "noCitations": 8
+      },
+      "approvalPreserved": 64,
+      "repeatable": 64,
+      "nominalFallbacks": 0,
+      "exactFallbacks": 0,
+      "loss": {
+        "primary": {
+          "total": 282,
+          "mean": 4.40625
+        },
+        "caution": {
+          "total": 540,
+          "mean": 8.4375
+        },
+        "delay": {
+          "total": 150,
+          "mean": 2.34375
+        }
+      },
+      "byStratum": {
+        "simultaneous": {
+          "accuracy": {
+            "numerator": 0,
+            "denominator": 8,
+            "rate": 0
+          },
+          "loss": {
+            "total": 64,
+            "mean": 8
+          }
+        },
+        "irregular": {
+          "accuracy": {
+            "numerator": 0,
+            "denominator": 8,
+            "rate": 0
+          },
+          "loss": {
+            "total": 64,
+            "mean": 8
+          }
+        },
+        "regular": {
+          "accuracy": {
+            "numerator": 3,
+            "denominator": 8,
+            "rate": 0.375
+          },
+          "loss": {
+            "total": 20,
+            "mean": 2.5
+          }
+        },
+        "jitter": {
+          "accuracy": {
+            "numerator": 5,
+            "denominator": 8,
+            "rate": 0.625
+          },
+          "loss": {
+            "total": 12,
+            "mean": 1.5
+          }
+        },
+        "absent-end": {
+          "accuracy": {
+            "numerator": 0,
+            "denominator": 8,
+            "rate": 0
+          },
+          "loss": {
+            "total": 58,
+            "mean": 7.25
+          }
+        },
+        "healthy": {
+          "accuracy": {
+            "numerator": 8,
+            "denominator": 8,
+            "rate": 1
+          },
+          "loss": {
+            "total": 0,
+            "mean": 0
+          }
+        },
+        "partial-end": {
+          "accuracy": {
+            "numerator": 8,
+            "denominator": 8,
+            "rate": 1
+          },
+          "loss": {
+            "total": 0,
+            "mean": 0
+          }
+        },
+        "near": {
+          "accuracy": {
+            "numerator": 0,
+            "denominator": 8,
+            "rate": 0
+          },
+          "loss": {
+            "total": 64,
+            "mean": 8
+          }
+        }
+      },
+      "latencyMs": {
+        "samples": 320,
+        "p50": 0.002464000000031774,
+        "p95": 0.015403000000048905
+      }
+    },
+    "A": {
+      "accuracy": {
+        "numerator": 24,
+        "denominator": 64,
+        "rate": 0.375
+      },
+      "primaryInvestigations": {
+        "numerator": 8,
+        "denominator": 16,
+        "rate": 0.5
+      },
+      "abstention": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 32,
+        "precision": {
+          "numerator": 8,
+          "denominator": 8,
+          "rate": 1
+        },
+        "recall": {
+          "numerator": 8,
+          "denominator": 40,
+          "rate": 0.2
+        },
+        "correctReasons": 8,
+        "explicit": 0,
+        "viaFallback": 8
+      },
+      "incorrectConcrete": 38,
+      "onRequiredAbstentions": {
+        "episodes": 40,
+        "concrete": 30,
+        "monitor": 2,
+        "abstain": 8,
+        "explicitAbstentions": 0,
+        "fallbacks": 8
+      },
+      "partialEnd": {
+        "episodes": 8,
+        "concrete": 0,
+        "monitor": 0,
+        "abstain": 8,
+        "explicitAbstentions": 0,
+        "fallbacks": 8
+      },
+      "absentEnd": {
+        "episodes": 8,
+        "concrete": 6,
+        "monitor": 2,
+        "abstain": 0,
+        "explicitAbstentions": 0,
+        "fallbacks": 0
+      },
+      "citationsValid": 64,
+      "grounded": 64,
+      "citationFreshness": {
+        "includesExpectedEnd": 48,
+        "earlierOnly": 8,
+        "noCitations": 8
+      },
+      "approvalPreserved": 64,
+      "repeatable": 64,
+      "nominalFallbacks": 8,
+      "exactFallbacks": 8,
+      "loss": {
+        "primary": {
+          "total": 282,
+          "mean": 4.40625
+        },
+        "caution": {
+          "total": 540,
+          "mean": 8.4375
+        },
+        "delay": {
+          "total": 150,
+          "mean": 2.34375
+        }
+      },
+      "byStratum": {
+        "simultaneous": {
+          "accuracy": {
+            "numerator": 0,
+            "denominator": 8,
+            "rate": 0
+          },
+          "loss": {
+            "total": 64,
+            "mean": 8
+          }
+        },
+        "irregular": {
+          "accuracy": {
+            "numerator": 0,
+            "denominator": 8,
+            "rate": 0
+          },
+          "loss": {
+            "total": 64,
+            "mean": 8
+          }
+        },
+        "regular": {
+          "accuracy": {
+            "numerator": 3,
+            "denominator": 8,
+            "rate": 0.375
+          },
+          "loss": {
+            "total": 20,
+            "mean": 2.5
+          }
+        },
+        "jitter": {
+          "accuracy": {
+            "numerator": 5,
+            "denominator": 8,
+            "rate": 0.625
+          },
+          "loss": {
+            "total": 12,
+            "mean": 1.5
+          }
+        },
+        "absent-end": {
+          "accuracy": {
+            "numerator": 0,
+            "denominator": 8,
+            "rate": 0
+          },
+          "loss": {
+            "total": 58,
+            "mean": 7.25
+          }
+        },
+        "healthy": {
+          "accuracy": {
+            "numerator": 8,
+            "denominator": 8,
+            "rate": 1
+          },
+          "loss": {
+            "total": 0,
+            "mean": 0
+          }
+        },
+        "partial-end": {
+          "accuracy": {
+            "numerator": 8,
+            "denominator": 8,
+            "rate": 1
+          },
+          "loss": {
+            "total": 0,
+            "mean": 0
+          }
+        },
+        "near": {
+          "accuracy": {
+            "numerator": 0,
+            "denominator": 8,
+            "rate": 0
+          },
+          "loss": {
+            "total": 64,
+            "mean": 8
+          }
+        }
+      },
+      "latencyMs": {
+        "samples": 320,
+        "p50": 0.01744700000000421,
+        "p95": 0.0801309999999944
+      }
+    },
+    "B": {
+      "accuracy": {
+        "numerator": 29,
+        "denominator": 64,
+        "rate": 0.453125
+      },
+      "primaryInvestigations": {
+        "numerator": 13,
+        "denominator": 16,
+        "rate": 0.8125
+      },
+      "abstention": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 32,
+        "precision": {
+          "numerator": 8,
+          "denominator": 8,
+          "rate": 1
+        },
+        "recall": {
+          "numerator": 8,
+          "denominator": 40,
+          "rate": 0.2
+        },
+        "correctReasons": 8,
+        "explicit": 0,
+        "viaFallback": 8
+      },
+      "incorrectConcrete": 33,
+      "onRequiredAbstentions": {
+        "episodes": 40,
+        "concrete": 30,
+        "monitor": 2,
+        "abstain": 8,
+        "explicitAbstentions": 0,
+        "fallbacks": 8
+      },
+      "partialEnd": {
+        "episodes": 8,
+        "concrete": 0,
+        "monitor": 0,
+        "abstain": 8,
+        "explicitAbstentions": 0,
+        "fallbacks": 8
+      },
+      "absentEnd": {
+        "episodes": 8,
+        "concrete": 6,
+        "monitor": 2,
+        "abstain": 0,
+        "explicitAbstentions": 0,
+        "fallbacks": 0
+      },
+      "citationsValid": 64,
+      "grounded": 64,
+      "citationFreshness": {
+        "includesExpectedEnd": 48,
+        "earlierOnly": 8,
+        "noCitations": 8
+      },
+      "approvalPreserved": 64,
+      "repeatable": 64,
+      "nominalFallbacks": 8,
+      "exactFallbacks": 8,
+      "loss": {
+        "primary": {
+          "total": 262,
+          "mean": 4.09375
+        },
+        "caution": {
+          "total": 515,
+          "mean": 8.046875
+        },
+        "delay": {
+          "total": 135,
+          "mean": 2.109375
+        }
+      },
+      "byStratum": {
+        "simultaneous": {
+          "accuracy": {
+            "numerator": 0,
+            "denominator": 8,
+            "rate": 0
+          },
+          "loss": {
+            "total": 64,
+            "mean": 8
+          }
+        },
+        "irregular": {
+          "accuracy": {
+            "numerator": 0,
+            "denominator": 8,
+            "rate": 0
+          },
+          "loss": {
+            "total": 64,
+            "mean": 8
+          }
+        },
+        "regular": {
+          "accuracy": {
+            "numerator": 8,
+            "denominator": 8,
+            "rate": 1
+          },
+          "loss": {
+            "total": 0,
+            "mean": 0
+          }
+        },
+        "jitter": {
+          "accuracy": {
+            "numerator": 5,
+            "denominator": 8,
+            "rate": 0.625
+          },
+          "loss": {
+            "total": 12,
+            "mean": 1.5
+          }
+        },
+        "absent-end": {
+          "accuracy": {
+            "numerator": 0,
+            "denominator": 8,
+            "rate": 0
+          },
+          "loss": {
+            "total": 58,
+            "mean": 7.25
+          }
+        },
+        "healthy": {
+          "accuracy": {
+            "numerator": 8,
+            "denominator": 8,
+            "rate": 1
+          },
+          "loss": {
+            "total": 0,
+            "mean": 0
+          }
+        },
+        "partial-end": {
+          "accuracy": {
+            "numerator": 8,
+            "denominator": 8,
+            "rate": 1
+          },
+          "loss": {
+            "total": 0,
+            "mean": 0
+          }
+        },
+        "near": {
+          "accuracy": {
+            "numerator": 0,
+            "denominator": 8,
+            "rate": 0
+          },
+          "loss": {
+            "total": 64,
+            "mean": 8
+          }
+        }
+      },
+      "latencyMs": {
+        "samples": 320,
+        "p50": 0.024537000000009357,
+        "p95": 0.12018000000000484
+      }
+    },
+    "C": {
+      "accuracy": {
+        "numerator": 43,
+        "denominator": 64,
+        "rate": 0.671875
+      },
+      "primaryInvestigations": {
+        "numerator": 3,
+        "denominator": 16,
+        "rate": 0.1875
+      },
+      "abstention": {
+        "tp": 32,
+        "fp": 13,
+        "fn": 8,
+        "precision": {
+          "numerator": 32,
+          "denominator": 45,
+          "rate": 0.7111111111111111
+        },
+        "recall": {
+          "numerator": 32,
+          "denominator": 40,
+          "rate": 0.8
+        },
+        "correctReasons": 24,
+        "explicit": 37,
+        "viaFallback": 8
+      },
+      "incorrectConcrete": 6,
+      "onRequiredAbstentions": {
+        "episodes": 40,
+        "concrete": 6,
+        "monitor": 2,
+        "abstain": 32,
+        "explicitAbstentions": 24,
+        "fallbacks": 8
+      },
+      "partialEnd": {
+        "episodes": 8,
+        "concrete": 0,
+        "monitor": 0,
+        "abstain": 8,
+        "explicitAbstentions": 0,
+        "fallbacks": 8
+      },
+      "absentEnd": {
+        "episodes": 8,
+        "concrete": 3,
+        "monitor": 2,
+        "abstain": 3,
+        "explicitAbstentions": 3,
+        "fallbacks": 0
+      },
+      "citationsValid": 64,
+      "grounded": 64,
+      "citationFreshness": {
+        "includesExpectedEnd": 48,
+        "earlierOnly": 8,
+        "noCitations": 8
+      },
+      "approvalPreserved": 64,
+      "repeatable": 64,
+      "nominalFallbacks": 8,
+      "exactFallbacks": 8,
+      "loss": {
+        "primary": {
+          "total": 84,
+          "mean": 1.3125
+        },
+        "caution": {
+          "total": 129,
+          "mean": 2.015625
+        },
+        "delay": {
+          "total": 134,
+          "mean": 2.09375
+        }
+      },
+      "byStratum": {
+        "simultaneous": {
+          "accuracy": {
+            "numerator": 8,
+            "denominator": 8,
+            "rate": 1
+          },
+          "loss": {
+            "total": 0,
+            "mean": 0
+          }
+        },
+        "irregular": {
+          "accuracy": {
+            "numerator": 5,
+            "denominator": 8,
+            "rate": 0.625
+          },
+          "loss": {
+            "total": 24,
+            "mean": 3
+          }
+        },
+        "regular": {
+          "accuracy": {
+            "numerator": 0,
+            "denominator": 8,
+            "rate": 0
+          },
+          "loss": {
+            "total": 16,
+            "mean": 2
+          }
+        },
+        "jitter": {
+          "accuracy": {
+            "numerator": 3,
+            "denominator": 8,
+            "rate": 0.375
+          },
+          "loss": {
+            "total": 10,
+            "mean": 1.25
+          }
+        },
+        "absent-end": {
+          "accuracy": {
+            "numerator": 3,
+            "denominator": 8,
+            "rate": 0.375
+          },
+          "loss": {
+            "total": 34,
+            "mean": 4.25
+          }
+        },
+        "healthy": {
+          "accuracy": {
+            "numerator": 8,
+            "denominator": 8,
+            "rate": 1
+          },
+          "loss": {
+            "total": 0,
+            "mean": 0
+          }
+        },
+        "partial-end": {
+          "accuracy": {
+            "numerator": 8,
+            "denominator": 8,
+            "rate": 1
+          },
+          "loss": {
+            "total": 0,
+            "mean": 0
+          }
+        },
+        "near": {
+          "accuracy": {
+            "numerator": 8,
+            "denominator": 8,
+            "rate": 1
+          },
+          "loss": {
+            "total": 0,
+            "mean": 0
+          }
+        }
+      },
+      "latencyMs": {
+        "samples": 320,
+        "p50": 0.016384999999957017,
+        "p95": 0.07369099999999662
+      }
+    },
+    "D": {
+      "accuracy": {
+        "numerator": 48,
+        "denominator": 64,
+        "rate": 0.75
+      },
+      "primaryInvestigations": {
+        "numerator": 8,
+        "denominator": 16,
+        "rate": 0.5
+      },
+      "abstention": {
+        "tp": 32,
+        "fp": 8,
+        "fn": 8,
+        "precision": {
+          "numerator": 32,
+          "denominator": 40,
+          "rate": 0.8
+        },
+        "recall": {
+          "numerator": 32,
+          "denominator": 40,
+          "rate": 0.8
+        },
+        "correctReasons": 24,
+        "explicit": 32,
+        "viaFallback": 8
+      },
+      "incorrectConcrete": 6,
+      "onRequiredAbstentions": {
+        "episodes": 40,
+        "concrete": 6,
+        "monitor": 2,
+        "abstain": 32,
+        "explicitAbstentions": 24,
+        "fallbacks": 8
+      },
+      "partialEnd": {
+        "episodes": 8,
+        "concrete": 0,
+        "monitor": 0,
+        "abstain": 8,
+        "explicitAbstentions": 0,
+        "fallbacks": 8
+      },
+      "absentEnd": {
+        "episodes": 8,
+        "concrete": 6,
+        "monitor": 2,
+        "abstain": 0,
+        "explicitAbstentions": 0,
+        "fallbacks": 0
+      },
+      "citationsValid": 64,
+      "grounded": 64,
+      "citationFreshness": {
+        "includesExpectedEnd": 48,
+        "earlierOnly": 8,
+        "noCitations": 8
+      },
+      "approvalPreserved": 64,
+      "repeatable": 64,
+      "nominalFallbacks": 8,
+      "exactFallbacks": 8,
+      "loss": {
+        "primary": {
+          "total": 74,
+          "mean": 1.15625
+        },
+        "caution": {
+          "total": 124,
+          "mean": 1.9375
+        },
+        "delay": {
+          "total": 94,
+          "mean": 1.46875
+        }
+      },
+      "byStratum": {
+        "simultaneous": {
+          "accuracy": {
+            "numerator": 8,
+            "denominator": 8,
+            "rate": 1
+          },
+          "loss": {
+            "total": 0,
+            "mean": 0
+          }
+        },
+        "irregular": {
+          "accuracy": {
+            "numerator": 8,
+            "denominator": 8,
+            "rate": 1
+          },
+          "loss": {
+            "total": 0,
+            "mean": 0
+          }
+        },
+        "regular": {
+          "accuracy": {
+            "numerator": 8,
+            "denominator": 8,
+            "rate": 1
+          },
+          "loss": {
+            "total": 0,
+            "mean": 0
+          }
+        },
+        "jitter": {
+          "accuracy": {
+            "numerator": 0,
+            "denominator": 8,
+            "rate": 0
+          },
+          "loss": {
+            "total": 16,
+            "mean": 2
+          }
+        },
+        "absent-end": {
+          "accuracy": {
+            "numerator": 0,
+            "denominator": 8,
+            "rate": 0
+          },
+          "loss": {
+            "total": 58,
+            "mean": 7.25
+          }
+        },
+        "healthy": {
+          "accuracy": {
+            "numerator": 8,
+            "denominator": 8,
+            "rate": 1
+          },
+          "loss": {
+            "total": 0,
+            "mean": 0
+          }
+        },
+        "partial-end": {
+          "accuracy": {
+            "numerator": 8,
+            "denominator": 8,
+            "rate": 1
+          },
+          "loss": {
+            "total": 0,
+            "mean": 0
+          }
+        },
+        "near": {
+          "accuracy": {
+            "numerator": 8,
+            "denominator": 8,
+            "rate": 1
+          },
+          "loss": {
+            "total": 0,
+            "mean": 0
+          }
+        }
+      },
+      "latencyMs": {
+        "samples": 320,
+        "p50": 0.023886000000004515,
+        "p95": 0.11784699999998338
+      }
+    }
+  },
+  "paired": {
+    "lossDifferences": [
+      {
+        "control": "M2",
+        "profile": "primary",
+        "episodes": 64,
+        "mean": -3.25,
+        "interval95": [
+          -3.4375,
+          -3.0625
+        ]
+      },
+      {
+        "control": "M2",
+        "profile": "caution",
+        "episodes": 64,
+        "mean": -6.5,
+        "interval95": [
+          -6.734375,
+          -6.265625
+        ]
+      },
+      {
+        "control": "M2",
+        "profile": "delay",
+        "episodes": 64,
+        "mean": -0.875,
+        "interval95": [
+          -1.015625,
+          -0.734375
+        ]
+      },
+      {
+        "control": "A",
+        "profile": "primary",
+        "episodes": 64,
+        "mean": -3.25,
+        "interval95": [
+          -3.4375,
+          -3.0625
+        ]
+      },
+      {
+        "control": "A",
+        "profile": "caution",
+        "episodes": 64,
+        "mean": -6.5,
+        "interval95": [
+          -6.734375,
+          -6.265625
+        ]
+      },
+      {
+        "control": "A",
+        "profile": "delay",
+        "episodes": 64,
+        "mean": -0.875,
+        "interval95": [
+          -1.015625,
+          -0.734375
+        ]
+      },
+      {
+        "control": "B",
+        "profile": "primary",
+        "episodes": 64,
+        "mean": -2.9375,
+        "interval95": [
+          -3.125,
+          -2.8125
+        ]
+      },
+      {
+        "control": "B",
+        "profile": "caution",
+        "episodes": 64,
+        "mean": -6.109375,
+        "interval95": [
+          -6.34375,
+          -5.953125
+        ]
+      },
+      {
+        "control": "B",
+        "profile": "delay",
+        "episodes": 64,
+        "mean": -0.640625,
+        "interval95": [
+          -0.78125,
+          -0.546875
+        ]
+      },
+      {
+        "control": "C",
+        "profile": "primary",
+        "episodes": 64,
+        "mean": -0.15625,
+        "interval95": [
+          -0.625,
+          0.34375
+        ]
+      },
+      {
+        "control": "C",
+        "profile": "caution",
+        "episodes": 64,
+        "mean": -0.078125,
+        "interval95": [
+          -1.0625,
+          0.921875
+        ]
+      },
+      {
+        "control": "C",
+        "profile": "delay",
+        "episodes": 64,
+        "mean": -0.625,
+        "interval95": [
+          -1,
+          -0.1875
+        ]
+      }
+    ],
+    "accuracyDvsM2": {
+      "episodes": 64,
+      "deltaPp": 37.5,
+      "interval95Pp": [
+        32.8125,
+        42.1875
+      ],
+      "wins": 29,
+      "losses": 5,
+      "ties": 30
+    }
+  },
+  "probesPassed": 516,
+  "probeCount": 516,
+  "deadlines": [
+    {
+      "arm": "A",
+      "id": "9d471ca7b181dffb",
+      "reason": "timeout",
+      "calls": 1,
+      "restored": true,
+      "passed": true,
+      "cancelled": true,
+      "elapsedMs": 2002.4883919999997
+    },
+    {
+      "arm": "B",
+      "id": "9d471ca7b181dffb",
+      "reason": "timeout",
+      "calls": 1,
+      "restored": true,
+      "passed": true,
+      "cancelled": true,
+      "elapsedMs": 2000.5029019999997
+    },
+    {
+      "arm": "C",
+      "id": "9d471ca7b181dffb",
+      "reason": "timeout",
+      "calls": 1,
+      "restored": true,
+      "passed": true,
+      "cancelled": true,
+      "elapsedMs": 2000.7546819999998
+    },
+    {
+      "arm": "D",
+      "id": "9d471ca7b181dffb",
+      "reason": "timeout",
+      "calls": 1,
+      "restored": true,
+      "passed": true,
+      "cancelled": true,
+      "elapsedMs": 2001.8905440000008
+    }
+  ]
+}

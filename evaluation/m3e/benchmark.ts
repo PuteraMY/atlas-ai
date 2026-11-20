@@ -115,7 +115,9 @@ export async function probe(episode: Episode, reason: keyof typeof faulty, dispa
     return faulty[reason]();
   });
   const elapsed = performance.now() - start;
-  const restored = isDeepStrictEqual(response, { mode: 'fallback', reason, baseline: ruleDiagnosis(episode.samples) });
+  const baseline = ruleDiagnosis(episode.samples);
+  const restored = response.mode === 'fallback' && JSON.stringify(response.baseline) === JSON.stringify(baseline)
+    && isDeepStrictEqual(response, { mode: 'fallback', reason, baseline });
   const deadline = reason === 'timeout';
   return {
     id: episode.id, reason, calls, restored,

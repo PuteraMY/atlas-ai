@@ -22,3 +22,5 @@ Run `npm run --silent --offline evaluate:holdout` for M3D's frozen 32-episode co
 Run `npm run --silent --offline evaluate:history` for the frozen M3E history and explicit-abstention study. The experiment scored 36/36 on its synthetic temporal-priority rubric. M2 remains the baseline for the dashboard and server confirmation. [Results, contract and study limits](docs/evaluation/M3E.md)
 
 Run `npm run --silent --offline evaluate:factorial` for the preregistered M3F comparison of snapshot/history and forced selection/explicit abstention. The experiment runs outside the application. [Factorial effects, limitations and reproduction](docs/evaluation/M3F.md)
+
+Run `npm run --silent --offline evaluate:cost` for the M3G study of missing frames, cadence changes, investigation cost and exact fallback. The history arm reduced average loss but failed the stale-data safety gate. [Results and reproduction](docs/evaluation/M3G.md)

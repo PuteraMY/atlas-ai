@@ -49,3 +49,9 @@ Retain M2 for the dashboard and server confirmation. The paired improvement unde
 ## ADR-009 — Separate chronology and permission to abstain in the offline evaluation
 
 All four experimental arms share the selector, validation boundary, thresholds, citation convention, tie-break and fault recovery. Evidence is projected before dispatch. An ambiguous snapshot can support several checks while providing no information about which breach started first. A visible history can resolve that ordering, or justify an explicit abstention for tied onsets or missing observations. Keep M2 in the competition demo and use a human-labeled offline checkpoint before considering any product change. [Factorial study](evaluation/M3F.md)
+
+## ADR-010 — Score freshness at the scheduled decision time
+
+M3G evaluates M2 and the four frozen factorial arms on the readings that actually arrived. A separate expected terminal clock lets the grader distinguish missing measurements in an arrived frame from an entirely absent frame. Nominal fallbacks remain in the accuracy and cost denominators. Injected faults are tested separately for exact deterministic restoration.
+
+Retain M2 for the demo. The history-aware arm reduced expected synthetic loss but acted on stale observations in every absent-end episode. An offline contract with a decision clock and explicit stale-data handling is the next evaluation target. [Decision-cost study](evaluation/M3G.md)
