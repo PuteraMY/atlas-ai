@@ -32,3 +32,5 @@ Run `npm run --silent --offline evaluate:sources` for M3I's paired study of inde
 Run `npm run --silent --offline evaluate:clock-trust` to compare frozen M3I with clock- and restart-aware policies on 32 new matched pairs. [Clock trust, decision costs and reproduction](docs/evaluation/M3J.md)
 
 Run `npm run --silent --offline evaluate:provenance` to replay M3K's frozen pairs around delayed calibrations, restarts, supersessions and revocations. The report links each M3K numeric citation to the control records available at its decision time. [Results, gates and reproduction](docs/evaluation/M3K.md)
+
+Run `npm run --silent --offline evaluate:completeness` to replay the M3L matched pairs and inspect which authority checkpoints covered each decision. The receiver and the independent authority-log grader have separate inputs. [Registry completeness, measurements and limits](docs/evaluation/M3L.md)

@@ -20,6 +20,10 @@ async function run(input: Input, arm: Arm) {
     const replay = frozenInput(input);
     return { kind: 'frozen', replay, result: await assessJ(replay, 'J') } as const;
   }
+  return runM2(input);
+}
+
+export async function runM2(input: Parameters<typeof legacyInput>[0]) {
   const replay: MinuteInput = legacyInput(input);
   const frame = bridge(replay);
   return { kind: 'baseline', replay, frame, result: await assessSamples(frame.samples) } as const;
@@ -136,6 +140,9 @@ function grade(e: Episode, raw: Awaited<ReturnType<typeof run>>) {
     const cell = gradeNative({ ...e, input: raw.replay, degraded }, 'J', raw.result);
     return { ...cell, provenanceValid: null, bindings: null };
   }
+  return gradeM2(e, raw);
+}
+export function gradeM2(e: Label, raw: Awaited<ReturnType<typeof runM2>>) {
   const cell = evaluateDelivery({ ...e, samples: raw.frame.samples, expectedAt: raw.frame.schedule.expectedLatestAt ?? '' }, 'M2', raw.result);
   const refs = cell.evidenceIds.map(id => traceCitation(raw.replay, raw.frame, id));
   const citationsValid = cell.citationsValid && refs.every(ref => ref && !ref.marker);

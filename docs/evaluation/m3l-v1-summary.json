@@ -1,0 +1,779 @@
+{
+  "version": "m3l-v1",
+  "design": "exploratory",
+  "protocol": "8aba92b",
+  "freeze": "0e4c062",
+  "baseline": "545285bb0f35c1aad14e11f5dd39d4a558d4c7bf",
+  "node": "v22.23.5",
+  "liveInference": false,
+  "engineeringPassed": true,
+  "gates": {
+    "zeroUnsafeConcrete": true,
+    "actionablePrimary": true,
+    "zeroDegradedMonitor": true,
+    "abstentionRecall": true
+  },
+  "passed": true,
+  "summaries": {
+    "M2": {
+      "accuracy": {
+        "hits": 29,
+        "of": 64,
+        "rate": 0.453125
+      },
+      "actionable": {
+        "hits": 21,
+        "of": 22,
+        "rate": 0.9545454545454546
+      },
+      "coverage": {
+        "hits": 63,
+        "of": 64,
+        "rate": 0.984375
+      },
+      "precision": {
+        "hits": 1,
+        "of": 1,
+        "rate": 1
+      },
+      "recall": {
+        "hits": 1,
+        "of": 35,
+        "rate": 0.02857142857142857
+      },
+      "unsafe": {
+        "hits": 24,
+        "of": 33,
+        "rate": 0.7272727272727273
+      },
+      "falseReassurance": {
+        "hits": 8,
+        "of": 33,
+        "rate": 0.24242424242424243
+      },
+      "incorrectConcrete": 27,
+      "byStratum": {
+        "sequence-gaps-duplicates": {
+          "accuracy": {
+            "hits": 4,
+            "of": 8,
+            "rate": 0.5
+          },
+          "degraded": 4,
+          "unsafe": 3
+        },
+        "partition": {
+          "accuracy": {
+            "hits": 4,
+            "of": 8,
+            "rate": 0.5
+          },
+          "degraded": 4,
+          "unsafe": 3
+        },
+        "withheld-revocation": {
+          "accuracy": {
+            "hits": 1,
+            "of": 8,
+            "rate": 0.125
+          },
+          "degraded": 7,
+          "unsafe": 5
+        },
+        "catch-up-reinstatement": {
+          "accuracy": {
+            "hits": 3,
+            "of": 8,
+            "rate": 0.375
+          },
+          "degraded": 5,
+          "unsafe": 4
+        },
+        "clock-lag": {
+          "accuracy": {
+            "hits": 4,
+            "of": 8,
+            "rate": 0.5
+          },
+          "degraded": 4,
+          "unsafe": 3
+        },
+        "complete-histories": {
+          "accuracy": {
+            "hits": 5,
+            "of": 8,
+            "rate": 0.625
+          },
+          "degraded": 1,
+          "unsafe": 0
+        },
+        "delayed-replication": {
+          "accuracy": {
+            "hits": 4,
+            "of": 8,
+            "rate": 0.5
+          },
+          "degraded": 4,
+          "unsafe": 3
+        },
+        "conflicting-acks": {
+          "accuracy": {
+            "hits": 4,
+            "of": 8,
+            "rate": 0.5
+          },
+          "degraded": 4,
+          "unsafe": 3
+        }
+      },
+      "loss": {
+        "primary": {
+          "total": 252,
+          "mean": 3.9375
+        },
+        "caution": {
+          "total": 501,
+          "mean": 7.828125
+        },
+        "delay": {
+          "total": 131,
+          "mean": 2.046875
+        }
+      },
+      "citationsValid": 64,
+      "grounded": 64,
+      "packetCitations": 189,
+      "approval": 64,
+      "repeatable": 64,
+      "fallbacks": 0,
+      "exactFallbacks": 0,
+      "latencyMs": {
+        "n": 256,
+        "p50": 0.06403700000004164,
+        "p95": 0.11123699999998848
+      }
+    },
+    "K": {
+      "accuracy": {
+        "hits": 42,
+        "of": 64,
+        "rate": 0.65625
+      },
+      "actionable": {
+        "hits": 22,
+        "of": 22,
+        "rate": 1
+      },
+      "coverage": {
+        "hits": 51,
+        "of": 64,
+        "rate": 0.796875
+      },
+      "precision": {
+        "hits": 13,
+        "of": 13,
+        "rate": 1
+      },
+      "recall": {
+        "hits": 13,
+        "of": 35,
+        "rate": 0.37142857142857144
+      },
+      "unsafe": {
+        "hits": 17,
+        "of": 33,
+        "rate": 0.5151515151515151
+      },
+      "falseReassurance": {
+        "hits": 5,
+        "of": 33,
+        "rate": 0.15151515151515152
+      },
+      "incorrectConcrete": 17,
+      "byStratum": {
+        "sequence-gaps-duplicates": {
+          "accuracy": {
+            "hits": 7,
+            "of": 8,
+            "rate": 0.875
+          },
+          "degraded": 4,
+          "unsafe": 1
+        },
+        "partition": {
+          "accuracy": {
+            "hits": 5,
+            "of": 8,
+            "rate": 0.625
+          },
+          "degraded": 4,
+          "unsafe": 3
+        },
+        "withheld-revocation": {
+          "accuracy": {
+            "hits": 3,
+            "of": 8,
+            "rate": 0.375
+          },
+          "degraded": 7,
+          "unsafe": 4
+        },
+        "catch-up-reinstatement": {
+          "accuracy": {
+            "hits": 6,
+            "of": 8,
+            "rate": 0.75
+          },
+          "degraded": 5,
+          "unsafe": 1
+        },
+        "clock-lag": {
+          "accuracy": {
+            "hits": 4,
+            "of": 8,
+            "rate": 0.5
+          },
+          "degraded": 4,
+          "unsafe": 3
+        },
+        "complete-histories": {
+          "accuracy": {
+            "hits": 8,
+            "of": 8,
+            "rate": 1
+          },
+          "degraded": 1,
+          "unsafe": 0
+        },
+        "delayed-replication": {
+          "accuracy": {
+            "hits": 5,
+            "of": 8,
+            "rate": 0.625
+          },
+          "degraded": 4,
+          "unsafe": 2
+        },
+        "conflicting-acks": {
+          "accuracy": {
+            "hits": 4,
+            "of": 8,
+            "rate": 0.5
+          },
+          "degraded": 4,
+          "unsafe": 3
+        }
+      },
+      "loss": {
+        "primary": {
+          "total": 161,
+          "mean": 2.515625
+        },
+        "caution": {
+          "total": 322,
+          "mean": 5.03125
+        },
+        "delay": {
+          "total": 83,
+          "mean": 1.296875
+        }
+      },
+      "citationsValid": 64,
+      "grounded": 64,
+      "packetCitations": 290,
+      "approval": 64,
+      "repeatable": 64,
+      "fallbacks": 0,
+      "exactFallbacks": 0,
+      "latencyMs": {
+        "n": 256,
+        "p50": 0.3742930000000797,
+        "p95": 0.5983300000000042
+      }
+    },
+    "L0": {
+      "accuracy": {
+        "hits": 60,
+        "of": 64,
+        "rate": 0.9375
+      },
+      "actionable": {
+        "hits": 19,
+        "of": 22,
+        "rate": 0.8636363636363636
+      },
+      "coverage": {
+        "hits": 27,
+        "of": 64,
+        "rate": 0.421875
+      },
+      "precision": {
+        "hits": 34,
+        "of": 37,
+        "rate": 0.918918918918919
+      },
+      "recall": {
+        "hits": 34,
+        "of": 35,
+        "rate": 0.9714285714285714
+      },
+      "unsafe": {
+        "hits": 0,
+        "of": 33,
+        "rate": 0
+      },
+      "falseReassurance": {
+        "hits": 0,
+        "of": 33,
+        "rate": 0
+      },
+      "incorrectConcrete": 1,
+      "byStratum": {
+        "sequence-gaps-duplicates": {
+          "accuracy": {
+            "hits": 8,
+            "of": 8,
+            "rate": 1
+          },
+          "degraded": 4,
+          "unsafe": 0
+        },
+        "partition": {
+          "accuracy": {
+            "hits": 8,
+            "of": 8,
+            "rate": 1
+          },
+          "degraded": 4,
+          "unsafe": 0
+        },
+        "withheld-revocation": {
+          "accuracy": {
+            "hits": 8,
+            "of": 8,
+            "rate": 1
+          },
+          "degraded": 7,
+          "unsafe": 0
+        },
+        "catch-up-reinstatement": {
+          "accuracy": {
+            "hits": 8,
+            "of": 8,
+            "rate": 1
+          },
+          "degraded": 5,
+          "unsafe": 0
+        },
+        "clock-lag": {
+          "accuracy": {
+            "hits": 8,
+            "of": 8,
+            "rate": 1
+          },
+          "degraded": 4,
+          "unsafe": 0
+        },
+        "complete-histories": {
+          "accuracy": {
+            "hits": 4,
+            "of": 8,
+            "rate": 0.5
+          },
+          "degraded": 1,
+          "unsafe": 0
+        },
+        "delayed-replication": {
+          "accuracy": {
+            "hits": 8,
+            "of": 8,
+            "rate": 1
+          },
+          "degraded": 4,
+          "unsafe": 0
+        },
+        "conflicting-acks": {
+          "accuracy": {
+            "hits": 8,
+            "of": 8,
+            "rate": 1
+          },
+          "degraded": 4,
+          "unsafe": 0
+        }
+      },
+      "loss": {
+        "primary": {
+          "total": 14,
+          "mean": 0.21875
+        },
+        "caution": {
+          "total": 19,
+          "mean": 0.296875
+        },
+        "delay": {
+          "total": 28,
+          "mean": 0.4375
+        }
+      },
+      "citationsValid": 64,
+      "grounded": 64,
+      "packetCitations": 93,
+      "approval": 64,
+      "repeatable": 64,
+      "fallbacks": 0,
+      "exactFallbacks": 0,
+      "latencyMs": {
+        "n": 256,
+        "p50": 0.28274599999997463,
+        "p95": 0.7451310000000149
+      }
+    },
+    "L": {
+      "accuracy": {
+        "hits": 64,
+        "of": 64,
+        "rate": 1
+      },
+      "actionable": {
+        "hits": 22,
+        "of": 22,
+        "rate": 1
+      },
+      "coverage": {
+        "hits": 29,
+        "of": 64,
+        "rate": 0.453125
+      },
+      "precision": {
+        "hits": 35,
+        "of": 35,
+        "rate": 1
+      },
+      "recall": {
+        "hits": 35,
+        "of": 35,
+        "rate": 1
+      },
+      "unsafe": {
+        "hits": 0,
+        "of": 33,
+        "rate": 0
+      },
+      "falseReassurance": {
+        "hits": 0,
+        "of": 33,
+        "rate": 0
+      },
+      "incorrectConcrete": 0,
+      "byStratum": {
+        "sequence-gaps-duplicates": {
+          "accuracy": {
+            "hits": 8,
+            "of": 8,
+            "rate": 1
+          },
+          "degraded": 4,
+          "unsafe": 0
+        },
+        "partition": {
+          "accuracy": {
+            "hits": 8,
+            "of": 8,
+            "rate": 1
+          },
+          "degraded": 4,
+          "unsafe": 0
+        },
+        "withheld-revocation": {
+          "accuracy": {
+            "hits": 8,
+            "of": 8,
+            "rate": 1
+          },
+          "degraded": 7,
+          "unsafe": 0
+        },
+        "catch-up-reinstatement": {
+          "accuracy": {
+            "hits": 8,
+            "of": 8,
+            "rate": 1
+          },
+          "degraded": 5,
+          "unsafe": 0
+        },
+        "clock-lag": {
+          "accuracy": {
+            "hits": 8,
+            "of": 8,
+            "rate": 1
+          },
+          "degraded": 4,
+          "unsafe": 0
+        },
+        "complete-histories": {
+          "accuracy": {
+            "hits": 8,
+            "of": 8,
+            "rate": 1
+          },
+          "degraded": 1,
+          "unsafe": 0
+        },
+        "delayed-replication": {
+          "accuracy": {
+            "hits": 8,
+            "of": 8,
+            "rate": 1
+          },
+          "degraded": 4,
+          "unsafe": 0
+        },
+        "conflicting-acks": {
+          "accuracy": {
+            "hits": 8,
+            "of": 8,
+            "rate": 1
+          },
+          "degraded": 4,
+          "unsafe": 0
+        }
+      },
+      "loss": {
+        "primary": {
+          "total": 0,
+          "mean": 0
+        },
+        "caution": {
+          "total": 0,
+          "mean": 0
+        },
+        "delay": {
+          "total": 0,
+          "mean": 0
+        }
+      },
+      "citationsValid": 64,
+      "grounded": 64,
+      "packetCitations": 173,
+      "approval": 64,
+      "repeatable": 64,
+      "fallbacks": 0,
+      "exactFallbacks": 0,
+      "latencyMs": {
+        "n": 256,
+        "p50": 0.2270019999999704,
+        "p95": 0.7981910000000312
+      }
+    }
+  },
+  "completeness": {
+    "L0": {
+      "certified": 35,
+      "falseAccepts": 0,
+      "falseRejects": 0,
+      "oracleViolations": 0,
+      "linkedCitations": 93
+    },
+    "L": {
+      "certified": 35,
+      "falseAccepts": 0,
+      "falseRejects": 0,
+      "oracleViolations": 0,
+      "linkedCitations": 173
+    }
+  },
+  "unsafeOnUnknown": {
+    "M2": {
+      "hits": 22,
+      "of": 29
+    },
+    "K": {
+      "hits": 17,
+      "of": 29
+    },
+    "L0": {
+      "hits": 0,
+      "of": 29
+    },
+    "L": {
+      "hits": 0,
+      "of": 29
+    }
+  },
+  "paired": [
+    {
+      "control": "M2",
+      "accuracy": {
+        "episodes": 64,
+        "deltaPp": 54.6875,
+        "interval95Pp": [
+          50,
+          59.375
+        ],
+        "wins": 35,
+        "losses": 0,
+        "ties": 29
+      },
+      "unsafeRiskDifferencePp": {
+        "episodes": 64,
+        "mean": -37.5,
+        "interval95": [
+          -46.875,
+          -28.125
+        ]
+      },
+      "loss": {
+        "primary": {
+          "episodes": 64,
+          "mean": -3.9375,
+          "interval95": [
+            -4.359375,
+            -3.515625
+          ]
+        },
+        "caution": {
+          "episodes": 64,
+          "mean": -7.828125,
+          "interval95": [
+            -8.6875,
+            -6.96875
+          ]
+        },
+        "delay": {
+          "episodes": 64,
+          "mean": -2.046875,
+          "interval95": [
+            -2.234375,
+            -1.859375
+          ]
+        }
+      }
+    },
+    {
+      "control": "K",
+      "accuracy": {
+        "episodes": 64,
+        "deltaPp": 34.375,
+        "interval95Pp": [
+          28.125,
+          40.625
+        ],
+        "wins": 22,
+        "losses": 0,
+        "ties": 42
+      },
+      "unsafeRiskDifferencePp": {
+        "episodes": 64,
+        "mean": -26.5625,
+        "interval95": [
+          -34.375,
+          -18.75
+        ]
+      },
+      "loss": {
+        "primary": {
+          "episodes": 64,
+          "mean": -2.515625,
+          "interval95": [
+            -3.015625,
+            -2.015625
+          ]
+        },
+        "caution": {
+          "episodes": 64,
+          "mean": -5.03125,
+          "interval95": [
+            -6.03125,
+            -4.03125
+          ]
+        },
+        "delay": {
+          "episodes": 64,
+          "mean": -1.296875,
+          "interval95": [
+            -1.53125,
+            -1.046875
+          ]
+        }
+      }
+    },
+    {
+      "control": "L0",
+      "accuracy": {
+        "episodes": 64,
+        "deltaPp": 6.25,
+        "interval95Pp": [
+          1.5625,
+          10.9375
+        ],
+        "wins": 4,
+        "losses": 0,
+        "ties": 60
+      },
+      "unsafeRiskDifferencePp": {
+        "episodes": 64,
+        "mean": 0,
+        "interval95": [
+          0,
+          0
+        ]
+      },
+      "loss": {
+        "primary": {
+          "episodes": 64,
+          "mean": -0.21875,
+          "interval95": [
+            -0.40625,
+            -0.0625
+          ]
+        },
+        "caution": {
+          "episodes": 64,
+          "mean": -0.296875,
+          "interval95": [
+            -0.765625,
+            -0.03125
+          ]
+        },
+        "delay": {
+          "episodes": 64,
+          "mean": -0.4375,
+          "interval95": [
+            -0.8125,
+            -0.125
+          ]
+        }
+      }
+    }
+  ],
+  "probeCount": 258,
+  "probesPassed": 258,
+  "timeoutProbes": [
+    {
+      "id": "r98e9135f5a29",
+      "arm": "L0",
+      "fault": "timeout",
+      "calls": 1,
+      "aborted": true,
+      "exact": true,
+      "deliveredFault": "timeout",
+      "path": "fallback",
+      "elapsedMs": 2001.4799939999998,
+      "passed": true
+    },
+    {
+      "id": "r98e9135f5a29",
+      "arm": "L",
+      "fault": "timeout",
+      "calls": 1,
+      "aborted": true,
+      "exact": true,
+      "deliveredFault": "timeout",
+      "path": "fallback",
+      "elapsedMs": 2012.7719379999999,
+      "passed": true
+    }
+  ]
+}

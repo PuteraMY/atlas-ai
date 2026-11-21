@@ -18,7 +18,8 @@
     "evaluate:freshness": "tsx evaluation/m3h/cli.ts",
     "evaluate:sources": "tsx evaluation/m3i/cli.ts",
     "evaluate:clock-trust": "tsx evaluation/m3j/cli.ts",
-    "evaluate:provenance": "tsx evaluation/m3k/cli.ts"
+    "evaluate:provenance": "tsx evaluation/m3k/cli.ts",
+    "evaluate:completeness": "tsx evaluation/m3l/cli.ts"
   },
   "dependencies": {
     "react": "^18.3.1",
