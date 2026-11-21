@@ -78,10 +78,28 @@ jobs:
             echo 'No live/paid inference, infrastructure mutations, deploy, merge, or git operations.'
             echo 'Keep simulated data clearly labeled. Use BM and English. Respect reduced motion, mobile, keyboard and accessibility.'
             echo 'Work within existing architecture and report any blocked requirements.'
+            echo 'Use small complete edits. Ensure edit tools receive all required arguments including newString.'
             printf '\nTASK:\n%s\n' "$USER_TASK"
           } > "$RUNNER_TEMP/frontend-task.txt"
           set -o pipefail
+          set +e
           timeout --signal=TERM --kill-after=30s 65m opencode run --agent build --model classai/claude-opus-5.5 "$(cat "$RUNNER_TEMP/frontend-task.txt")" 2>&1 | tee "$RUNNER_TEMP/claude-frontend.log"
+          result=${PIPESTATUS[0]}
+          set -e
+          if (( result != 0 )); then
+            if grep -Eq 'invalid_model_tool_arguments|Controller is already closed|ERR_INVALID_STATE' "$RUNNER_TEMP/claude-frontend.log"; then
+              echo "::error::Provider tool-call failure; do not retry automatically. Review recovery artifact."
+            fi
+            exit "$result"
+          fi
+      - name: Preserve partial changes for recovery
+        if: failure()
+        shell: bash
+        run: |
+          git diff --binary > "$RUNNER_TEMP/atlas-frontend-recovery.patch"
+          git status --short > "$RUNNER_TEMP/atlas-frontend-recovery-status.txt"
+          echo "Saved uncommitted tracked changes for review; no push."
+
       - name: Enforce scope
         shell: bash
         run: |
@@ -116,6 +134,8 @@ jobs:
           name: atlas-claude-frontend-evidence
           path: |
             ${{ runner.temp }}/claude-frontend.log
+            ${{ runner.temp }}/atlas-frontend-recovery.patch
+            ${{ runner.temp }}/atlas-frontend-recovery-status.txt
             playwright-report/
             test-results/
             screenshots/
