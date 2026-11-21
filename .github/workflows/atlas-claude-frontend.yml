@@ -1,0 +1,123 @@
+name: ATLAS Claude frontend (manual, PR only)
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "Frontend implementation task (issue #32)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: atlas-claude-frontend
+  cancel-in-progress: false
+
+jobs:
+  implement:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      CLASSAI_API_KEY: ${{ secrets.CLASSAI_API_KEY }}
+      CI: "true"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Check credential
+        run: |
+          test -n "$CLASSAI_API_KEY" || { echo "::error::Missing CLASSAI_API_KEY"; exit 1; }
+      - name: Prepare branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c feat/atlas-claude-demo-polish
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install dependencies and OpenCode
+        run: |
+          npm ci
+          npm install --global opencode-ai@latest
+      - name: Configure model
+        shell: bash
+        run: |
+          cat > "$RUNNER_TEMP/opencode.json" <<'EOF'
+          {
+            "$schema": "https://opencode.ai/config.json",
+            "provider": {
+              "classai": {
+                "npm": "@ai-sdk/openai-compatible",
+                "name": "ClassAI Router",
+                "options": {
+                  "baseURL": "https://router.classai.id/v1",
+                  "apiKey": "{env:CLASSAI_API_KEY}"
+                },
+                "models": {
+                  "claude-opus-5.5": {"name": "Claude Opus 5.5 (ClassAI)"}
+                }
+              }
+            }
+          }
+          EOF
+          echo "OPENCODE_CONFIG=$RUNNER_TEMP/opencode.json" >> "$GITHUB_ENV"
+      - name: Implement frontend with Claude
+        env:
+          USER_TASK: ${{ inputs.task }}
+        shell: bash
+        run: |
+          {
+            echo 'Read AGENTS.md and relevant official upstream skills before editing.'
+            echo 'Implement the frontend checkpoint, not a proposal. Preserve M2 deterministic demo.'
+            echo 'Only change frontend/UI, styles, translations, accessibility, browser tests, screenshots and relevant docs.'
+            echo 'Do NOT edit backend algorithms, src/engine.ts, src/diagnostics.ts, evaluation/, .github/, AGENTS.md, dependencies, lockfiles, or secrets.'
+            echo 'No live/paid inference, infrastructure mutations, deploy, merge, or git operations.'
+            echo 'Keep simulated data clearly labeled. Use BM and English. Respect reduced motion, mobile, keyboard and accessibility.'
+            echo 'Work within existing architecture and report any blocked requirements.'
+            printf '\nTASK:\n%s\n' "$USER_TASK"
+          } > "$RUNNER_TEMP/frontend-task.txt"
+          set -o pipefail
+          timeout --signal=TERM --kill-after=30s 65m opencode run --agent build --model classai/claude-opus-5.5 "$(cat "$RUNNER_TEMP/frontend-task.txt")" 2>&1 | tee "$RUNNER_TEMP/claude-frontend.log"
+      - name: Enforce scope
+        shell: bash
+        run: |
+          { git diff --name-only; git ls-files --others --exclude-standard; } | sort -u > "$RUNNER_TEMP/changed.txt"
+          cat "$RUNNER_TEMP/changed.txt"
+          test -s "$RUNNER_TEMP/changed.txt" || { echo "::error::No changes made"; exit 1; }
+          if grep -E '^(evaluation/|\.github/|AGENTS\.md$|src/engine\.ts$|src/diagnostics\.ts$|package(-lock)?\.json$|opencode\.json$|\.env)' "$RUNNER_TEMP/changed.txt"; then
+            echo "::error::Protected file changed; refusing push"; exit 1
+          fi
+      - name: Verify frontend and capture Chromium screenshots
+        shell: bash
+        run: |
+          npm run typecheck
+          npm run lint
+          npm test -- --run
+          npm run build
+          npx playwright install --with-deps chromium
+          npm run test:production
+      - name: Push branch and open draft PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          git add -A
+          git commit -m "feat(frontend): Claude ATLAS competition demo polish"
+          git push --set-upstream origin feat/atlas-claude-demo-polish
+          gh pr create --draft --base main --head feat/atlas-claude-demo-polish --title "feat(frontend): Claude premium bilingual ATLAS demo polish" --body "Closes #32 only after review. Frontend-only implementation; M2 preserved. Verification: typecheck, lint, unit tests, production build, Chromium production tests. No merge or deployment. Review screenshots in artifacts when available."
+      - name: Upload logs and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: atlas-claude-frontend-evidence
+          path: |
+            ${{ runner.temp }}/claude-frontend.log
+            playwright-report/
+            test-results/
+            screenshots/
+          if-no-files-found: ignore
+          retention-days: 7
