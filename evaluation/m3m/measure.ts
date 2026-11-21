@@ -19,7 +19,8 @@ async function dispatch(input: Input, arm: Policy, statement: Attested, witness:
   if (arm === 'L') return { kind: 'frozen', result: await assessL(r, 'L', statement) } as const;
   return { kind: 'native', arm, result: await assess(input, arm, { statement, witness }) } as const;
 }
-export function gradeM(input: Input, w: World, arm: Variant, d: Delivery, attested: Attested) {
+type GradingEvidence = Omit<World, 'run'> & { run: Pick<World['run'], 'seals'> };
+export function gradeM(input: Input, w: GradingEvidence, arm: Variant, d: Delivery, attested: Attested) {
   const complete = d.authority.complete;
   const valid = auditWitness(input, d, w.run) && !w.problems.length && complete === w.label.complete;
   const decision = d.decision;

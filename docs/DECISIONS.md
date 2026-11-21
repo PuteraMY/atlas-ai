@@ -91,3 +91,9 @@ Keep the full authority log in the grader and M2 in the competition route. Missi
 M3M evaluates a fixed three-voter authority offline. A successful seal atomically persists the committed prefix, generation and inclusive effective-time fence on a majority before issuing a witness. A newly elected leader inherits that state. Later writes inside the sealed interval are rejected. A receiver verifies which term, leader, quorum and durable revision issued each visible acknowledgment before trusting it through the decision horizon.
 
 M2 continues to serve the competition route. The simulation assumes an atomic majority transition and persistent, honest voters. A partial-write and recovery study is needed to establish whether those assumptions can be implemented in a storage protocol. [M3M results and limits](evaluation/M3M.md)
+
+## ADR-017 — Require a durable quorum and a causally deliverable seal
+
+M3N models a WAL image, its persisted vote, the installed quorum certificate and the transmitted acknowledgment as distinct events. Elections inherit only certified prefixes that cover all participating vote locks. Recovery discards incomplete work and can withhold leadership when a quorum cannot establish the latest commit. Numeric citations require evidence that the issuing term published the committed seal by the receiver's earliest plausible arrival.
+
+Keep this experiment offline and M2 on the competition route. Atomic local markers, truthful fsync and term-fenced publication remain assumptions for file-backed validation. [M3N results and counterexamples](evaluation/M3N.md)
