@@ -99,7 +99,7 @@ jobs:
           npm test -- --run
           npm run build
           npx playwright install --with-deps chromium
-          npm run test:production
+          npm run test:browser
       - name: Push branch and open draft PR
         env:
           GH_TOKEN: ${{ github.token }}
