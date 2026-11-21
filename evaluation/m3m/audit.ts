@@ -115,7 +115,7 @@ export function auditSchedule(registry: string, commands: Command[], run: Run, e
 }
 
 export type Delivery = Awaited<ReturnType<typeof assess>>;
-export function auditWitness(input: Input, d: Delivery, run: Run) {
+export function auditWitness(input: Input, d: Delivery, run: Pick<Run, 'seals'>) {
   const a = d.authority,
     inner = d.inner;
   if (!a.complete)

@@ -36,3 +36,5 @@ Run `npm run --silent --offline evaluate:provenance` to replay M3K's frozen pair
 Run `npm run --silent --offline evaluate:completeness` to replay the M3L matched pairs and inspect which authority checkpoints covered each decision. The receiver and the independent authority-log grader have separate inputs. [Registry completeness, measurements and limits](docs/evaluation/M3L.md)
 
 Run `npm run --silent --offline evaluate:failover` to test whether a new authority leader inherits previously acknowledged registry intervals after a crash or partition. [Failover model, measured outcomes and reproduction](docs/evaluation/M3M.md)
+
+Run `npm run --silent --offline evaluate:crash-consistency` to replay crashes between append, fsync, majority commit and acknowledgment delivery. [M3N results, counterexamples and artifact verification](docs/evaluation/M3N.md)
