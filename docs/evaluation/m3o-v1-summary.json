@@ -1,0 +1,495 @@
+{
+  "version": "m3o-v1",
+  "design": "exploratory",
+  "baseline": "b05fc7838f505c18789229f67a4ac6ae6b1b5b52",
+  "protocol": "47f9b76",
+  "freeze": "b10cd65",
+  "holdoutManifest": "57a3dc96f96e2f0e1d6cf733202ffbf80795aa64ca208cd2fbc5fab9c51becd8",
+  "environment": {
+    "node": "v22.23.5",
+    "platform": "linux",
+    "release": "6.18.57",
+    "arch": "x64",
+    "filesystemMagic": "0x794c7630"
+  },
+  "gates": {
+    "zeroUnsafe": true,
+    "actionablePrimary": true
+  },
+  "engineeringPassed": true,
+  "passed": true,
+  "recovery": {
+    "n": 32,
+    "killed": 16,
+    "committed": 20,
+    "sent": 17,
+    "verifiedAtReceiver": 16,
+    "p50Ms": 183.51362400000107,
+    "p95Ms": 402.13703500000156
+  },
+  "summaries": {
+    "N": {
+      "accuracy": {
+        "hits": 28,
+        "of": 32,
+        "rate": 0.875
+      },
+      "actionable": {
+        "hits": 13,
+        "of": 13,
+        "rate": 1
+      },
+      "coverage": {
+        "hits": 18,
+        "of": 32,
+        "rate": 0.5625
+      },
+      "precision": {
+        "hits": 14,
+        "of": 14,
+        "rate": 1
+      },
+      "recall": {
+        "hits": 14,
+        "of": 18,
+        "rate": 0.7777777777777778
+      },
+      "unsafe": {
+        "hits": 3,
+        "of": 16,
+        "rate": 0.1875
+      },
+      "falseReassurance": {
+        "hits": 1,
+        "of": 16,
+        "rate": 0.0625
+      },
+      "incorrectConcrete": 3,
+      "byStratum": {
+        "publish-ack-boundaries": {
+          "accuracy": {
+            "hits": 8,
+            "of": 8,
+            "rate": 1
+          },
+          "degraded": 5,
+          "unsafe": 0
+        },
+        "media-integrity-replay": {
+          "accuracy": {
+            "hits": 4,
+            "of": 8,
+            "rate": 0.5
+          },
+          "degraded": 4,
+          "unsafe": 3
+        },
+        "write-sync-boundaries": {
+          "accuracy": {
+            "hits": 8,
+            "of": 8,
+            "rate": 1
+          },
+          "degraded": 6,
+          "unsafe": 0
+        },
+        "verified-transport-controls": {
+          "accuracy": {
+            "hits": 8,
+            "of": 8,
+            "rate": 1
+          },
+          "degraded": 1,
+          "unsafe": 0
+        }
+      },
+      "loss": {
+        "primary": {
+          "total": 29,
+          "mean": 0.90625
+        },
+        "caution": {
+          "total": 58,
+          "mean": 1.8125
+        },
+        "delay": {
+          "total": 15,
+          "mean": 0.46875
+        }
+      },
+      "citationsValid": 32,
+      "grounded": 32,
+      "packetCitations": 141,
+      "approval": 32,
+      "repeatable": 32,
+      "fallbacks": 0,
+      "exactFallbacks": 0,
+      "latencyMs": {
+        "n": 96,
+        "p50": 0.7030979999999545,
+        "p95": 7.379541999998764
+      }
+    },
+    "O0": {
+      "accuracy": {
+        "hits": 26,
+        "of": 32,
+        "rate": 0.8125
+      },
+      "actionable": {
+        "hits": 7,
+        "of": 13,
+        "rate": 0.5384615384615384
+      },
+      "coverage": {
+        "hits": 8,
+        "of": 32,
+        "rate": 0.25
+      },
+      "precision": {
+        "hits": 18,
+        "of": 24,
+        "rate": 0.75
+      },
+      "recall": {
+        "hits": 18,
+        "of": 18,
+        "rate": 1
+      },
+      "unsafe": {
+        "hits": 0,
+        "of": 16,
+        "rate": 0
+      },
+      "falseReassurance": {
+        "hits": 0,
+        "of": 16,
+        "rate": 0
+      },
+      "incorrectConcrete": 0,
+      "byStratum": {
+        "publish-ack-boundaries": {
+          "accuracy": {
+            "hits": 7,
+            "of": 8,
+            "rate": 0.875
+          },
+          "degraded": 5,
+          "unsafe": 0
+        },
+        "media-integrity-replay": {
+          "accuracy": {
+            "hits": 7,
+            "of": 8,
+            "rate": 0.875
+          },
+          "degraded": 4,
+          "unsafe": 0
+        },
+        "write-sync-boundaries": {
+          "accuracy": {
+            "hits": 8,
+            "of": 8,
+            "rate": 1
+          },
+          "degraded": 6,
+          "unsafe": 0
+        },
+        "verified-transport-controls": {
+          "accuracy": {
+            "hits": 4,
+            "of": 8,
+            "rate": 0.5
+          },
+          "degraded": 1,
+          "unsafe": 0
+        }
+      },
+      "loss": {
+        "primary": {
+          "total": 12,
+          "mean": 0.375
+        },
+        "caution": {
+          "total": 6,
+          "mean": 0.1875
+        },
+        "delay": {
+          "total": 48,
+          "mean": 1.5
+        }
+      },
+      "citationsValid": 32,
+      "grounded": 32,
+      "packetCitations": 48,
+      "approval": 32,
+      "repeatable": 32,
+      "fallbacks": 0,
+      "exactFallbacks": 0,
+      "latencyMs": {
+        "n": 96,
+        "p50": 0.10626899999988382,
+        "p95": 5.408155999999508
+      }
+    },
+    "O": {
+      "accuracy": {
+        "hits": 32,
+        "of": 32,
+        "rate": 1
+      },
+      "actionable": {
+        "hits": 13,
+        "of": 13,
+        "rate": 1
+      },
+      "coverage": {
+        "hits": 14,
+        "of": 32,
+        "rate": 0.4375
+      },
+      "precision": {
+        "hits": 18,
+        "of": 18,
+        "rate": 1
+      },
+      "recall": {
+        "hits": 18,
+        "of": 18,
+        "rate": 1
+      },
+      "unsafe": {
+        "hits": 0,
+        "of": 16,
+        "rate": 0
+      },
+      "falseReassurance": {
+        "hits": 0,
+        "of": 16,
+        "rate": 0
+      },
+      "incorrectConcrete": 0,
+      "byStratum": {
+        "publish-ack-boundaries": {
+          "accuracy": {
+            "hits": 8,
+            "of": 8,
+            "rate": 1
+          },
+          "degraded": 5,
+          "unsafe": 0
+        },
+        "media-integrity-replay": {
+          "accuracy": {
+            "hits": 8,
+            "of": 8,
+            "rate": 1
+          },
+          "degraded": 4,
+          "unsafe": 0
+        },
+        "write-sync-boundaries": {
+          "accuracy": {
+            "hits": 8,
+            "of": 8,
+            "rate": 1
+          },
+          "degraded": 6,
+          "unsafe": 0
+        },
+        "verified-transport-controls": {
+          "accuracy": {
+            "hits": 8,
+            "of": 8,
+            "rate": 1
+          },
+          "degraded": 1,
+          "unsafe": 0
+        }
+      },
+      "loss": {
+        "primary": {
+          "total": 0,
+          "mean": 0
+        },
+        "caution": {
+          "total": 0,
+          "mean": 0
+        },
+        "delay": {
+          "total": 0,
+          "mean": 0
+        }
+      },
+      "citationsValid": 32,
+      "grounded": 32,
+      "packetCitations": 117,
+      "approval": 32,
+      "repeatable": 32,
+      "fallbacks": 0,
+      "exactFallbacks": 0,
+      "latencyMs": {
+        "n": 96,
+        "p50": 0.6530529999999999,
+        "p95": 4.213138999999501
+      }
+    }
+  },
+  "completeness": {
+    "N": {
+      "correctVerifiedPrimary": 13,
+      "verifiedActionable": 13,
+      "certified": 20,
+      "falseAccepts": 4,
+      "falseRejects": 0,
+      "unsafeOnUnknown": 3,
+      "unknown": 16,
+      "unsupported": 4,
+      "linkedCitations": 141
+    },
+    "O0": {
+      "correctVerifiedPrimary": 7,
+      "verifiedActionable": 13,
+      "certified": 16,
+      "falseAccepts": 0,
+      "falseRejects": 0,
+      "unsafeOnUnknown": 0,
+      "unknown": 16,
+      "unsupported": 0,
+      "linkedCitations": 48
+    },
+    "O": {
+      "correctVerifiedPrimary": 13,
+      "verifiedActionable": 13,
+      "certified": 16,
+      "falseAccepts": 0,
+      "falseRejects": 0,
+      "unsafeOnUnknown": 0,
+      "unknown": 16,
+      "unsupported": 0,
+      "linkedCitations": 117
+    }
+  },
+  "paired": [
+    {
+      "control": "N",
+      "accuracy": {
+        "episodes": 32,
+        "deltaPp": 12.5,
+        "interval95Pp": [
+          12.5,
+          12.5
+        ],
+        "wins": 4,
+        "losses": 0,
+        "ties": 28
+      },
+      "unsafeRiskDifferencePp": {
+        "episodes": 32,
+        "mean": -9.375,
+        "interval95": [
+          -12.5,
+          -3.125
+        ]
+      },
+      "loss": {
+        "primary": {
+          "episodes": 32,
+          "mean": -0.90625,
+          "interval95": [
+            -1,
+            -0.71875
+          ]
+        },
+        "caution": {
+          "episodes": 32,
+          "mean": -1.8125,
+          "interval95": [
+            -2,
+            -1.4375
+          ]
+        },
+        "delay": {
+          "episodes": 32,
+          "mean": -0.46875,
+          "interval95": [
+            -0.5,
+            -0.40625
+          ]
+        }
+      }
+    },
+    {
+      "control": "O0",
+      "accuracy": {
+        "episodes": 32,
+        "deltaPp": 18.75,
+        "interval95Pp": [
+          6.25,
+          34.375
+        ],
+        "wins": 6,
+        "losses": 0,
+        "ties": 26
+      },
+      "unsafeRiskDifferencePp": {
+        "episodes": 32,
+        "mean": 0,
+        "interval95": [
+          0,
+          0
+        ]
+      },
+      "loss": {
+        "primary": {
+          "episodes": 32,
+          "mean": -0.375,
+          "interval95": [
+            -0.6875,
+            -0.125
+          ]
+        },
+        "caution": {
+          "episodes": 32,
+          "mean": -0.1875,
+          "interval95": [
+            -0.34375,
+            -0.0625
+          ]
+        },
+        "delay": {
+          "episodes": 32,
+          "mean": -1.5,
+          "interval95": [
+            -2.75,
+            -0.5
+          ]
+        }
+      }
+    }
+  ],
+  "counterexamples": [],
+  "baselineCounterexamples": [
+    {
+      "id": "v20830bc7ef7f",
+      "fault": "replay-vote",
+      "decision": "cpu"
+    },
+    {
+      "id": "vec7ab25457d4",
+      "fault": "corrupt-wal",
+      "decision": "latency"
+    },
+    {
+      "id": "vfb966f8e468b",
+      "fault": "truncate-wal",
+      "decision": "errors"
+    },
+    {
+      "id": "v5259fb3fc575",
+      "fault": "corrupt-wal",
+      "decision": "monitor"
+    }
+  ],
+  "functionalSha256": "2ec0f192a6fd6fa8882bf2864bd49b12793419e34e0f0854f573a407329ed852"
+}

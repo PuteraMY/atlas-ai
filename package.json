@@ -21,7 +21,8 @@
     "evaluate:provenance": "tsx evaluation/m3k/cli.ts",
     "evaluate:completeness": "tsx evaluation/m3l/cli.ts",
     "evaluate:failover": "tsx evaluation/m3m/cli.ts",
-    "evaluate:crash-consistency": "tsx evaluation/m3n/cli.ts"
+    "evaluate:crash-consistency": "tsx evaluation/m3n/cli.ts",
+    "evaluate:wal": "tsx evaluation/m3o/cli.ts"
   },
   "dependencies": {
     "react": "^18.3.1",
