@@ -107,6 +107,15 @@ jobs:
         with:
           name: registry-completeness-v1
           path: ${{ runner.temp }}/completeness.json
+      - name: Evaluate authority failover offline
+        id: failover
+        run: npm run --silent --offline evaluate:failover > "$RUNNER_TEMP/failover.json"
+      - name: Retain authority schedules, decisions and verification evidence
+        if: "!cancelled() && (steps.failover.outcome == 'success' || steps.failover.outcome == 'failure')"
+        uses: actions/upload-artifact@v4
+        with:
+          name: authority-failover-v1
+          path: ${{ runner.temp }}/failover.json
       # The Playwright webServer builds the production client before starting its local Node preview.
       - name: Exercise the competition demo in the runner's Chrome
         run: |

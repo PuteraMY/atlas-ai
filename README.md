@@ -34,3 +34,5 @@ Run `npm run --silent --offline evaluate:clock-trust` to compare frozen M3I with
 Run `npm run --silent --offline evaluate:provenance` to replay M3K's frozen pairs around delayed calibrations, restarts, supersessions and revocations. The report links each M3K numeric citation to the control records available at its decision time. [Results, gates and reproduction](docs/evaluation/M3K.md)
 
 Run `npm run --silent --offline evaluate:completeness` to replay the M3L matched pairs and inspect which authority checkpoints covered each decision. The receiver and the independent authority-log grader have separate inputs. [Registry completeness, measurements and limits](docs/evaluation/M3L.md)
+
+Run `npm run --silent --offline evaluate:failover` to test whether a new authority leader inherits previously acknowledged registry intervals after a crash or partition. [Failover model, measured outcomes and reproduction](docs/evaluation/M3M.md)

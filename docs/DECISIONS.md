@@ -85,3 +85,9 @@ M2 serves the competition demo. The experiment assumes a single fixture-attested
 The M3L offline receiver requires an attested finality statement for its own registry and recipient. It verifies receipt, generation consistency, a contiguous committed prefix and coverage through the latest plausible decision time. The authority must prevent later records from changing the meaning of that prefix through the sealed horizon. After completeness succeeds, M3K still validates grant lifecycle, calibration, restart history and telemetry. Each numeric citation carries its acknowledgment digest and both grant sequence numbers.
 
 Keep the full authority log in the grader and M2 in the competition route. Missing acknowledgments, unverifiable finality and withheld sequences require source verification. Production consideration depends on an operator-reviewed authority capable of enforcing the prospective guarantee. [M3L study](evaluation/M3L.md)
+
+## ADR-016 — Back registry finality with a durable majority fence
+
+M3M evaluates a fixed three-voter authority offline. A successful seal atomically persists the committed prefix, generation and inclusive effective-time fence on a majority before issuing a witness. A newly elected leader inherits that state. Later writes inside the sealed interval are rejected. A receiver verifies which term, leader, quorum and durable revision issued each visible acknowledgment before trusting it through the decision horizon.
+
+M2 continues to serve the competition route. The simulation assumes an atomic majority transition and persistent, honest voters. A partial-write and recovery study is needed to establish whether those assumptions can be implemented in a storage protocol. [M3M results and limits](evaluation/M3M.md)

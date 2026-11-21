@@ -1,0 +1,5 @@
+# M3M frozen failover holdout
+
+An independent AI author used seed 31031 and the preregistered protocol to construct 32 pairs, four per stratum. Inputs include the authored operation schedules and independently expected final logs. Plain acknowledgment attestations apply to presented statement bytes. Durable witness membership is computed separately within each world by replaying successful majority commits, including for worlds with identical receiver input.
+
+A second blind AI reviewer received the protocols, inputs and plain attestation digests, independently replayed the authority, and labeled all 64 cases before scoring. All primary, completeness and degradation labels agreed. The reviewer found 96 successful elections, 389 successful appends and 60 seals. Expected final logs matched in all 64 worlds. No independent human response was available at freeze. [Protocol](../../../docs/evaluation/M3M-PROTOCOL-v1.md) · [Human review request](https://github.com/PuteraMY/atlas-ai/issues/31#issuecomment-7056053413)
