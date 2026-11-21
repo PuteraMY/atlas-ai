@@ -34,7 +34,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git switch -c feat/atlas-claude-demo-polish
+          echo "CLAUDE_OUTPUT_BRANCH=feat/atlas-claude-demo-polish-${GITHUB_RUN_ID}" >> "$GITHUB_ENV"\n          git switch -c "feat/atlas-claude-demo-polish-${GITHUB_RUN_ID}"
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -125,8 +125,8 @@ jobs:
         run: |
           git add -A
           git commit -m "feat(frontend): Claude ATLAS competition demo polish"
-          git push --set-upstream origin feat/atlas-claude-demo-polish
-          gh pr create --draft --base main --head feat/atlas-claude-demo-polish --title "feat(frontend): Claude premium bilingual ATLAS demo polish" --body "Closes #32 only after review. Frontend-only implementation; M2 preserved. Verification: typecheck, lint, unit tests, production build, Chromium production tests. No merge or deployment. Review screenshots in artifacts when available."
+          git show --binary --format=fuller HEAD > "$RUNNER_TEMP/atlas-frontend-committed.patch"\n          git push --set-upstream origin "$CLAUDE_OUTPUT_BRANCH"
+          gh pr create --draft --base main --head "$CLAUDE_OUTPUT_BRANCH" --title "feat(frontend): Claude premium bilingual ATLAS demo polish" --body "Closes #32 only after review. Frontend-only implementation; M2 preserved. Verification: typecheck, lint, unit tests, production build, Chromium production tests. No merge or deployment. Review screenshots in artifacts when available."
       - name: Upload logs and screenshots
         if: always()
         uses: actions/upload-artifact@v4
@@ -134,7 +134,7 @@ jobs:
           name: atlas-claude-frontend-evidence
           path: |
             ${{ runner.temp }}/claude-frontend.log
-            ${{ runner.temp }}/atlas-frontend-recovery.patch
+            ${{ runner.temp }}/atlas-frontend-committed.patch\n            ${{ runner.temp }}/atlas-frontend-recovery.patch
             ${{ runner.temp }}/atlas-frontend-recovery-status.txt
             playwright-report/
             test-results/
