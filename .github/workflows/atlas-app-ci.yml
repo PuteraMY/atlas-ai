@@ -127,9 +127,44 @@ jobs:
           path: ${{ runner.temp }}/crash-consistency.json
       - name: Compare the full crash-consistency artifact with the reference replay
         run: node evaluation/m3n/reproduce.mjs "$RUNNER_TEMP/crash-consistency.json"
+      - name: Recover the synthetic WAL after process termination
+        id: wal
+        run: npm run --silent --offline evaluate:wal > "$RUNNER_TEMP/file-wal.json"
+      - name: Retain WAL recovery bytes, outcomes and failed gates
+        if: "!cancelled() && (steps.wal.outcome == 'success' || steps.wal.outcome == 'failure')"
+        uses: actions/upload-artifact@v4
+        with:
+          name: file-wal-v1
+          path: ${{ runner.temp }}/file-wal.json
+      - name: Reproduce the file-backed reference
+        if: "!cancelled() && (steps.wal.outcome == 'success' || steps.wal.outcome == 'failure')"
+        run: ./node_modules/.bin/tsx evaluation/m3o/reproduce.ts "$RUNNER_TEMP/file-wal.json"
       # The Playwright webServer builds the production client before starting its local Node preview.
       - name: Exercise the competition demo in the runner's Chrome
         run: |
           export PLAYWRIGHT_CHROMIUM_EXECUTABLE="$(command -v google-chrome)"
           "$PLAYWRIGHT_CHROMIUM_EXECUTABLE" --version
           npm run test:browser
+
+  wal-reproduction:
+    # Use a second Node version and pinned runner image for the process/filesystem experiment.
+    runs-on: ubuntu-22.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --no-audit --no-fund
+      - name: Run frozen file-recovery episodes
+        id: wal
+        run: npm run --silent --offline evaluate:wal > "$RUNNER_TEMP/file-wal.json"
+      - name: Retain independent runner observations
+        if: "!cancelled() && (steps.wal.outcome == 'success' || steps.wal.outcome == 'failure')"
+        uses: actions/upload-artifact@v4
+        with:
+          name: file-wal-node24-v1
+          path: ${{ runner.temp }}/file-wal.json
+      - name: Compare the independent runner report
+        if: "!cancelled() && (steps.wal.outcome == 'success' || steps.wal.outcome == 'failure')"
+        run: ./node_modules/.bin/tsx evaluation/m3o/reproduce.ts "$RUNNER_TEMP/file-wal.json"

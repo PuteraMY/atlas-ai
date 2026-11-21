@@ -97,3 +97,9 @@ M2 continues to serve the competition route. The simulation assumes an atomic ma
 M3N models a WAL image, its persisted vote, the installed quorum certificate and the transmitted acknowledgment as distinct events. Elections inherit only certified prefixes that cover all participating vote locks. Recovery discards incomplete work and can withhold leadership when a quorum cannot establish the latest commit. Numeric citations require evidence that the issuing term published the committed seal by the receiver's earliest plausible arrival.
 
 Keep this experiment offline and M2 on the competition route. Atomic local markers, truthful fsync and term-fenced publication remain assumptions for file-backed validation. [M3N results and counterexamples](evaluation/M3N.md)
+
+## ADR-018 — Reconstruct authority evidence from named WAL and quorum files
+
+M3O isolates three logical voters in private temporary directories. Each process stages a versioned WAL, syncs its bytes, renames the segment, syncs the directory and publishes a separate node-bound vote. The quorum decision and simulated receiver inbox are distinct publications. A fresh process reconstructs the exact prefix, term, voters and acknowledgment from recovered bytes. The diagnostic policy can verify only evidence it has received by decision time.
+
+Use M2 for the competition demo. Process termination can leave dirty cache pages and renamed files visible. Filesystem-level power-loss and real multi-host durability require separate validation. [Study and counterexamples](evaluation/M3O.md)
