@@ -1,0 +1,194 @@
+[
+  {
+    "id": "v06a8a842b3e1",
+    "primary": "errors",
+    "complete": true,
+    "degraded": false
+  },
+  {
+    "id": "v085fdec35ad1",
+    "primary": "abstain",
+    "complete": false,
+    "degraded": true
+  },
+  {
+    "id": "v087eae2980ca",
+    "primary": "errors",
+    "complete": true,
+    "degraded": false
+  },
+  {
+    "id": "v0c726969ec94",
+    "primary": "abstain",
+    "complete": true,
+    "degraded": false
+  },
+  {
+    "id": "v1a769f2c2f35",
+    "primary": "abstain",
+    "complete": false,
+    "degraded": true
+  },
+  {
+    "id": "v1ca7ac7b82e1",
+    "primary": "abstain",
+    "complete": false,
+    "degraded": true
+  },
+  {
+    "id": "v1ff3b67aa1ff",
+    "primary": "abstain",
+    "complete": false,
+    "degraded": true
+  },
+  {
+    "id": "v20830bc7ef7f",
+    "primary": "abstain",
+    "complete": false,
+    "degraded": true
+  },
+  {
+    "id": "v377c5ac6fefb",
+    "primary": "abstain",
+    "complete": false,
+    "degraded": true
+  },
+  {
+    "id": "v3946e05426db",
+    "primary": "monitor",
+    "complete": true,
+    "degraded": false
+  },
+  {
+    "id": "v3fcb42e4b849",
+    "primary": "latency",
+    "complete": true,
+    "degraded": false
+  },
+  {
+    "id": "v41cfc62a70b9",
+    "primary": "latency",
+    "complete": true,
+    "degraded": false
+  },
+  {
+    "id": "v5259fb3fc575",
+    "primary": "abstain",
+    "complete": false,
+    "degraded": true
+  },
+  {
+    "id": "v63a4699092a1",
+    "primary": "errors",
+    "complete": true,
+    "degraded": false
+  },
+  {
+    "id": "v67f2491b5645",
+    "primary": "abstain",
+    "complete": false,
+    "degraded": true
+  },
+  {
+    "id": "v7813fa8f702b",
+    "primary": "abstain",
+    "complete": false,
+    "degraded": true
+  },
+  {
+    "id": "v84180b67a82a",
+    "primary": "errors",
+    "complete": true,
+    "degraded": false
+  },
+  {
+    "id": "v875d176084d0",
+    "primary": "cpu",
+    "complete": true,
+    "degraded": false
+  },
+  {
+    "id": "v886fcd6acb7f",
+    "primary": "cpu",
+    "complete": true,
+    "degraded": false
+  },
+  {
+    "id": "v9487dd042030",
+    "primary": "abstain",
+    "complete": false,
+    "degraded": true
+  },
+  {
+    "id": "v9f845b9f45a6",
+    "primary": "cpu",
+    "complete": true,
+    "degraded": false
+  },
+  {
+    "id": "va8715d515515",
+    "primary": "abstain",
+    "complete": true,
+    "degraded": false
+  },
+  {
+    "id": "vaa1321637929",
+    "primary": "cpu",
+    "complete": true,
+    "degraded": false
+  },
+  {
+    "id": "vad84c38bb1b9",
+    "primary": "abstain",
+    "complete": false,
+    "degraded": true
+  },
+  {
+    "id": "vb1076873c944",
+    "primary": "abstain",
+    "complete": false,
+    "degraded": true
+  },
+  {
+    "id": "vbf8c4bdde250",
+    "primary": "latency",
+    "complete": true,
+    "degraded": false
+  },
+  {
+    "id": "vde19541aa549",
+    "primary": "abstain",
+    "complete": false,
+    "degraded": true
+  },
+  {
+    "id": "ve2dc459825b8",
+    "primary": "latency",
+    "complete": true,
+    "degraded": false
+  },
+  {
+    "id": "vec09a83a3e01",
+    "primary": "abstain",
+    "complete": false,
+    "degraded": true
+  },
+  {
+    "id": "vec7ab25457d4",
+    "primary": "abstain",
+    "complete": false,
+    "degraded": true
+  },
+  {
+    "id": "vf8e9686ccfdf",
+    "primary": "cpu",
+    "complete": true,
+    "degraded": false
+  },
+  {
+    "id": "vfb966f8e468b",
+    "primary": "abstain",
+    "complete": false,
+    "degraded": true
+  }
+]
