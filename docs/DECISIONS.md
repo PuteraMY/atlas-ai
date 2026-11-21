@@ -79,3 +79,9 @@ Keep M2 in the competition route. The positive synthetic result justifies valida
 In the offline M3K experiment, distinguish when a control record took effect from when the receiver could first rely on it. Resolve each required source's calibration and restart chains as of the replay cutoff. A missing parent, fork, revocation or uncertain boundary requests telemetry verification. Bind numeric citations to the packet, active calibration and restart, so later revisions cannot rewrite an earlier decision.
 
 M2 serves the competition demo. The experiment assumes a single fixture-attested registry and a declared uncertainty bound. Production consideration requires independently reviewed trust and cost assumptions and a way to detect missing registry events. [M3K study](evaluation/M3K.md)
+
+## ADR-015 — Require evidence of registry completeness through the decision horizon
+
+The M3L offline receiver requires an attested finality statement for its own registry and recipient. It verifies receipt, generation consistency, a contiguous committed prefix and coverage through the latest plausible decision time. The authority must prevent later records from changing the meaning of that prefix through the sealed horizon. After completeness succeeds, M3K still validates grant lifecycle, calibration, restart history and telemetry. Each numeric citation carries its acknowledgment digest and both grant sequence numbers.
+
+Keep the full authority log in the grader and M2 in the competition route. Missing acknowledgments, unverifiable finality and withheld sequences require source verification. Production consideration depends on an operator-reviewed authority capable of enforcing the prospective guarantee. [M3L study](evaluation/M3L.md)

@@ -98,6 +98,15 @@ jobs:
         with:
           name: calibration-provenance-v1
           path: ${{ runner.temp }}/provenance.json
+      - name: Verify registry completeness offline
+        id: completeness
+        run: npm run --silent --offline evaluate:completeness > "$RUNNER_TEMP/completeness.json"
+      - name: Retain registry completeness decisions and proof checks
+        if: "!cancelled() && (steps.completeness.outcome == 'success' || steps.completeness.outcome == 'failure')"
+        uses: actions/upload-artifact@v4
+        with:
+          name: registry-completeness-v1
+          path: ${{ runner.temp }}/completeness.json
       # The Playwright webServer builds the production client before starting its local Node preview.
       - name: Exercise the competition demo in the runner's Chrome
         run: |
