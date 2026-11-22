@@ -41,6 +41,27 @@ test('topology tracks replay and transfers keyboard focus to the selected signal
   await expect(page.getByRole('region', { name: 'Topologi simulasi' }).locator('time')).toHaveText('09:00');
 });
 
+test('replay playback, seek cancellation and bilingual controls stay synchronized', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Error surge', exact: true }).click();
+  const play = page.getByRole('button', { name: 'Play replay' });
+  const progress = page.getByRole('progressbar', { name: 'Replay progress' });
+  const topology = page.getByRole('region', { name: 'Simulated topology' });
+  await expect(progress).toHaveAttribute('value', '12');
+  await play.click();
+  await expect(page.getByRole('button', { name: 'Pause' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(progress).toHaveAttribute('value', '1');
+  await expect(topology.locator('time')).toHaveText('09:00');
+  await page.getByRole('slider').fill('11');
+  await expect(page.getByRole('button', { name: 'Play replay' })).toHaveAttribute('aria-pressed', 'false');
+  await expect(progress).toHaveAttribute('value', '12');
+  await expect(topology.locator('time')).toHaveText('09:55');
+  await page.getByRole('button', { name: 'Switch language to Bahasa Melayu' }).click();
+  await expect(page.getByRole('button', { name: 'Main ulang tayang' })).toBeVisible();
+  await expect(page.getByRole('progressbar', { name: 'Kemajuan ulang tayang' })).toHaveAttribute('value', '12');
+  await expect(page.getByText('Telemetri langsung tidak disambungkan')).toBeVisible();
+});
+
 test.describe('narrow mobile rehearsal', () => {
   test.use({ viewport: { width: 320, height: 740 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
   test('keeps keyboard evidence usable offline and translates an in-flight deadline', async ({ page, context }) => {
