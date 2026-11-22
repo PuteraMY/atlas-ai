@@ -7,12 +7,15 @@
 }
 :root {
   color-scheme: dark;
-  --bg: #0d151d;
-  --panel: #121e28;
-  --edge: #2b3b46;
-  --ink: #edf2f1;
-  --muted: #a1b1b9;
-  --mint: #8ae2cd;
+  --bg: #090e20;
+  --panel: #111a32;
+  --edge: #313e60;
+  --ink: #edf3ff;
+  --muted: #acbbd4;
+  --mint: #82e8ff;
+  --violet: #b9a7ff;
+  --chrome: #0e162b;
+  --selected: #192c46;
   --amber: #edc185;
   --critical: #ffab99;
   --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
@@ -39,7 +42,7 @@ code { font-size: 11px; overflow-wrap: anywhere; color: var(--muted); }
 .label { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 10px; line-height: 1.5; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
 .skip { position: fixed; left: 12px; top: 6px; transform: translateY(-160%); z-index: 5; padding: 12px; background: var(--mint); color: var(--bg); }
 .skip:focus { transform: none; }
-.topbar { display: flex; align-items: center; gap: 30px; min-height: 65px; padding: 0 32px; border-bottom: 1px solid var(--edge); background: #101a22; }
+.topbar { display: flex; align-items: center; gap: 30px; min-height: 65px; padding: 0 32px; border-bottom: 1px solid var(--edge); background: var(--chrome); }
 .brand { display: flex; align-items: center; gap: 8px; font-size: 22px; font-weight: 700; letter-spacing: -.055em; }
 .brand em { font-style: normal; font-weight: 400; color: var(--mint); }
 .brand-symbol { width: 33px; height: 33px; display: grid; place-items: center; margin-right: 3px; border-radius: 7px; background: var(--mint); color: #102923; }
@@ -135,7 +138,17 @@ caption { color: var(--muted); text-align: left; padding: 10px 0; }
 .timeline b { font-size: 14px; font-weight: 550; }
 .timeline button span { color: var(--muted); font-size: 12px; }
 .timeline-foot { margin-top: auto; border-top: 1px solid var(--edge); padding-top: 12px; color: var(--muted); gap: 8px; font-size: 11px; }
-.diagnosis { margin-top: 16px; }
+.diagnosis { margin-bottom: 16px; border-top-color: var(--violet); }
+.topology { margin-bottom: 16px; background: radial-gradient(ellipse at top center, #222347, transparent 75%), var(--panel); }
+.topology time { color: var(--violet); font-size: 12px; }
+.topology > p { margin-top: 8px; color: var(--muted); font-size: 13px; }
+.topology-map { display: grid; justify-items: center; margin-top: 16px; }
+.topology-source { display: flex; align-items: center; gap: 8px; padding: 8px 14px; color: var(--violet); border: 1px solid currentColor; border-radius: 4px; font-size: 13px; }
+.topology-nodes { position: relative; width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding-top: 24px; }
+.topology-nodes::before { content: ''; position: absolute; inset: 0 50% 12px auto; border-left: 1px solid var(--violet); }
+.topology-nodes::after { content: ''; position: absolute; inset: 12px 16.67% auto; height: 12px; border: 1px solid var(--violet); border-bottom: 0; pointer-events: none; }
+.topology-nodes button { position: relative; display: grid; justify-items: center; place-content: center; gap: 4px; min-height: 72px; padding: 6px 3px; border: 1px solid var(--edge); border-radius: 5px; background: var(--chrome); font-size: 12px; }
+.topology-nodes button[aria-pressed=true] { color: var(--mint); border-color: currentColor; background: var(--selected); }
 .confirm { min-height: 42px; border: 1px solid #86cbb9; background: #9be4d1; color: #152c26; border-radius: 5px; font-weight: 650; font-size: 13px; padding: 9px 14px; gap: 8px; }
 .assessment-state { display: flex; align-items: baseline; gap: 8px; color: #c1d1d4; font-size: 13px; line-height: 1.5; margin: 16px 0; padding: 10px 13px; background: #1b2b33; border-radius: 5px; }
 .assessment-state i { flex: 0 0 7px; height: 7px; border: 1px solid currentColor; border-radius: 50%; }
@@ -147,7 +160,7 @@ h3 { font-size: 22px; line-height: 1.2; letter-spacing: -.035em; margin: 9px 0; 
 .uncertainty { margin-top: 10px; }
 .next-step { margin-top: 16px; padding-left: 13px; border-left: 2px solid var(--mint); }
 .next-step .label { color: var(--mint); margin-bottom: 4px; }
-.evidence { border-left: 1px solid var(--edge); padding-left: 22px; }
+.evidence { border-right: 1px solid var(--edge); padding-right: 22px; }
 .citation { text-align: left; width: 100%; padding: 9px 0; border-bottom: 1px solid var(--edge); }
 .citation span { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
 .citation span + span { margin-top: 3px; color: var(--mint); }
@@ -197,7 +210,7 @@ h3 { font-size: 22px; line-height: 1.2; letter-spacing: -.035em; margin: 9px 0; 
   .metric-name svg, .spark { display: none; }
   .metric-data { margin-top: 3px; }
   .metric strong { font-size: 21px; }
-  .evidence { border-left: 0; padding: 17px 0 0; border-top: 1px solid var(--edge); }
+  .evidence { border-right: 0; padding: 0 0 17px; border-bottom: 1px solid var(--edge); }
   .timeline ol { margin: 12px 0; }
   .stepper button { width: 44px; height: 44px; }
   .diagnosis .panel-head { flex-wrap: wrap; }

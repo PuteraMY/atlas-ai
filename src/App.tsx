@@ -49,6 +49,22 @@ function Replay({ scenario, ms }: { scenario: Scenario; ms: boolean }) {
         </button>;
       })}
     </div>
+    <DiagnosisPanel baseline={{ scenario, result }} ms={ms} onCite={cite}/>
+    <section id="topology" className="panel topology" aria-labelledby="topology-title">
+      <div className="panel-head"><h2 id="topology-title">{ms ? 'Topologi simulasi' : 'Simulated topology'}</h2><time className="mono">{samples[index].time}</time></div>
+      <p>{ms ? 'Peta isyarat, bukan kebergantungan perkhidmatan. Pilih nod untuk melihat cerapan dalam carta.' : 'Signal map, not service dependencies. Select a node to inspect its observation in the chart.'}</p>
+      <div className="topology-map">
+        <div className="topology-source"><Layers3 size={17} aria-hidden="true"/>{ms ? 'Telemetri simulasi' : 'Simulated telemetry'}</div>
+        <div className="topology-nodes" role="group" aria-label={ms ? 'Nod isyarat' : 'Signal nodes'}>
+          {metrics.map(key => {
+            const Icon = metricIcons[key];
+            return <button key={key} aria-pressed={metric === key} onClick={() => locate(key, index)}>
+              <Icon size={16} aria-hidden="true"/><span>{metricLabel(key, ms)}</span><strong>{metricValue(key, samples[index][key])}</strong>
+            </button>;
+          })}
+        </div>
+      </div>
+    </section>
     <div className="analysis-grid">
       <ObservationChart samples={samples} metric={metric} index={index} ms={ms} onIndex={setIndex} cursor={cursor}/>
       <section className="panel timeline" aria-labelledby="timeline-title">
@@ -68,7 +84,6 @@ function Replay({ scenario, ms }: { scenario: Scenario; ms: boolean }) {
         <p className="timeline-foot"><Activity size={15}/>{metricLabel(primary, ms)} · {ms ? 'Ambang' : 'Threshold'} {metricValue(primary, incidentThresholds[primary])}</p>
       </section>
     </div>
-    <DiagnosisPanel baseline={{ scenario, result }} ms={ms} onCite={cite}/>
   </div>;
 }
 
@@ -96,7 +111,8 @@ export default function App() {
         })}</div>
         <nav aria-label={ms ? 'Bahagian analisis' : 'Diagnostic sections'}>
           <p className="label">{ms ? 'Dalam senario ini' : 'In this replay'}</p>
-          <a href="#signals"><Activity size={15}/>{ms ? 'Penjelajah isyarat' : 'Signal explorer'}<ArrowUpRight size={14}/></a>
+                     <a href="#topology"><Layers3 size={15}/>{ms ? 'Topologi simulasi' : 'Simulated topology'}<ArrowUpRight size={14}/></a>
+           <a href="#signals"><Activity size={15}/>{ms ? 'Penjelajah isyarat' : 'Signal explorer'}<ArrowUpRight size={14}/></a>
           <a href="#assessment"><ShieldCheck size={15}/>{ms ? 'Penilaian insiden' : 'Incident assessment'}<ArrowUpRight size={14}/></a>
         </nav>
       </aside>

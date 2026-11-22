@@ -60,7 +60,7 @@ export function DiagnosisPanel({ baseline, ms, onCite }: { baseline: DiagnosisRe
   const retry = assessment.status === 'failed' || assessment.status === 'timeout';
   return <section id="assessment" className="panel diagnosis" aria-labelledby="diagnosis-heading">
     <div className="panel-head">
-      <div><p className="label">{ms ? 'Tafsiran' : 'Interpretation'}</p>
+      <div><p className="label accent">{ms ? 'Penyiasat AI' : 'AI Investigator'}</p>
         <h2 id="diagnosis-heading">{ms ? 'Penilaian insiden' : 'Incident assessment'}</h2></div>
       {hasEvidence && <button className="confirm" disabled={assessment.status === 'loading'} onClick={assess}>
         {assessment.status === 'loading' ? <LoaderCircle size={16}/> : <CheckCheck size={16}/>}
@@ -69,13 +69,6 @@ export function DiagnosisPanel({ baseline, ms, onCite }: { baseline: DiagnosisRe
     </div>
     <p role="status" className={`assessment-state ${assessment.status}`}><i/>{hasEvidence ? statusText[assessment.status] : serverStatus['missing-data']}</p>
     {hasEvidence && <div className="diagnosis-grid">
-      <div><div className="label">{assisted ? (ms ? 'Semakan dipilih AI' : 'AI-selected investigation') : (ms ? 'Dapatan berdasarkan peraturan' : 'Rule-based finding')}</div>
-        <h3>{text.title}</h3><p>{text.hypothesis}</p>
-        <p className="uncertainty"><b>{ms ? 'Ketidakpastian' : 'Uncertainty'}</b> · {text.uncertainty}</p>
-        <div className="next-step"><p className="label">{ms ? 'Siasatan baca sahaja' : 'Read-only investigation'}</p><p>{text.nextStep}</p>
-          {selection && <code>{selection.evidenceId}</code>}
-        </div>
-      </div>
       <div className="evidence"><div className="label"><Link2 size={14}/>{ms ? 'Bukti dipetik' : 'Cited observations'}</div>
         {result.evidence.filter(item => finding.evidenceIds.includes(item.id)).map(item =>
           <button key={item.id} onClick={() => onCite(item)} className="citation">
@@ -83,6 +76,13 @@ export function DiagnosisPanel({ baseline, ms, onCite }: { baseline: DiagnosisRe
             <span><code>{item.id}</code><ArrowUpRight size={15}/></span>
           </button>)}
         <p className="approval"><ShieldCheck size={17}/>{ms ? 'Tindakan memerlukan kelulusan manusia. Tiada tindakan automatik.' : 'Actions require human approval. No automatic actions.'}</p>
+      </div>
+      <div><div className="label">{assisted ? (ms ? 'Semakan dipilih AI' : 'AI-selected investigation') : (ms ? 'Dapatan berdasarkan peraturan' : 'Rule-based finding')}</div>
+        <h3>{text.title}</h3><p>{text.hypothesis}</p>
+        <p className="uncertainty"><b>{ms ? 'Ketidakpastian' : 'Uncertainty'}</b> · {text.uncertainty}</p>
+        <div className="next-step"><p className="label">{ms ? 'Siasatan baca sahaja' : 'Read-only investigation'}</p><p>{text.nextStep}</p>
+          {selection && <code>{selection.evidenceId}</code>}
+        </div>
       </div>
     </div>}
   </section>;
