@@ -17,12 +17,32 @@ function Replay({ scenario, ms }: { scenario: Scenario; ms: boolean }) {
   const primary = storyMetric(scenario);
   const [metric, setMetric] = useState<Metric>(primary);
   const [index, setIndex] = useState(samples.length - 1);
+  const [playing, setPlaying] = useState(false);
   const cursor = useRef<HTMLInputElement>(null);
   const phase = result.diagnosis.severity;
 
+  useEffect(() => {
+    if (!playing) return;
+    const timer = window.setInterval(() => {
+      setIndex(previous => {
+        if (previous >= samples.length - 1) {
+          setPlaying(false);
+          return previous;
+        }
+        return previous + 1;
+      });
+    }, 900);
+    return () => window.clearInterval(timer);
+  }, [playing, samples.length]);
+
+  function seek(nextIndex: number) {
+    setPlaying(false);
+    setIndex(nextIndex);
+  }
+
   function locate(nextMetric: Metric, nextIndex: number) {
     setMetric(nextMetric);
-    setIndex(nextIndex);
+    seek(nextIndex);
     cursor.current?.focus();
   }
   function cite(evidence: Evidence) {
@@ -39,6 +59,13 @@ function Replay({ scenario, ms }: { scenario: Scenario; ms: boolean }) {
       </div>
       <span className={`severity ${phase}`}><CircleDot size={14}/>{severityLabel(phase, ms)}</span>
     </div>
+    <div className="replay-transport" role="group" aria-label={ms ? "Kawalan ulang tayang" : "Replay controls"}>
+      <button className="replay-button" type="button" aria-pressed={playing} onClick={() => { if (index >= samples.length - 1) setIndex(0); setPlaying(value => !value); }}>
+        {playing ? (ms ? "Jeda" : "Pause") : (ms ? "Main ulang tayang" : "Play replay")}
+      </button>
+      <progress aria-label={ms ? "Kemajuan ulang tayang" : "Replay progress"} max={samples.length} value={index + 1}/>
+      <span className="mono" aria-live="off">{index + 1} / {samples.length}</span>
+    </div>
     <div className="metrics" role="group" aria-label={ms ? 'Pilih metrik carta' : 'Choose chart metric'}>
       {metrics.map(key => {
         const Icon = metricIcons[key];
@@ -49,8 +76,24 @@ function Replay({ scenario, ms }: { scenario: Scenario; ms: boolean }) {
         </button>;
       })}
     </div>
+    <DiagnosisPanel baseline={{ scenario, result }} ms={ms} onCite={cite}/>
+    <section id="topology" className="panel topology" aria-labelledby="topology-title">
+      <div className="panel-head"><h2 id="topology-title">{ms ? 'Topologi simulasi' : 'Simulated topology'}</h2><time className="mono">{samples[index].time}</time></div>
+      <p>{ms ? 'Peta isyarat, bukan kebergantungan perkhidmatan. Pilih nod untuk melihat cerapan dalam carta.' : 'Signal map, not service dependencies. Select a node to inspect its observation in the chart.'}</p>
+      <div className="topology-map">
+        <div className="topology-source"><Layers3 size={17} aria-hidden="true"/>{ms ? 'Telemetri simulasi' : 'Simulated telemetry'}</div>
+        <div className="topology-nodes" role="group" aria-label={ms ? 'Nod isyarat' : 'Signal nodes'}>
+          {metrics.map(key => {
+            const Icon = metricIcons[key];
+            return <button key={key} aria-pressed={metric === key} onClick={() => locate(key, index)}>
+              <Icon size={16} aria-hidden="true"/><span>{metricLabel(key, ms)}</span><strong>{metricValue(key, samples[index][key])}</strong>
+            </button>;
+          })}
+        </div>
+      </div>
+    </section>
     <div className="analysis-grid">
-      <ObservationChart samples={samples} metric={metric} index={index} ms={ms} onIndex={setIndex} cursor={cursor}/>
+      <ObservationChart samples={samples} metric={metric} index={index} ms={ms} onIndex={seek} cursor={cursor}/>
       <section className="panel timeline" aria-labelledby="timeline-title">
         <div className="panel-head"><div><p className="label">{ms ? 'Urutan peristiwa' : 'Event sequence'}</p>
           <h2 id="timeline-title">{ms ? 'Garis masa insiden' : 'Incident timeline'}</h2></div><ChartNoAxesColumn size={19}/></div>
@@ -68,7 +111,6 @@ function Replay({ scenario, ms }: { scenario: Scenario; ms: boolean }) {
         <p className="timeline-foot"><Activity size={15}/>{metricLabel(primary, ms)} · {ms ? 'Ambang' : 'Threshold'} {metricValue(primary, incidentThresholds[primary])}</p>
       </section>
     </div>
-    <DiagnosisPanel baseline={{ scenario, result }} ms={ms} onCite={cite}/>
   </div>;
 }
 
@@ -96,13 +138,15 @@ export default function App() {
         })}</div>
         <nav aria-label={ms ? 'Bahagian analisis' : 'Diagnostic sections'}>
           <p className="label">{ms ? 'Dalam senario ini' : 'In this replay'}</p>
+          <a href="#topology"><Layers3 size={15}/>{ms ? 'Topologi simulasi' : 'Simulated topology'}<ArrowUpRight size={14}/></a>
           <a href="#signals"><Activity size={15}/>{ms ? 'Penjelajah isyarat' : 'Signal explorer'}<ArrowUpRight size={14}/></a>
           <a href="#assessment"><ShieldCheck size={15}/>{ms ? 'Penilaian insiden' : 'Incident assessment'}<ArrowUpRight size={14}/></a>
         </nav>
       </aside>
       <main id="workspace" tabIndex={-1}>
         <div className="notice"><span className="demo-tag"><i/>{ms ? 'Data simulasi' : 'Simulated data'}</span>
-          <span>{ms ? 'Inferens AI dinyahaktifkan secara lalai.' : 'AI inference is disabled by default.'}</span></div>
+          <span>{ms ? 'Inferens AI dinyahaktifkan secara lalai.' : 'AI inference is disabled by default.'}</span>
+          <span className="live-status">{ms ? 'Telemetri langsung tidak disambungkan' : 'Live telemetry not connected'}</span></div>
         <Replay key={scenario} scenario={scenario} ms={ms}/>
       </main>
     </div>

@@ -23,6 +23,46 @@ test('rejects a mismatched server reply and preserves the cited observation thro
   await expect(cursor).toHaveAttribute('aria-valuetext', value);
 });
 
+test('topology tracks replay and transfers keyboard focus to the selected signal', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Error surge', exact: true }).click();
+  await page.getByRole('button', { name: /synthetic:errors:09:55/ }).click();
+  const topology = page.getByRole('region', { name: 'Simulated topology' });
+  await expect(topology.locator('time')).toHaveText('09:55');
+  await expect(topology.getByRole('button', { name: /11.8%/ })).toHaveAttribute('aria-pressed', 'true');
+  const cpu = topology.getByRole('button', { name: /CPU/ });
+  await cpu.press('Enter');
+  await expect(cpu).toHaveAttribute('aria-pressed', 'true');
+  const cursor = page.getByRole('slider');
+  await expect(cursor).toBeFocused();
+  await cursor.press('Home');
+  await expect(topology.locator('time')).toHaveText('09:00');
+  await page.getByRole('button', { name: /Switch language to Bahasa Melayu/ }).click();
+  await expect(page.getByRole('region', { name: 'Topologi simulasi' }).locator('time')).toHaveText('09:00');
+});
+
+test('replay playback, seek cancellation and bilingual controls stay synchronized', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Error surge', exact: true }).click();
+  const play = page.getByRole('button', { name: 'Play replay' });
+  const progress = page.getByRole('progressbar', { name: 'Replay progress' });
+  const topology = page.getByRole('region', { name: 'Simulated topology' });
+  await expect(progress).toHaveAttribute('value', '12');
+  await play.click();
+  await expect(page.getByRole('button', { name: 'Pause' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(progress).toHaveAttribute('value', '1');
+  await expect(topology.locator('time')).toHaveText('09:00');
+  await page.getByRole('slider').focus();
+  await page.getByRole('slider').press('End');
+  await expect(page.getByRole('button', { name: 'Play replay' })).toHaveAttribute('aria-pressed', 'false');
+  await expect(progress).toHaveAttribute('value', '12');
+  await expect(topology.locator('time')).toHaveText('09:55');
+  await page.getByRole('button', { name: 'Switch language to Bahasa Melayu' }).click();
+  await expect(page.getByRole('button', { name: 'Main ulang tayang' })).toBeVisible();
+  await expect(page.getByRole('progressbar', { name: 'Kemajuan ulang tayang' })).toHaveAttribute('value', '12');
+  await expect(page.getByText('Telemetri langsung tidak disambungkan')).toBeVisible();
+});
+
 test.describe('narrow mobile rehearsal', () => {
   test.use({ viewport: { width: 320, height: 740 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
   test('keeps keyboard evidence usable offline and translates an in-flight deadline', async ({ page, context }) => {

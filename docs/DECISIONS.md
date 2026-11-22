@@ -103,3 +103,7 @@ Keep this experiment offline and M2 on the competition route. Atomic local marke
 M3O isolates three logical voters in private temporary directories. Each process stages a versioned WAL, syncs its bytes, renames the segment, syncs the directory and publishes a separate node-bound vote. The quorum decision and simulated receiver inbox are distinct publications. A fresh process reconstructs the exact prefix, term, voters and acknowledgment from recovered bytes. The diagnostic policy can verify only evidence it has received by decision time.
 
 Use M2 for the competition demo. Process termination can leave dirty cache pages and renamed files visible. Filesystem-level power-loss and real multi-host durability require separate validation. [Study and counterexamples](evaluation/M3O.md)
+
+## Frontend checkpoint — Share one replay cursor
+
+The Investigator presents cited observations before interpretation. Citations, timeline events, and the simulated signal topology share the existing chart cursor. Topology nodes show the selected fixture sample, not inferred service dependencies or live infrastructure. They neither request data nor perform actions. Server confirmation and the deterministic M2 baseline are unchanged.
