@@ -52,7 +52,8 @@ test('replay playback, seek cancellation and bilingual controls stay synchronize
   await expect(page.getByRole('button', { name: 'Pause' })).toHaveAttribute('aria-pressed', 'true');
   await expect(progress).toHaveAttribute('value', '1');
   await expect(topology.locator('time')).toHaveText('09:00');
-  await page.getByRole('slider').fill('11');
+  await page.getByRole('slider').focus();
+  await page.getByRole('slider').press('End');
   await expect(page.getByRole('button', { name: 'Play replay' })).toHaveAttribute('aria-pressed', 'false');
   await expect(progress).toHaveAttribute('value', '12');
   await expect(topology.locator('time')).toHaveText('09:55');
