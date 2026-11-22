@@ -1,0 +1,57 @@
+name: ATLAS Claude — manual QA and implementation
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "Additional focused instructions (Issue #48 remains the primary brief)"
+        required: false
+        default: "Complete Issue #48: final competition QA, targeted fixes and PR."
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: read
+
+concurrency:
+  group: atlas-claude-manual
+  cancel-in-progress: false
+
+jobs:
+  claude:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - name: Require Claude credential
+        shell: bash
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::error::Missing ANTHROPIC_API_KEY. Configure this secret before running. No model request was made."
+            exit 1
+          fi
+
+      - name: Checkout ATLAS AI
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run Claude for Issue 48
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: |
+            You are working in PuteraMY/atlas-ai. Read AGENTS.md and official project skills.
+            Implement GitHub Issue #48 from the current main branch.
+            Read docs/COMPETITION_DEMO_FINAL_QA.md (PR #47 was merged).
+            Additional owner task: ${{ inputs.task }}
+            Fix verified defects only; preserve M2/M3 algorithms and working features.
+            Check desktop/mobile, accessibility, replay, evidence, language toggle, offline/retry.
+            Run typecheck, lint, tests, Playwright and build; report actual results.
+            Make changes on a dedicated feature branch and open a PR for owner review.
+            Do NOT merge, deploy, submit Devpost, change secrets or spend on cloud resources.
+            Clearly label simulated data and incomplete integrations.
+          claude_args: "--max-turns 35"
