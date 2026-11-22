@@ -1,10 +1,10 @@
-name: ATLAS Claude — manual QA and implementation
+name: ATLAS Claude via ClassAI (manual, PR only)
 
 on:
   workflow_dispatch:
     inputs:
       task:
-        description: "Additional focused instructions (Issue #48 remains the primary brief)"
+        description: "Additional task details for Issue #48"
         required: false
         default: "Complete Issue #48: final competition QA, targeted fixes and PR."
         type: string
@@ -23,35 +23,96 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
-      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      CLASSAI_API_KEY: ${{ secrets.CLASSAI_API_KEY }}
+      GH_TOKEN: ${{ github.token }}
+      OPENCODE_CONFIG: ${{ github.workspace }}/opencode.atlas.json
+      CI: "true"
     steps:
-      - name: Require Claude credential
+      - name: Check ClassAI credential
         shell: bash
         run: |
-          if [ -z "$ANTHROPIC_API_KEY" ]; then
-            echo "::error::Missing ANTHROPIC_API_KEY. Configure this secret before running. No model request was made."
+          if [ -z "$CLASSAI_API_KEY" ]; then
+            echo "::error::Missing CLASSAI_API_KEY in ATLAS repository Actions secrets. No paid request made."
             exit 1
           fi
-
-      - name: Checkout ATLAS AI
+      - name: Checkout repository
         uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
-
-      - name: Run Claude for Issue 48
-        uses: anthropics/claude-code-action@v1
+          persist-credentials: true
+      - name: Create feature branch
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          BRANCH="feat/atlas-claude-qa-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git switch -c "$BRANCH"
+          echo "ATLAS_BRANCH=$BRANCH" >> "$GITHUB_ENV"
+      - name: Setup Node
+        uses: actions/setup-node@v4
         with:
-          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          prompt: |
-            You are working in PuteraMY/atlas-ai. Read AGENTS.md and official project skills.
-            Implement GitHub Issue #48 from the current main branch.
-            Read docs/COMPETITION_DEMO_FINAL_QA.md (PR #47 was merged).
-            Additional owner task: ${{ inputs.task }}
-            Fix verified defects only; preserve M2/M3 algorithms and working features.
-            Check desktop/mobile, accessibility, replay, evidence, language toggle, offline/retry.
-            Run typecheck, lint, tests, Playwright and build; report actual results.
-            Make changes on a dedicated feature branch and open a PR for owner review.
-            Do NOT merge, deploy, submit Devpost, change secrets or spend on cloud resources.
-            Clearly label simulated data and incomplete integrations.
-          claude_args: "--max-turns 35"
+          node-version: "22"
+      - name: Install dependencies and OpenCode
+        run: |
+          npm ci
+          npm install --global opencode-ai@latest
+          opencode --version
+      - name: Configure ClassAI router
+        shell: bash
+        run: |
+          cat > "$OPENCODE_CONFIG" <<'EOF'
+          {
+            "$schema": "https://opencode.ai/config.json",
+            "provider": {
+              "classai": {
+                "npm": "@ai-sdk/openai-compatible",
+                "name": "ClassAI Router",
+                "options": {
+                  "baseURL": "https://router.classai.id/v1",
+                  "apiKey": "{env:CLASSAI_API_KEY}"
+                },
+                "models": {
+                  "claude-opus-5.5": { "name": "Claude Opus 5.5" }
+                }
+              }
+            }
+          }
+          EOF
+      - name: Run Claude on Issue 48
+        shell: bash
+        env:
+          OWNER_TASK: ${{ inputs.task }}
+        run: |
+          {
+            echo "Read AGENTS.md, official skills and docs/COMPETITION_DEMO_FINAL_QA.md."
+            echo "Complete Issue #48 on this feature branch. PR #47 is already merged."
+            echo "Fix verified UI/QA issues only; preserve M2/M3 algorithms."
+            echo "Test desktop/mobile, replay, evidence, BM/EN, offline/retry."
+            echo "Never merge, deploy, change secrets or submit Devpost."
+            echo "Do not commit or push; the workflow handles that after QA."
+            printf '\nOwner task:\n%s\n' "$OWNER_TASK"
+          } > "$RUNNER_TEMP/task.txt"
+          timeout --signal=TERM --kill-after=30s 35m opencode run --agent build --model classai/claude-opus-5.5 "$(cat "$RUNNER_TEMP/task.txt")"
+      - name: Validate changes
+        run: |
+          npm run typecheck
+          npm run lint
+          npm test
+          npm run build
+          npx playwright test
+      - name: Commit and open PR
+        shell: bash
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to propose."
+            exit 0
+          fi
+          if git diff --cached --name-only | grep -E '(^|/)(\.env|.*\.pem|.*\.key)$'; then
+            echo "::error::Potential secret file staged; refusing to push."
+            exit 1
+          fi
+          git commit -m "fix: Claude competition QA improvements"
+          git push origin "$ATLAS_BRANCH"
+          gh pr create --draft --base main --head "$ATLAS_BRANCH" --title "fix: Claude competition QA improvements" --body "Implements #48. Automated checks completed in workflow; review changes and browser evidence before merge. No deployment or submission."
