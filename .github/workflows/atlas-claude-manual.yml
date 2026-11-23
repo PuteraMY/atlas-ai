@@ -69,7 +69,7 @@ jobs:
       - name: Install dependencies and OpenCode
         run: |
           npm ci
-          npm install --global opencode-ai@1.0.0
+          npm install --global opencode-ai@latest
           opencode --version
       - name: Configure ClassAI router
         shell: bash
