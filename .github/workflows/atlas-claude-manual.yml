@@ -130,4 +130,17 @@ jobs:
           fi
           git commit -m "fix: Claude competition QA improvements"
           git push origin "$ATLAS_BRANCH"
-          gh pr create --draft --base main --head "$ATLAS_BRANCH" --title "fix: Claude competition QA improvements" --body "Implements #48. Automated checks completed in workflow; review changes and browser evidence before merge. No deployment or submission."
+          # Repository policy may prohibit GitHub Actions from creating PRs.
+          # Preserve the pushed branch and provide a manual compare link in that case.
+          if gh pr create --draft --base main --head "$ATLAS_BRANCH" --title "fix: Claude competition QA improvements" --body "Implements #48. Automated checks completed in workflow; review changes and browser evidence before merge. No deployment or submission."; then
+            echo "Draft pull request created." >> "$GITHUB_STEP_SUMMARY"
+          else
+            COMPARE_URL="https://github.com/${GITHUB_REPOSITORY}/compare/main...${ATLAS_BRANCH}?expand=1"
+            echo "::warning::Draft PR creation failed. Changes remain pushed to ${ATLAS_BRANCH}. Open ${COMPARE_URL} to create a PR manually."
+            {
+              echo "### Claude QA changes pushed; PR needs manual creation"
+              echo "Branch: \`${ATLAS_BRANCH}\`"
+              echo "Open compare page: ${COMPARE_URL}"
+              echo "GitHub Actions may be blocked from creating pull requests by repository policy."
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
