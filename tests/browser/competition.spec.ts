@@ -63,6 +63,21 @@ test('replay playback, seek cancellation and bilingual controls stay synchronize
   await expect(page.getByText('Telemetri langsung tidak disambungkan')).toBeVisible();
 });
 
+test('pausing replay freezes the cursor until playback resumes', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Error surge', exact: true }).click();
+  await page.getByRole('button', { name: 'Play replay' }).click();
+  const progress = page.getByRole('progressbar', { name: 'Replay progress' });
+  await expect(progress).toHaveAttribute('value', '1');
+  await page.getByRole('button', { name: 'Pause' }).click();
+  await expect(page.getByRole('button', { name: 'Play replay' })).toHaveAttribute('aria-pressed', 'false');
+  const pausedAt = await progress.getAttribute('value');
+  await page.waitForTimeout(1200);
+  await expect(progress).toHaveAttribute('value', pausedAt!);
+  await page.getByRole('button', { name: 'Play replay' }).click();
+  await expect.poll(async () => Number(await progress.getAttribute('value'))).toBeGreaterThan(Number(pausedAt));
+});
+
 test.describe('narrow mobile rehearsal', () => {
   test.use({ viewport: { width: 320, height: 740 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
   test('keeps keyboard evidence usable offline and translates an in-flight deadline', async ({ page, context }) => {
