@@ -29,7 +29,6 @@ jobs:
     env:
       CLASSAI_API_KEY: ${{ secrets.CLASSAI_API_KEY }}
       GH_TOKEN: ${{ github.token }}
-      OPENCODE_CONFIG: ${{ runner.temp }}/opencode.atlas.json
       CI: "true"
     steps:
       - name: Require explicit paid-run confirmation
@@ -71,6 +70,9 @@ jobs:
           npm ci
           npm install --global opencode-ai@latest
           opencode --version
+      - name: Set OpenCode config path
+        shell: bash
+        run: echo "OPENCODE_CONFIG=$RUNNER_TEMP/opencode.atlas.json" >> "$GITHUB_ENV"
       - name: Configure ClassAI router
         shell: bash
         run: |
