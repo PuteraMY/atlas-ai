@@ -26,6 +26,8 @@ A live provider still requires an approved integration, a scoped prompt, authori
 
 Vite dev and Node preview can opt into a loopback Ollama adapter. The operator must disable Ollama cloud features and select an installed local model. The adapter allows one in-flight request per instance, caps response bytes and generated tokens, and forwards the existing two-second abort signal. It cannot submit actions or replace the rule diagnosis; it can select only a validated next check. Rules remain the default and the fallback. No hosted provider, credentials, or public deployment were added.
 
+P1B isolates configurable runtime deadlines from the byte-pinned offline comparators. The local adapter preloads the configured model with a bounded request, uses schema-constrained generation and leaves final check/evidence validation, approval and rules fallback unchanged. See the [P1B QA results](COMPETITION_DEMO_FINAL_QA.md#p1b-local-recovery--2026-11-25). The tested models do not supersede the rules default.
+
 ## ADR-005 — Link the replay cursor to canonical evidence
 
 The client derives timeline events from the selected scenario's samples, using the same inclusive thresholds and severity precedence as the diagnostic engine. Historical replay points are observations. The M2 diagnosis continues to cite its latest snapshot. The selected chart point can change without changing that diagnosis.

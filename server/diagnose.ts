@@ -1,5 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { assess, type SelectCheck } from './assessment';
+import type { SelectCheck } from './assessment';
+import { assessRuntime } from './runtime-assessment';
 import { diagnosisPath, isDiagnosisRequest, type DiagnosisError, type DiagnosisResponse } from '../src/diagnosis-contract';
 
 const maxBytes = 256;
@@ -9,7 +10,7 @@ function reply(res: ServerResponse, status: number, body: DiagnosisResponse | Di
   res.end(JSON.stringify(body));
 }
 
-export function diagnosisHandler(selectCheck?: SelectCheck) {
+export function diagnosisHandler(selectCheck?: SelectCheck, deadlineMs?: number) {
   return async (req: IncomingMessage, res: ServerResponse, next: () => void) => {
     if (req.url?.split('?')[0] !== diagnosisPath) return next();
     if (req.method !== 'POST') {
@@ -39,7 +40,7 @@ export function diagnosisHandler(selectCheck?: SelectCheck) {
       return;
     }
     if (!isDiagnosisRequest(input)) return reply(res, 400, { error: 'invalid-request' });
-    const response = await assess(input, selectCheck);
+    const response = await assessRuntime(input, selectCheck, deadlineMs);
     if (!res.destroyed) reply(res, 200, response);
   };
 }
