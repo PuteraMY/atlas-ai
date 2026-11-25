@@ -24,6 +24,8 @@ A live provider still requires an approved integration, a scoped prompt, authori
 
 ### Competition preview extension
 
+The production proposal is a same-origin Node endpoint behind authentication, with Ollama bound to private loopback and inference egress disabled after provisioning. Keep rules as the default: the tested CPU models did not meet the existing deadline and selection contract. Gate opt-in on benchmark and dashboard acceptance for the pinned model and hardware; see the [final QA evidence](COMPETITION_DEMO_FINAL_QA.md#local-inference-evidence--2026-11-25). This is not a deployed architecture.
+
 Vite dev and Node preview can opt into a loopback Ollama adapter. The operator must disable Ollama cloud features and select an installed local model. The adapter allows one in-flight request per instance, caps response bytes and generated tokens, and forwards the existing two-second abort signal. It cannot submit actions or replace the rule diagnosis; it can select only a validated next check. Rules remain the default and the fallback. No hosted provider, credentials, or public deployment were added.
 
 ## ADR-005 — Link the replay cursor to canonical evidence
