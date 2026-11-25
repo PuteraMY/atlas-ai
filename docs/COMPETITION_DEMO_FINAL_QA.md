@@ -60,6 +60,14 @@ Serve the built client and a dedicated same-origin Node diagnosis endpoint behin
 | Comparison | `npm run evaluate:provider` measured 4/4 rules vs 3/4 injected-policy relevance and 32/32 exact fallbacks in this run. This is offline test evidence, not live AI evidence. Manual comparison and any operator time savings remain unmeasured. |
 | Accessibility and UI | Chromium tests exercise 1440px and 320px, EN/BM, keyboard, reduced motion, topology, replay and retry. The suite writes `desktop-en.png` and `mobile-bm.png` under `test-results/`. |
 
+## Phase 1 recovery and verification
+
+The optional local adapter now supports `ATLAS_OLLAMA_DEADLINE_MS` (250–15,000 ms, default 2,000 ms), bounded warm-up and schema-constrained output. The browser permits 17 seconds. PR #56 historically reported 6/12 accepted with Qwen 2.5 1.5B and 3/12 with 3B at the 15-second budget. Delivered relevance was 9/12 and 12/12 respectively versus 12/12 for rules in both runs. Neither accepted any healthy or error-surge response. These measurements were not reproduced in the recovery runner; rules remain the recording default.
+
+Recovery QA passed typecheck, lint, build, 326 unit tests and 17 Chromium tests. Captures are generated under `test-results/`: `desktop-en.png` (1440px), `mobile-390-en.png`, `mobile-390-drawer.png`, and `mobile-bm.png` (320px). Capture and overflow assertions are not visual sign-off. On mobile, open the scenario menu before selecting a replay. The Node preview, not static hosting, is needed for the server-check segment.
+
+The offline holdout returned 20/32 relevant decisions for each of rules and two scripted selectors, with 65/65 fault probes passing. An isolated CPU linear autoencoder detected 1,000/1,000 injected incidents versus 506/1,000 for the threshold predicate, but adding it would increase false alarms from 8/500 to 13/500 across healthy and benign-shift episodes. The splits used separate seeds from the same synthetic generator, not independent real telemetry. No learned detector was integrated.
+
 ## Final release gates
 
 - [x] Frontend integration merged into `main` through PR #46

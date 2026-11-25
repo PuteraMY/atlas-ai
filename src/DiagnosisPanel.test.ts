@@ -105,7 +105,7 @@ describe('incident assessment interactions', () => {
     })));
     await show(healthy);
     await click();
-    await act(() => vi.advanceTimersByTimeAsync(5000));
+    await act(() => vi.advanceTimersByTimeAsync(17_000));
     expect(status()).toContain('Server check timed out');
     expect(container.querySelector('button')?.disabled).toBe(false);
   });

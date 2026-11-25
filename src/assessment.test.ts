@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { assess, type SelectCheck } from '../server/assessment';
 import { assessScenario, isDiagnosisResponse } from './diagnosis-contract';
 import { localProvider } from '../server/local-provider';
+import { assessRuntime } from '../server/runtime-assessment';
 
 const request = { scenario: 'latency' } as const;
 const baseline = assessScenario(request);
@@ -17,7 +18,7 @@ describe('local provider transport (injected HTTP responses, not inference)', ()
     const [url, init] = transport.mock.calls[0];
     expect(url).toBe('http://127.0.0.1:11434/api/generate');
     expect(init).toMatchObject({ redirect: 'error', signal: expect.any(AbortSignal) });
-    expect(JSON.parse(String(init?.body))).toMatchObject({ format: 'json', stream: false, model: 'test-model' });
+    expect(JSON.parse(String(init?.body))).toMatchObject({ format: { type: 'object', additionalProperties: false, required: ['check', 'evidenceId'] }, stream: false, model: 'test-model' });
   });
 
   it.each([
@@ -42,6 +43,37 @@ describe('local provider transport (injected HTTP responses, not inference)', ()
     expect(transport).toHaveBeenCalledTimes(1);
   });
 });
+describe('runtime inference deadline and fallback', () => {
+  it('does not count an empty healthy selection as successful abstention', async () => {
+    const healthy = { scenario: 'healthy' } as const;
+    const rules = assessScenario(healthy);
+    const adapter = vi.fn(async () => ({}));
+    const result = await assessRuntime(healthy, adapter);
+    expect(adapter).toHaveBeenCalledTimes(1);
+    expect(result).toEqual({ ...rules, result: { ...rules.result, fallbackReason: 'invalid-output' } });
+  });
+
+  it('preserves the baseline when the provider mutates its copy or fails', async () => {
+    const result = await assessRuntime(request, async evidence => {
+      Object.assign(evidence[0], { id: 'forged' });
+      throw new Error('private error');
+    });
+    expect(result).toEqual({ ...baseline, result: { ...baseline.result, fallbackReason: 'provider-error' } });
+  });
+
+  it.each([[250, 250], [7000, 7000], [15000, 15000], [15001, 2000], [249, 2000], [NaN, 2000]])('bounds a configured deadline of %i ms', async (configured, effective) => {
+    vi.useFakeTimers();
+    const adapter = vi.fn<SelectCheck>(() => new Promise<never>(() => {}));
+    const pending = assessRuntime(request, adapter, configured);
+    await vi.advanceTimersByTimeAsync(0);
+    await vi.advanceTimersByTimeAsync(effective - 1);
+    expect(adapter.mock.calls[0][1].aborted).toBe(false);
+    await vi.advanceTimersByTimeAsync(1);
+    expect((await pending).result).toEqual({ ...baseline.result, fallbackReason: 'timeout' });
+    expect(adapter.mock.calls[0][1].aborted).toBe(true);
+  });
+});
+
 describe('server-side evidence selection (injected test adapter)', () => {
   it('accepts only a supported observational check and preserves M2 severity and approval', async () => {
     const adapter = vi.fn(async () => choice);
