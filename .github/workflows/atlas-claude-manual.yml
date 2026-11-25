@@ -95,6 +95,8 @@ jobs:
           }
           EOF
       - name: Run Claude on Issue 48
+        id: agent
+        continue-on-error: true
         shell: bash
         env:
           OWNER_TASK: ${{ inputs.task }}
@@ -105,10 +107,15 @@ jobs:
             echo "Fix verified UI/QA issues only; preserve M2/M3 algorithms."
             echo "Test desktop/mobile, replay, evidence, BM/EN, offline/retry."
             echo "Never merge, deploy, change secrets or submit Devpost."
-            echo "Do not commit or push; the workflow handles that after QA."
+            echo "Do not modify .github/workflows/, commit or push; the workflow handles that after QA."
             printf '\nOwner task:\n%s\n' "$OWNER_TASK"
           } > "$RUNNER_TEMP/task.txt"
           timeout --signal=TERM --kill-after=30s 35m opencode run --agent build --model classai/claude-opus-5.5 "$(cat "$RUNNER_TEMP/task.txt")"
+      - name: Exclude workflow changes before validation
+        if: ${{ !cancelled() && steps.agent.outcome != 'skipped' && steps.agent.outcome != '' }}
+        run: |
+          git restore --source=HEAD --staged --worktree -- .github/workflows/
+          git clean -fd -- .github/workflows/
       - name: Install Chromium for validation
         run: npx playwright install --with-deps chromium
       - name: Validate changes
@@ -120,13 +127,15 @@ jobs:
           npm run build
           npx playwright test
       - name: Commit and open PR
-        if: ${{ !cancelled() && steps.validation.outcome != 'skipped' && steps.validation.outcome != '' }}
+        if: ${{ !cancelled() && steps.agent.outcome != 'skipped' && steps.agent.outcome != '' }}
         env:
+          AGENT_OUTCOME: ${{ steps.agent.outcome }}
           VALIDATION_OUTCOME: ${{ steps.validation.outcome }}
         shell: bash
         run: |
           rm -f "$OPENCODE_CONFIG"
-          git add -A
+          git add -A -- . ':!.github/workflows/**'
+          git reset -q -- .github/workflows/ 2>/dev/null || true
           git reset -q -- test-results playwright-report 2>/dev/null || true
           git reset -q -- opencode.atlas.json 2>/dev/null || true
           if git diff --cached --quiet; then
@@ -141,7 +150,7 @@ jobs:
           git push origin "$ATLAS_BRANCH"
           # Repository policy may prohibit GitHub Actions from creating PRs.
           # Preserve the pushed branch and provide a manual compare link in that case.
-          if gh pr create --draft --base main --head "$ATLAS_BRANCH" --title "fix: Claude competition QA improvements" --body "Implements #48. Validation outcome: $VALIDATION_OUTCOME. Review changes and browser evidence before merge; failed validation is not approval. No deployment or submission."; then
+          if gh pr create --draft --base main --head "$ATLAS_BRANCH" --title "fix: Claude competition QA improvements" --body "Implements #48. Agent outcome: $AGENT_OUTCOME. Validation outcome: $VALIDATION_OUTCOME. Review changes and browser evidence before merge; failed validation is not approval. No deployment or submission."; then
             echo "Draft pull request created." >> "$GITHUB_STEP_SUMMARY"
           else
             COMPARE_URL="https://github.com/${GITHUB_REPOSITORY}/compare/main...${ATLAS_BRANCH}?expand=1"
@@ -153,3 +162,8 @@ jobs:
               echo "GitHub Actions may be blocked from creating pull requests by repository policy."
             } >> "$GITHUB_STEP_SUMMARY"
           fi
+      - name: Report incomplete run
+        if: ${{ !cancelled() && steps.agent.outcome == 'failure' }}
+        run: |
+          echo '::error::Claude failed; checkpoint preservation attempted. Review branch and validation before reuse.'
+          exit 1
