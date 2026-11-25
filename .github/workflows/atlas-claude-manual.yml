@@ -109,7 +109,10 @@ jobs:
             printf '\nOwner task:\n%s\n' "$OWNER_TASK"
           } > "$RUNNER_TEMP/task.txt"
           timeout --signal=TERM --kill-after=30s 35m opencode run --agent build --model classai/claude-opus-5.5 "$(cat "$RUNNER_TEMP/task.txt")"
+      - name: Install Chromium for validation
+        run: npx playwright install --with-deps chromium
       - name: Validate changes
+        id: validation
         run: |
           npm run typecheck
           npm run lint
@@ -117,10 +120,14 @@ jobs:
           npm run build
           npx playwright test
       - name: Commit and open PR
+        if: ${{ !cancelled() && steps.validation.outcome != 'skipped' && steps.validation.outcome != '' }}
+        env:
+          VALIDATION_OUTCOME: ${{ steps.validation.outcome }}
         shell: bash
         run: |
           rm -f "$OPENCODE_CONFIG"
           git add -A
+          git reset -q -- test-results playwright-report 2>/dev/null || true
           git reset -q -- opencode.atlas.json 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "No changes to propose."
@@ -134,7 +141,7 @@ jobs:
           git push origin "$ATLAS_BRANCH"
           # Repository policy may prohibit GitHub Actions from creating PRs.
           # Preserve the pushed branch and provide a manual compare link in that case.
-          if gh pr create --draft --base main --head "$ATLAS_BRANCH" --title "fix: Claude competition QA improvements" --body "Implements #48. Automated checks completed in workflow; review changes and browser evidence before merge. No deployment or submission."; then
+          if gh pr create --draft --base main --head "$ATLAS_BRANCH" --title "fix: Claude competition QA improvements" --body "Implements #48. Validation outcome: $VALIDATION_OUTCOME. Review changes and browser evidence before merge; failed validation is not approval. No deployment or submission."; then
             echo "Draft pull request created." >> "$GITHUB_STEP_SUMMARY"
           else
             COMPARE_URL="https://github.com/${GITHUB_REPOSITORY}/compare/main...${ATLAS_BRANCH}?expand=1"
