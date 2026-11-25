@@ -57,7 +57,8 @@ export function DiagnosisPanel({ baseline, ms, onCite }: { baseline: DiagnosisRe
     failed: ms ? 'Semakan pelayan gagal. Penilaian setempat dipaparkan.' : 'Server check failed. Showing the local assessment.',
   };
 
-  const retry = assessment.status === 'failed' || assessment.status === 'timeout';
+  const retry = assessment.status === 'failed' || assessment.status === 'timeout'
+    || (assessment.status === 'success' && ['timeout', 'provider-error', 'invalid-output'].includes(result.fallbackReason));
   return <section id="assessment" className="panel diagnosis" aria-labelledby="diagnosis-heading">
     <div className="panel-head">
       <div><p className="label accent">{ms ? 'Penyiasat AI' : 'AI Investigator'}</p>

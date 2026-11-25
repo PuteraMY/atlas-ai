@@ -22,6 +22,10 @@ The server exposes an optional adapter interface for selecting a read-only inves
 
 A live provider still requires an approved integration, a scoped prompt, authorization, quotas and spend controls. The existing M2 candidate validator alone cannot establish whether arbitrary prose follows from a cited metric.
 
+### Competition preview extension
+
+Vite dev and Node preview can opt into a loopback Ollama adapter. The operator must disable Ollama cloud features and select an installed local model. The adapter allows one in-flight request per instance, caps response bytes and generated tokens, and forwards the existing two-second abort signal. It cannot submit actions or replace the rule diagnosis; it can select only a validated next check. Rules remain the default and the fallback. No hosted provider, credentials, or public deployment were added.
+
 ## ADR-005 — Link the replay cursor to canonical evidence
 
 The client derives timeline events from the selected scenario's samples, using the same inclusive thresholds and severity precedence as the diagnostic engine. Historical replay points are observations. The M2 diagnosis continues to cite its latest snapshot. The selected chart point can change without changing that diagnosis.
