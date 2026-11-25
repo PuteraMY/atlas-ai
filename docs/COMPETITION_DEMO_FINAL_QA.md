@@ -18,6 +18,8 @@ Status: **production deployment and final submission are not verified**. All das
 
 ## Capture plan (not yet recorded)
 
+For a rules-only recording, build the app, then run `npm exec vite -- preview --host 127.0.0.1` with the local provider disabled (the default). Load the preview in Chrome and verify **Check on server** before recording; reconnect and retry if rehearsing offline. Use **Reset scenario** between takes to stop replay and restore the latest healthy observation. Keep the simulated-data labels in frame.
+
 - 16:9 desktop recording, 1080p, legible typography; avoid mouse-overlay effects, stock animations, watermark or invented live metrics
 - Optional 9:16 mobile proof clip: language switch, topology node selection, evidence citation, chart cursor and replay
 - Record a clean voiceover; keep synthetic/live limitations visible
@@ -42,11 +44,12 @@ With the same settings run `npx --no-install tsx evaluation/local-provider-cli.t
 
 - [x] Frontend integration merged into `main` through PR #46
 - [x] PR #46 application CI and repository quality passed; latest browser job passed (8 existing Playwright tests plus new replay test in subsequent CI)
-- [ ] Independently review actual desktop and 320px mobile screenshots against the selected design reference; **not verified**
-- [ ] Confirm browser keyboard focus, reduced-motion, replay pause/seek, and evidence-to-chart alignment on the release build
+- [ ] Independently review the generated `desktop-en.png` and `mobile-bm.png` under `test-results/` against the selected design reference. Captured in Chrome; visual sign-off is still pending.
+- [x] Chromium production-build tests verified keyboard focus, reduced motion, replay pause/seek/reset, evidence-to-chart alignment, EN/BM, and offline recovery with retry. Issue #48 run: 13 browser tests and 318 unit tests passed; lint, typecheck and build passed.
 - [ ] Confirm server-backed preview deployment supports `POST /api/diagnose`; static-only deployment cannot confirm on server
 - [ ] Capture and review the final 2–4 minute MP4 demo
-- [ ] Verify public repository visibility, Devpost entry, required form fields and any organizer-specific rules
+- [ ] Confirm whether the organizer requires public repository access. GitHub reports the repository is **private**; no visibility changes were made.
+- [ ] Verify the event's Devpost entry, eligibility, deadline, required form fields and assets (including video and screenshots), and any organizer-specific rules before submission.
 - [ ] Obtain explicit approval before any production deployment or external submission
 
 ## QA reproduction

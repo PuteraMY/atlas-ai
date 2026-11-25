@@ -78,6 +78,20 @@ test('pausing replay freezes the cursor until playback resumes', async ({ page }
   await expect.poll(async () => Number(await progress.getAttribute('value'))).toBeGreaterThan(Number(pausedAt));
 });
 
+test('reset stops playback and restores the latest healthy observation even on the healthy baseline', async ({ page }) => {
+  await page.goto('/');
+  const progress = page.getByRole('progressbar', { name: 'Replay progress' });
+  const play = page.getByRole('button', { name: 'Play replay' });
+  const reset = page.getByRole('button', { name: 'Reset scenario' });
+  await play.click();
+  await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible();
+  await reset.press('Enter');
+  await expect(play).toBeVisible({ timeout: 1500 });
+  await expect(progress).toHaveAttribute('value', '12');
+  await expect(page.getByRole('region', { name: 'Simulated topology' }).locator('time')).toHaveText('09:55');
+  await expect(reset).toBeFocused();
+});
+
 test('offers retry after a validated provider fallback', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Error surge', exact: true }).click();
