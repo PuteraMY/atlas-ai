@@ -18,6 +18,8 @@ Status: **production deployment and final submission are not verified**. All das
 
 ## Capture plan (not yet recorded)
 
+For a rules-only recording, build the app and run `npm exec vite -- preview --host 127.0.0.1` with the local provider disabled (the default). Verify **Check on server** in Chrome before recording. Use **Reset scenario** between takes to stop replay and restore the latest healthy observation. Keep the simulated-data labels in frame.
+
 - 16:9 desktop recording, 1080p, legible typography; avoid mouse-overlay effects, stock animations, watermark or invented live metrics
 - Optional 9:16 mobile proof clip: language switch, topology node selection, evidence citation, chart cursor and replay
 - Record a clean voiceover; keep synthetic/live limitations visible
@@ -64,8 +66,8 @@ Serve the built client and a dedicated same-origin Node diagnosis endpoint behin
 
 - [x] Frontend integration merged into `main` through PR #46
 - [x] PR #46 application CI and repository quality passed; latest browser job passed (8 existing Playwright tests plus new replay test in subsequent CI)
-- [ ] Independently review actual desktop and 320px mobile screenshots against the selected design reference; **not verified**
-- [ ] Confirm browser keyboard focus, reduced-motion, replay pause/seek, and evidence-to-chart alignment on the release build
+- [ ] Independently review `desktop-en.png` (1440px), `mobile-bm.png` (320px), and `mobile-390-en.png` (390px) generated under `test-results/` against the selected design reference. Screenshots were captured but visual sign-off is pending.
+- [x] Issue #48 QA run: 15/15 Chromium tests and 318/318 unit tests passed; typecheck, lint and production build passed. Chromium verified keyboard focus, reduced motion, replay pause/seek/reset and completion, EN/BM switching, evidence-to-chart alignment, and offline recovery with retry.
 - [ ] Confirm server-backed preview deployment supports `POST /api/diagnose`; static-only deployment cannot confirm on server
 - [ ] Capture and review the final 2–4 minute MP4 demo
 - [ ] Verify public repository visibility, Devpost entry, required form fields and any organizer-specific rules

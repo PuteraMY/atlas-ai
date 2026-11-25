@@ -23,17 +23,22 @@ function Replay({ scenario, ms }: { scenario: Scenario; ms: boolean }) {
 
   useEffect(() => {
     if (!playing) return;
-    const timer = window.setInterval(() => {
-      setIndex(previous => {
-        if (previous >= samples.length - 1) {
-          setPlaying(false);
-          return previous;
-        }
-        return previous + 1;
-      });
+    const timer = window.setTimeout(() => {
+      const next = index + 1;
+      setIndex(next);
+      if (next === samples.length - 1) setPlaying(false);
     }, 900);
-    return () => window.clearInterval(timer);
-  }, [playing, samples.length]);
+    return () => window.clearTimeout(timer);
+  }, [playing, index, samples.length]);
+
+  function togglePlayback() {
+    if (playing) {
+      setPlaying(false);
+      return;
+    }
+    if (index === samples.length - 1) setIndex(0);
+    setPlaying(true);
+  }
 
   function seek(nextIndex: number) {
     setPlaying(false);
@@ -60,7 +65,7 @@ function Replay({ scenario, ms }: { scenario: Scenario; ms: boolean }) {
       <span className={`severity ${phase}`}><CircleDot size={14}/>{severityLabel(phase, ms)}</span>
     </div>
     <div className="replay-transport" role="group" aria-label={ms ? "Kawalan ulang tayang" : "Replay controls"}>
-      <button className="replay-button" type="button" aria-pressed={playing} onClick={() => { if (index >= samples.length - 1) setIndex(0); setPlaying(value => !value); }}>
+      <button className="replay-button" type="button" aria-pressed={playing} onClick={togglePlayback}>
         {playing ? (ms ? "Jeda" : "Pause") : (ms ? "Main ulang tayang" : "Play replay")}
       </button>
       <progress aria-label={ms ? "Kemajuan ulang tayang" : "Replay progress"} max={samples.length} value={index + 1}/>
@@ -116,7 +121,12 @@ function Replay({ scenario, ms }: { scenario: Scenario; ms: boolean }) {
 
 export default function App() {
   const [scenario, setScenario] = useState<Scenario>('healthy');
+  const [resetCount, setResetCount] = useState(0);
   const [ms, setMs] = useState(false);
+  function resetScenario() {
+    setScenario('healthy');
+    setResetCount(count => count + 1);
+  }
   useEffect(() => { document.documentElement.lang = ms ? 'ms' : 'en'; }, [ms]);
   return <>
     <a className="skip" href="#workspace">{ms ? 'Langkau ke analisis' : 'Skip to diagnostics'}</a>
@@ -129,7 +139,7 @@ export default function App() {
     </header>
     <div className="shell">
       <aside>
-        <div className="side-head"><p className="label">{ms ? 'Senario' : 'Scenarios'}</p><button className="reset" title={ms ? 'Tetapkan semula' : 'Reset scenario'} aria-label={ms ? 'Tetapkan semula senario' : 'Reset scenario'} onClick={() => setScenario('healthy')}><RotateCcw size={15}/></button></div>
+        <div className="side-head"><p className="label">{ms ? 'Senario' : 'Scenarios'}</p><button className="reset" title={ms ? 'Tetapkan semula' : 'Reset scenario'} aria-label={ms ? 'Tetapkan semula senario' : 'Reset scenario'} onClick={resetScenario}><RotateCcw size={15}/></button></div>
         <div className="scenarios">{scenarios.map(id => {
           const Icon = icons[id];
           return <button key={id} className="scenario" aria-pressed={scenario === id} onClick={() => setScenario(id)}>
@@ -147,7 +157,7 @@ export default function App() {
         <div className="notice"><span className="demo-tag"><i/>{ms ? 'Data simulasi' : 'Simulated data'}</span>
           <span>{ms ? 'Inferens AI dinyahaktifkan secara lalai.' : 'AI inference is disabled by default.'}</span>
           <span className="live-status">{ms ? 'Telemetri langsung tidak disambungkan' : 'Live telemetry not connected'}</span></div>
-        <Replay key={scenario} scenario={scenario} ms={ms}/>
+        <Replay key={`${scenario}:${resetCount}`} scenario={scenario} ms={ms}/>
       </main>
     </div>
   </>;
