@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, CheckCheck, Link2, LoaderCircle, ShieldCheck } from 'lucide-react';
 import type { DiagnosisResponse } from './diagnosis-contract';
+import { diagnosisRequestDeadlineMs } from './diagnosis-deadlines';
 import { requestDiagnosis } from './diagnosis-client';
 
 import type { Evidence } from './diagnostics';
@@ -23,7 +24,7 @@ export function DiagnosisPanel({ baseline, ms, onCite }: { baseline: DiagnosisRe
     const controller = new AbortController();
     active.current = controller;
     setAssessment({ status: 'loading' });
-    const timer = window.setTimeout(() => controller.abort(), 5000);
+    const timer = window.setTimeout(() => controller.abort(), diagnosisRequestDeadlineMs);
     try {
       const response = await requestDiagnosis(baseline, controller.signal);
       if (active.current === controller) setAssessment({ status: 'success', response });
