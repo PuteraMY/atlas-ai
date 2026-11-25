@@ -116,7 +116,12 @@ function Replay({ scenario, ms }: { scenario: Scenario; ms: boolean }) {
 
 export default function App() {
   const [scenario, setScenario] = useState<Scenario>('healthy');
+  const [resetCount, setResetCount] = useState(0);
   const [ms, setMs] = useState(false);
+  function resetScenario() {
+    setScenario('healthy');
+    setResetCount(count => count + 1);
+  }
   useEffect(() => { document.documentElement.lang = ms ? 'ms' : 'en'; }, [ms]);
   return <>
     <a className="skip" href="#workspace">{ms ? 'Langkau ke analisis' : 'Skip to diagnostics'}</a>
@@ -129,7 +134,7 @@ export default function App() {
     </header>
     <div className="shell">
       <aside>
-        <div className="side-head"><p className="label">{ms ? 'Senario' : 'Scenarios'}</p><button className="reset" title={ms ? 'Tetapkan semula' : 'Reset scenario'} aria-label={ms ? 'Tetapkan semula senario' : 'Reset scenario'} onClick={() => setScenario('healthy')}><RotateCcw size={15}/></button></div>
+        <div className="side-head"><p className="label">{ms ? 'Senario' : 'Scenarios'}</p><button className="reset" title={ms ? 'Tetapkan semula' : 'Reset scenario'} aria-label={ms ? 'Tetapkan semula senario' : 'Reset scenario'} onClick={resetScenario}><RotateCcw size={15}/></button></div>
         <div className="scenarios">{scenarios.map(id => {
           const Icon = icons[id];
           return <button key={id} className="scenario" aria-pressed={scenario === id} onClick={() => setScenario(id)}>
@@ -147,7 +152,7 @@ export default function App() {
         <div className="notice"><span className="demo-tag"><i/>{ms ? 'Data simulasi' : 'Simulated data'}</span>
           <span>{ms ? 'Inferens AI dinyahaktifkan secara lalai.' : 'AI inference is disabled by default.'}</span>
           <span className="live-status">{ms ? 'Telemetri langsung tidak disambungkan' : 'Live telemetry not connected'}</span></div>
-        <Replay key={scenario} scenario={scenario} ms={ms}/>
+        <Replay key={`${scenario}:${resetCount}`} scenario={scenario} ms={ms}/>
       </main>
     </div>
   </>;
