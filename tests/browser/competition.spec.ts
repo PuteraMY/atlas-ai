@@ -78,9 +78,32 @@ test('pausing replay freezes the cursor until playback resumes', async ({ page }
   await expect.poll(async () => Number(await progress.getAttribute('value'))).toBeGreaterThan(Number(pausedAt));
 });
 
+test('offers retry after a validated provider fallback', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Error surge', exact: true }).click();
+  await page.route('**/api/diagnose', async route => {
+    const reply = await route.fetch();
+    const body = await reply.json();
+    await route.fulfill({ json: { ...body, result: { ...body.result, fallbackReason: 'provider-error' } } });
+  }, { times: 1 });
+  await page.getByRole('button', { name: 'Check on server' }).click();
+  await expect(page.getByRole('status')).toContainText('AI provider unavailable');
+  await page.getByRole('button', { name: 'Retry server check' }).click();
+  await expect(page.getByRole('status')).toContainText('AI inference is disabled');
+});
+
+test('captures the desktop rehearsal', async ({ page }, info) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Error surge', exact: true }).click();
+  await page.getByRole('button', { name: 'Check on server' }).click();
+  await expect(page.getByRole('status')).toContainText('AI inference is disabled');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: info.outputPath('desktop-en.png'), fullPage: true, animations: 'disabled' });
+});
+
 test.describe('narrow mobile rehearsal', () => {
   test.use({ viewport: { width: 320, height: 740 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
-  test('keeps keyboard evidence usable offline and translates an in-flight deadline', async ({ page, context }) => {
+  test('keeps keyboard evidence usable offline and translates an in-flight deadline', async ({ page, context }, info) => {
     await page.goto('/');
     await page.getByRole('button', { name: 'CPU saturation', exact: true }).tap();
     await page.route('**/api/diagnose', () => {}, { times: 1 });
@@ -108,6 +131,7 @@ test.describe('narrow mobile rehearsal', () => {
     await context.setOffline(false);
     await page.getByRole('button', { name: 'Cuba semula' }).tap();
     await expect(page.getByRole('status')).toContainText('Inferens AI dinyahaktifkan');
+    await page.screenshot({ path: info.outputPath('mobile-bm.png'), fullPage: true, animations: 'disabled' });
     await page.getByRole('button', { name: /Tukar bahasa ke bahasa Inggeris/ }).tap();
     await expect(page.getByRole('status')).toContainText('Server confirmed');
     await expect(page.getByRole('slider')).toHaveValue('0');

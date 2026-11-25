@@ -1,6 +1,6 @@
 # ATLAS AI — competition demo and final QA handoff
 
-Status: **production deployment and final submission are not yet verified**. The dashboard demonstrates **deterministic synthetic telemetry**; it is not connected to live cloud infrastructure or a live AI provider. The frontend integration was merged through PR #46. Do not claim that offline M3 experiments are deployed AI behavior.
+Status: **production deployment and final submission are not verified**. All dashboard telemetry is synthetic. The Node preview can optionally use a local Ollama model to select a read-only next check; the default is rules-only. Local provider transport was tested with injected HTTP responses, not a real model. Do not present those tests or offline M3 research as inference results.
 
 ## 3-minute demo script (English; optional Malay closing)
 
@@ -23,6 +23,20 @@ Status: **production deployment and final submission are not yet verified**. The
 - Record a clean voiceover; keep synthetic/live limitations visible
 - Export MP4 only after watching the entire final render, verifying audio, text and no clipping
 - Use original or properly licensed music, or no background music
+
+## Provider rehearsal and rubric evidence
+
+Use an already-installed, warm local Ollama model. Start Ollama with cloud features disabled (`OLLAMA_NO_CLOUD=1`), confirm that the tag is installed locally, and bind the ATLAS preview to loopback. Do not use hosted model tags. Set `ATLAS_OLLAMA_LOCAL_ONLY=1` and `ATLAS_OLLAMA_MODEL` to the installed tag in the server process environment, then run `npm run build` and `npm run dev` or `npm exec vite -- preview --host 127.0.0.1`. These are non-secret settings; leave them unset for normal Chromium QA. Do not enable this local preview on a public host.
+
+With the same settings run `npx --no-install tsx evaluation/local-provider-cli.ts`. Record model tag/digest and hardware alongside the JSON report. It uses three paired attempts per frozen scenario, alternating order, without retries. Compare relevance on the actual delivered response, grounding, accepted selections, fallback reason counts and p50/p95 wall time. Invalid output in the healthy case can represent an empty selection, not evidence of correct model abstention. Report accepted AI results separately from fallback; this tiny fixture set cannot establish general accuracy or operator time savings. No local model was available in this run, and ClassAI prepaid-only billing was not verified, so neither model quality nor inference latency was measured.
+
+| Coverage goal | Evidence or capture step |
+| --- | --- |
+| Meaningful AI use | After successful local verification, show the AI-selected read-only check and its citation. Otherwise use the rules-only script above. |
+| Evidence and safety | Click a citation; show cursor alignment, uncertainty, and the human-approval notice. No action execution path exists here. |
+| Scenario breadth and reliability | Rehearse healthy/latency, then an error surge or CPU saturation. Repeat a case without changing input. For failure demos show offline/retry and a timed-out request; explain that the timeout can be injected for repeatability. |
+| Comparison | `npm run evaluate:provider` measured 4/4 rules vs 3/4 injected-policy relevance and 32/32 exact fallbacks in this run. This is offline test evidence, not live AI evidence. Manual comparison and any operator time savings remain unmeasured. |
+| Accessibility and UI | Chromium tests exercise 1440px and 320px, EN/BM, keyboard, reduced motion, topology, replay and retry. The suite writes `desktop-en.png` and `mobile-bm.png` under `test-results/`. |
 
 ## Final release gates
 
