@@ -58,9 +58,11 @@ test('switching scenarios during a pending check restores the new local result',
 });
 
 test('labels a client deadline and allows a fresh confirmation', async ({ page }) => {
+  await page.clock.install();
   await page.route('**/api/diagnose', () => {}, { times: 1 });
   await page.getByRole('button', { name: 'Check on server' }).click();
-  await expect(page.getByRole('status')).toContainText('Server check timed out', { timeout: 8500 });
+  await page.clock.fastForward(17_000);
+  await expect(page.getByRole('status')).toContainText('Server check timed out');
   await page.getByRole('button', { name: 'Retry server check' }).click();
   await expect(page.getByRole('status')).toContainText('Server confirmed');
 });

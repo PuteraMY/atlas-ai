@@ -28,7 +28,7 @@ Status: **production deployment and final submission are not verified**. All das
 
 Use an already-installed, warm local Ollama model. Start Ollama with cloud features disabled (`OLLAMA_NO_CLOUD=1`), confirm that the tag is installed locally, and bind the ATLAS preview to loopback. Do not use hosted model tags. Set `ATLAS_OLLAMA_LOCAL_ONLY=1` and `ATLAS_OLLAMA_MODEL` to the installed tag in the server process environment, then run `npm run build` and `npm run dev` or `npm exec vite -- preview --host 127.0.0.1`. These are non-secret settings; leave them unset for normal Chromium QA. Do not enable this local preview on a public host.
 
-With the same settings run `npx --no-install tsx evaluation/local-provider-cli.ts`. Record model tag/digest and hardware alongside the JSON report. It uses three paired attempts per frozen scenario, alternating order, without retries. Compare relevance on the actual delivered response, grounding, accepted selections, fallback reason counts and p50/p95 wall time. Invalid output in the healthy case can represent an empty selection, not evidence of correct model abstention. Report accepted AI results separately from fallback; this tiny fixture set cannot establish general accuracy or operator time savings. No local model was available in this run, and ClassAI prepaid-only billing was not verified, so neither model quality nor inference latency was measured.
+With the same settings run `npx --no-install tsx evaluation/local-provider-cli.ts`. Record model tag/digest and hardware alongside the JSON report. It uses three paired attempts per frozen scenario, alternating order, without retries. Compare delivered and accepted-only relevance and grounding, fallback reason counts and p50/p95 wall time. Invalid output in the healthy case is not evidence of correct abstention. This tiny fixture set cannot establish general accuracy or operator time savings.
 
 | Coverage goal | Evidence or capture step |
 | --- | --- |
@@ -37,6 +37,23 @@ With the same settings run `npx --no-install tsx evaluation/local-provider-cli.t
 | Scenario breadth and reliability | Rehearse healthy/latency, then an error surge or CPU saturation. Repeat a case without changing input. For failure demos show offline/retry and a timed-out request; explain that the timeout can be injected for repeatability. |
 | Comparison | `npm run evaluate:provider` measured 4/4 rules vs 3/4 injected-policy relevance and 32/32 exact fallbacks in this run. This is offline test evidence, not live AI evidence. Manual comparison and any operator time savings remain unmeasured. |
 | Accessibility and UI | Chromium tests exercise 1440px and 320px, EN/BM, keyboard, reduced motion, topology, replay and retry. The suite writes `desktop-en.png` and `mobile-bm.png` under `test-results/`. |
+
+## P1B local recovery — 2026-11-25
+
+Historical PR #55 results (unchanged): Qwen 2.5 0.5B and Gemma 3 270M each timed out 12/12; SmolLM2 135M had 11 invalid outputs and one timeout. All 36 fell back under the two-second budget.
+
+P1B uses a bounded startup preload, five-minute residency, a compact prompt, an explicit JSON schema and a 48-token cap. Set `ATLAS_OLLAMA_DEADLINE_MS=15000` for this rehearsal alongside the two local settings above; accepted integers are 250–15,000 ms, defaulting to 2,000 ms. The browser allows 17 seconds. The CLI reports warm-up separately and does not retry. No safety gate or frozen research input changed.
+
+Measured on a two-vCPU Linux runner with 7.7 GiB RAM, Node 22.23.5 and loopback Ollama 0.13.5 with cloud disabled, CPU-only. Four synthetic scenarios, three paired runs each:
+
+| Model (digest prefix; download) | Accepted / attempts | Accepted relevant / grounded | Delivered relevant / grounded | Rules p50/p95 ms | AI arm p50/p95 ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen 2.5 1.5B (`65ec06548149`; 986 MB) | 6/12 | 3/6 / 6/6 | 9/12 / 12/12 | 0.020/0.369 | 2263/4634 |
+| Qwen 2.5 3B (`357c53fb659c`; 1.93 GB) | 3/12 | 3/3 / 3/3 | 12/12 / 12/12 | 0.019/0.356 | 4042/14430 |
+
+Rules delivered 12/12 relevant and grounded on both runs. No final-run timeouts. Qwen 1.5B was accepted for latency and CPU saturation, but the latter selected a grounded latency check that missed the rubric's CPU target. Qwen 3B was accepted only for CPU saturation. All other attempts were rejected as invalid output (6 and 9, respectively), including every healthy and error-surge attempt; this does not establish correct abstention. Each model repeated the same outcome in all three attempts per scenario. Warm-up took 170 ms (already resident) and 1823 ms, respectively. An earlier run with the same schema and budgets had the same acceptance and failure counts but higher 1.5B wall latency (3591/12201 ms); it overlapped QA and is not a controlled comparison. These fixtures show integration recovery, not an accuracy or latency advantage over rules.
+
+Built-preview Chromium confirmed real Qwen 1.5B `compare-traces` against `synthetic:latency:09:55` at 1440px EN and 320px with BM switched in after acceptance, without intercepting diagnosis requests. The response preserved human approval. Local captures: `/tmp/opencode/p1b-ai-1440.png` and `/tmp/opencode/p1b-ai-320.png`; raw paired results: `/tmp/opencode/p1b-final-1.5b.json` and `/tmp/opencode/p1b-final-3b.json`. Typecheck, lint, build, 320 unit tests and 12 Chromium tests passed, including replay, citations, desktop/mobile, EN/BM, keyboard, reduced motion and offline/retry. Automated checks are not final visual sign-off. Keep rules-only as the default and for the competition recording.
 
 ## Final release gates
 

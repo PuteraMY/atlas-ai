@@ -106,12 +106,14 @@ test.describe('narrow mobile rehearsal', () => {
   test('keeps keyboard evidence usable offline and translates an in-flight deadline', async ({ page, context }, info) => {
     await page.goto('/');
     await page.getByRole('button', { name: 'CPU saturation', exact: true }).tap();
+    await page.clock.install();
     await page.route('**/api/diagnose', () => {}, { times: 1 });
     await page.getByRole('button', { name: 'Check on server' }).tap();
     await expect(page.getByRole('status')).toContainText('Checking evidence');
     await page.getByRole('button', { name: 'Switch language to Bahasa Melayu' }).tap();
     await expect(page.getByRole('status')).toContainText('Menyemak bukti');
-    await expect(page.getByRole('status')).toContainText('Masa semakan pelayan tamat', { timeout: 8500 });
+    await page.clock.fastForward(17_000);
+    await expect(page.getByRole('status')).toContainText('Masa semakan pelayan tamat');
     await context.setOffline(true);
     await page.getByRole('button', { name: 'Cuba semula' }).tap();
     await expect(page.getByRole('status')).toContainText('Semakan pelayan gagal');
