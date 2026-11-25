@@ -13,6 +13,12 @@ Follow the [three-minute competition walkthrough](docs/M3B_WALKTHROUGH.md) to ex
 
 Run `npm run typecheck`, `npm run lint`, `npm test` and `npm run build` to verify the checkpoint.
 
+## Verify optional local AI
+
+The dashboard defaults to rules. On a trusted workstation, start Ollama on loopback with `OLLAMA_NO_CLOUD=1`, pull and warm a free local model, and confirm its digest and residency via `/api/tags` and `/api/ps`. With a local tag set in `ATLAS_OLLAMA_MODEL`, run `ATLAS_OLLAMA_LOCAL_ONLY=1 npm exec vite -- preview --host 127.0.0.1` after building. The preview process must inherit both variables. Select a synthetic incident and choose **Check on server**. Only the explicit AI-selected status indicates an accepted model result; a fallback still shows the rules assessment.
+
+On the tested two-vCPU runner, three local models ran but none produced an accepted investigation within the two-second deadline (36/36 fell back). Use rules-only for the competition recording. See the [final QA handoff](docs/COMPETITION_DEMO_FINAL_QA.md#local-inference-evidence--2026-11-25) for benchmark results, reproducible dashboard checks, model footprints and the private deployment proposal.
+
 ## Evaluate investigation selection offline
 
 After `npm ci`, run `npm run --silent --offline evaluate:provider` to print the measured JSON report. The runner uses synthetic fixtures and injected adapters, including four real two-second timeout probes. It requires no credentials. See the [M3C protocol and reference results](docs/evaluation/M3C.md).

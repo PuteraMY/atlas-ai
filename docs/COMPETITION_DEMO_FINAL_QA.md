@@ -1,6 +1,6 @@
 # ATLAS AI — competition demo and final QA handoff
 
-Status: **production deployment and final submission are not verified**. All dashboard telemetry is synthetic. The Node preview can optionally use a local Ollama model to select a read-only next check; the default is rules-only. Local provider transport was tested with injected HTTP responses, not a real model. Do not present those tests or offline M3 research as inference results.
+Status: **production deployment and final submission are not verified**. All dashboard telemetry is synthetic. The Node preview can optionally use a local Ollama model to select a read-only next check; the default is rules-only. Local CPU inference was exercised with Ollama, but no tested model delivered an accepted selection within the existing deadline. Use the rules-only recording script. Do not present injected controls, offline M3 research, or rules fallbacks as AI recommendations.
 
 ## 3-minute demo script (English; optional Malay closing)
 
@@ -28,7 +28,29 @@ Status: **production deployment and final submission are not verified**. All das
 
 Use an already-installed, warm local Ollama model. Start Ollama with cloud features disabled (`OLLAMA_NO_CLOUD=1`), confirm that the tag is installed locally, and bind the ATLAS preview to loopback. Do not use hosted model tags. Set `ATLAS_OLLAMA_LOCAL_ONLY=1` and `ATLAS_OLLAMA_MODEL` to the installed tag in the server process environment, then run `npm run build` and `npm run dev` or `npm exec vite -- preview --host 127.0.0.1`. These are non-secret settings; leave them unset for normal Chromium QA. Do not enable this local preview on a public host.
 
-With the same settings run `npx --no-install tsx evaluation/local-provider-cli.ts`. Record model tag/digest and hardware alongside the JSON report. It uses three paired attempts per frozen scenario, alternating order, without retries. Compare relevance on the actual delivered response, grounding, accepted selections, fallback reason counts and p50/p95 wall time. Invalid output in the healthy case can represent an empty selection, not evidence of correct model abstention. Report accepted AI results separately from fallback; this tiny fixture set cannot establish general accuracy or operator time savings. No local model was available in this run, and ClassAI prepaid-only billing was not verified, so neither model quality nor inference latency was measured.
+With the same settings run `npx --no-install tsx evaluation/local-provider-cli.ts > local-provider-results.json`. It uses three paired attempts per frozen scenario, alternating order, without retries. Warm the model with a short local `/api/generate` request and inspect `/api/tags` and `/api/ps` to record digest and residency. Keep the existing 2 s adapter deadline. Exit 1 means no selection was accepted or a grounding/contract check failed; the JSON is still emitted.
+
+### Local inference evidence — 2026-11-25
+
+PR #54 baseline `931802b`, Linux x86-64, two Xeon Platinum 8573C vCPUs, 7.7 GiB RAM, CPU-only, Ollama 0.13.5 on loopback with `OLLAMA_NO_CLOUD=1`, Node 22.23.5. The models were downloaded from the public Ollama registry; generation ran locally with no paid provider calls. Direct Qwen generation returned `Qwen` with three generated tokens, and `/api/ps` showed zero VRAM. This confirms local inference, not successful investigation.
+
+| Tag (manifest digest prefix; weight download) | Rules p50/p95 (ms) | Local arm p50/p95 (ms) | Accepted | Local fallback |
+| --- | ---: | ---: | ---: | --- |
+| `qwen2.5:0.5b` (`a8b0c5157701`; Q4_K_M, 398 MB) | 0.056/0.413 | 2001.6/2002.9 | 0/12 | 12 timeout |
+| `smollm2:135m` (`9077fe9d2ae1`; F16, 271 MB) | 0.018/0.364 | 1184.6/2002.7 | 0/12 | 11 invalid-output, 1 timeout |
+| `gemma3:270m` (`e7d36fb2c3b3`; Q8_0, 292 MB) | 0.127/0.844 | 2002.4/2004.8 | 0/12 | 12 timeout |
+
+Both arms scored 12/12 on delivered next-check relevance and 12/12 on evidence grounding in each run. The model-enabled arm fell back on 36/36 attempts; those scores belong to the rules, not the models. Accepted-only relevance and grounding are not measurable (zero accepted); this is fixture relevance, not general diagnostic accuracy. Delivered results consistently fell back across repeats. Fallback reason repeated in 11/12 model/scenario groups; only SmolLM2 healthy varied (timeout, invalid-output, invalid-output). Raw generation repeatability was not measured. Invalid output on healthy is not evidence of correct abstention. Local-arm timings are assessment wall times including deadline/fallback, not full generation times.
+
+### Dashboard and QA evidence
+
+Chromium used the built preview and clicked **Check on server** for **Error surge**, without response interception for these local provider checks. Qwen timed out, including on retry. SmolLM2 produced a response rejected by validation. Stopping Ollama produced `provider-error`; restarting it moved retries from unavailable to timeout and then back to `invalid-output`. Each returned HTTP 200 with an explicit rules fallback; the chosen `09:55 · 11.8% · Threshold 5%` citation stayed selected. Recovery to an accepted model selection was not observed. Separately, the injected benchmark restored the exact baseline on 32/32 fault probes (24 invalid-output, 4 provider errors, 4 deadlines).
+
+Typecheck, lint, production build, 318/318 unit tests and 12/12 Chromium tests passed. Chromium covered replay, evidence alignment, topology, EN/BM, offline/retry, keyboard and reduced motion. Captures: `test-results/competition-captures-the-desktop-rehearsal/desktop-en.png` and `test-results/competition-narrow-mobile--6dc62-lates-an-in-flight-deadline/mobile-bm.png`. Automated checks are not visual sign-off.
+
+### Deployment proposal (not deployed)
+
+Serve the built client and a dedicated same-origin Node diagnosis endpoint behind an authenticated TLS reverse proxy; Vite preview is not a production server. Run Ollama beside Node on private loopback, with cloud disabled and inference egress denied after provisioning. Pin a licensed local GGUF model by digest, provision disk for the runtime and weights plus RAM for the loaded model/context, and size CPU or GPU using cold/warm and load tests. The tested CPU runner could load these models but did not qualify any for the latency and output contract. Keep an in-flight inference cap and bounded request body/deadline; add per-user rate limits, health checks and latency/fallback metrics without logging raw prompts or sensitive telemetry. Default to rules and enable model selection only after the pinned hardware/model combination meets acceptance gates. No model or Ollama API should be exposed to browsers.
 
 | Coverage goal | Evidence or capture step |
 | --- | --- |
