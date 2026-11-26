@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test';
+// Allow the existing five-second client timeout plus browser scheduling overhead.
+const deadlineAssertionTimeoutMs = 7_000;
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/');
@@ -47,6 +49,39 @@ test('keeps the local finding through a network failure and a successful retry',
   await expect(page.getByRole('status')).toContainText('Server confirmed');
 });
 
+test('desktop sidebar collapses by keyboard and moves its active indicator', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const sidebar = page.locator('.sidebar');
+  const toggle = sidebar.locator('.sidebar-toggle');
+  const indicator = sidebar.locator('.scenario-indicator');
+  await expect(toggle).toHaveAccessibleName('Collapse sidebar');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await expect(indicator).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)');
+  await toggle.focus();
+  await page.keyboard.press('Enter');
+  await expect(toggle).toBeFocused();
+  await expect(toggle).toHaveAccessibleName('Expand sidebar');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  const errors = sidebar.getByRole('button', { name: 'Error surge', exact: true });
+  await expect(errors).toHaveAttribute('title', 'Error surge');
+  await expect(errors.locator('.nav-text')).toBeHidden();
+  await expect(indicator).toHaveCSS('transition-property', 'transform');
+  await errors.click();
+  await expect(errors).toHaveAttribute('aria-pressed', 'true');
+  await expect(indicator).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 108)');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(indicator).toHaveCSS('transition-duration', '0s');
+  await page.getByRole('button', { name: /Switch language to Bahasa Melayu/ }).click();
+  await expect(toggle).toHaveAccessibleName('Kembangkan bar sisi');
+  const selected = sidebar.getByRole('button', { name: 'Lonjakan ralat', exact: true });
+  await expect(selected).toHaveAttribute('title', 'Lonjakan ralat');
+  await expect(sidebar.getByRole('link', { name: 'Penjelajah isyarat' })).toHaveAttribute('title', 'Penjelajah isyarat');
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await expect(selected.locator('.nav-text')).toBeVisible();
+  await expect(selected).toHaveAttribute('aria-pressed', 'true');
+});
+
 test('switching scenarios during a pending check restores the new local result', async ({ page }) => {
   await page.route('**/api/diagnose', () => {});
   await page.getByRole('button', { name: 'Check on server' }).click();
@@ -60,17 +95,42 @@ test('switching scenarios during a pending check restores the new local result',
 test('labels a client deadline and allows a fresh confirmation', async ({ page }) => {
   await page.route('**/api/diagnose', () => {}, { times: 1 });
   await page.getByRole('button', { name: 'Check on server' }).click();
-  await expect(page.getByRole('status')).toContainText('Server check timed out', { timeout: 8500 });
+  await expect(page.getByRole('status')).toContainText('Server check timed out', { timeout: deadlineAssertionTimeoutMs });
   await page.getByRole('button', { name: 'Retry server check' }).click();
   await expect(page.getByRole('status')).toContainText('Server confirmed');
 });
 
 test.describe('mobile Bahasa Melayu', () => {
   test.use({ viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
+  test('keeps keyboard focus in the scenario drawer and returns it on dismissal', async ({ page }) => {
+    const trigger = page.getByRole('button', { name: 'Open scenario menu' });
+    const drawer = page.getByRole('dialog', { name: 'Scenario menu' });
+    await expect(page.getByRole('button', { name: 'Error surge', exact: true })).toBeHidden();
+    await trigger.focus();
+    await page.keyboard.press('Enter');
+    await expect(drawer.getByRole('button', { name: 'Close scenario menu' })).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(drawer.getByRole('button', { name: 'Reset scenario' })).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(drawer).toBeHidden();
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    await expect(trigger).toBeFocused();
+    await trigger.tap();
+    await drawer.getByRole('link', { name: 'Signal explorer' }).tap();
+    await expect(drawer).toBeHidden();
+    await expect(page).toHaveURL(/#signals$/);
+  });
+
   test('inspects a touched observation, follows citations and recovers with reduced motion', async ({ page }) => {
     await page.getByRole('button', { name: 'Switch language to Bahasa Melayu' }).tap();
     await expect(page.locator('html')).toHaveAttribute('lang', 'ms');
-    await page.getByRole('button', { name: 'Lonjakan ralat', exact: true }).tap();
+    const trigger = page.getByRole('button', { name: 'Buka menu senario' });
+    await trigger.tap();
+    const drawer = page.getByRole('dialog', { name: 'Menu senario' });
+    await expect(drawer).toBeVisible();
+    await drawer.getByRole('button', { name: 'Lonjakan ralat', exact: true }).tap();
+    await expect(drawer).toBeHidden();
+    await expect(trigger).toBeFocused();
     await expect(page.locator('.replay')).toHaveCSS('animation-name', 'none');
     await expect(page.locator('.scenario').first()).toHaveCSS('transition-duration', '0s');
     await expect(page.getByRole('heading', { name: 'Kegagalan permintaan meningkat' })).toBeVisible();

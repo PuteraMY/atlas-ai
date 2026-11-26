@@ -40,6 +40,14 @@ M3C runs the existing server assessment with its disabled-provider path and with
 
 The reliability gate and the comparison of usefulness are separate outcomes. A passing harness can report that the baseline outperformed the injected selector. See the [evaluation protocol and measurements](evaluation/M3C.md) and [provider enablement gates](evaluation/ENABLEMENT.md).
 
+## Phase 2C — Do not enable hybrid investigation selection
+
+Use the offline chronology control as the comparator for any future local model trial, not just the terminal snapshot. It picks the longest uninterrupted active breach, abstains on tied leaders, and verifies incomplete windows. This is investigation priority, not root cause. A failed model attempt restores the offline chronology result; the shipped M2/M3 fallback remains unchanged.
+
+Run `npm exec --offline tsx -- evaluation/phase2c.ts` for controls and fault probes. With cloud-disabled loopback Ollama and an installed local model, run `ATLAS_OLLAMA_LOCAL_ONLY=1 npm exec --offline tsx -- evaluation/phase2c.ts smollm2:135m`. The latter prints per-case JSON even when the model gate fails. On 20 newly authored synthetic windows, snapshot rules matched 12 labels and chronology matched 20 (8 paired wins, no losses); 41/41 fault probes passed. This pilot used authored, not independently adjudicated labels, and favors chronology by construction.
+
+On Ollama 0.13.5 CPU-only, the hybrid accepted 23/24 attempts; all 23 were grounded but only 8 were primary-relevant. One timeout restored chronology, giving 9/24 relevant deliveries on attempted rows. Attempt p95 was 1,507 ms; completed-generation p95 was 1,379 ms (23 samples, excluding the timeout). Warmup was separate (4,575 ms). The existing snapshot CLI accepted 0/12 at 2,003 ms p95; rules fallback accounted for all 12 relevant deliveries. Keep model selection offline: format validity and evidence grounding did not establish usefulness, and repeated attempts on eight distinct windows do not establish general latency or quality.
+
 ## ADR-007 — Keep the ranking experiment offline and preserve the scenario boundary
 
 The Node route regenerates a whitelisted demo scenario and delegates to the same sample assessment used by the offline evaluator. Only the evaluator loads the versioned corpus. A selector sees a copy of the latest evidence and an abort signal. Once the deadline fires, even a provider that resolves inside its abort listener receives the timeout fallback. The M2 rules own severity, the finding and the default investigation.
@@ -113,3 +121,9 @@ Use M2 for the competition demo. Process termination can leave dirty cache pages
 ## Frontend checkpoint — Share one replay cursor
 
 The Investigator presents cited observations before interpretation. Citations, timeline events, and the simulated signal topology share the existing chart cursor. Topology nodes show the selected fixture sample, not inferred service dependencies or live infrastructure. They neither request data nor perform actions. Server confirmation and the deterministic M2 baseline are unchanged.
+
+## Phase 2C — Keep learned telemetry detection offline
+
+Run `./node_modules/.bin/tsx evaluation/phase2c-ml/cli.ts` with the existing dependencies to reproduce the synthetic rules/LR/autoencoder comparison. Split by whole episode, fit on training only, select learned thresholds by validation frame F1, and reserve final episodes (including three final-only families) for scoring. Recovery frames are negative; an alert after an incident ends is not a detection. The rules arm calls the shipped detector unchanged, but sees only the current frame; the learned arms see the two preceding frames as well.
+
+Keep M2 unchanged. This is a single seeded, same-generator study, not independent field validation. The learned models improved final frame F1 but raised more false alarms than rules. The autoencoder in particular alerted on 210 of 336 recovery frames. Neither result supports replacing the runtime policy.
