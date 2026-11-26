@@ -1,0 +1,2409 @@
+{
+  "hash": "bd4976cc79293d1647469cbc3f3e0c8d36bd1b59650e5bf3bfab6df3f8c56cdc",
+  "frozen": {
+    "evaluation/temporal-selector.ts": "91f7cad47b7e646c9cee87515f2788869c86a2d436200d79d969c3586a7c3178",
+    "evaluation/temporal-holdout.ts": "6d9b74e84b9dc14a0a1238466017aa5309c048ac19b7d879360690894010bc6d",
+    "evaluation/temporal-benchmark.ts": "b873f12a1a7c42dc6ecbfcf3b5a9c570577cdff07a42cccb8a69f148f633b75e",
+    "src/engine.ts": "d6ef9c06fffb3c04a3a67a065c088566d056771072b0fd275cbbd3e1de83328e",
+    "server/hybrid-assessment.ts": "91e9c72e9a6286958cc4e4f619043f0e91a62c93dec4b0af776010409928ad34"
+  },
+  "startedAt": "2026-11-26T12:20:36.660Z",
+  "endedAt": "2026-11-26T12:22:06.484Z",
+  "model": "qwen2.5:0.5b",
+  "tags": {
+    "models": [
+      {
+        "name": "qwen2.5:0.5b",
+        "model": "qwen2.5:0.5b",
+        "modified_at": "2026-11-26T12:12:46.96121701Z",
+        "size": 397821319,
+        "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen2",
+          "families": [
+            "qwen2"
+          ],
+          "parameter_size": "494.03M",
+          "quantization_level": "Q4_K_M"
+        }
+      }
+    ]
+  },
+  "version": {
+    "version": "0.13.5"
+  },
+  "warmup": {
+    "model": "qwen2.5:0.5b",
+    "created_at": "2026-11-26T12:20:38.192698808Z",
+    "response": "",
+    "done": true,
+    "done_reason": "load"
+  },
+  "warmResidency": {
+    "models": [
+      {
+        "name": "qwen2.5:0.5b",
+        "model": "qwen2.5:0.5b",
+        "size": 398151168,
+        "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen2",
+          "families": [
+            "qwen2"
+          ],
+          "parameter_size": "494.03M",
+          "quantization_level": "Q4_K_M"
+        },
+        "expires_at": "2026-11-26T12:30:38.192782435Z",
+        "size_vram": 0,
+        "context_length": 512
+      }
+    ]
+  },
+  "deadlineMs": 5000,
+  "inferenceCapMs": 4900,
+  "incidentThresholds": {
+    "errors": 5,
+    "cpu": 85,
+    "latency": 450
+  },
+  "shippedPriority": [
+    "errors",
+    "cpu",
+    "latency"
+  ],
+  "coldIndices": [
+    0,
+    1,
+    2,
+    3,
+    32,
+    64
+  ],
+  "summary": {
+    "warm": {
+      "n": 65,
+      "p50Ms": 1041.6946769999995,
+      "p95Ms": 1308.9469310000059,
+      "maxMs": 2347.7009319999997,
+      "policies": {
+        "shipped": {
+          "correct": 38,
+          "abstained": 8,
+          "unavailable": 0
+        },
+        "chrono": {
+          "correct": 49,
+          "abstained": 22,
+          "unavailable": 0
+        },
+        "raw": {
+          "correct": 20,
+          "abstained": 65,
+          "unavailable": 0
+        },
+        "verified": {
+          "correct": 20,
+          "abstained": 65,
+          "unavailable": 0
+        },
+        "fallback": {
+          "correct": 20,
+          "abstained": 65,
+          "unavailable": 0
+        }
+      },
+      "status": {
+        "selected": 0,
+        "abstained": 65,
+        "invalid-output": 0,
+        "timeout": 0,
+        "provider-error": 0
+      }
+    },
+    "cold": {
+      "n": 6,
+      "p50Ms": 1944.18538000001,
+      "p95Ms": 2036.1958779999986,
+      "maxMs": 2036.1958779999986,
+      "policies": {
+        "shipped": {
+          "correct": 4,
+          "abstained": 1,
+          "unavailable": 0
+        },
+        "chrono": {
+          "correct": 4,
+          "abstained": 2,
+          "unavailable": 0
+        },
+        "raw": {
+          "correct": 2,
+          "abstained": 6,
+          "unavailable": 0
+        },
+        "verified": {
+          "correct": 2,
+          "abstained": 6,
+          "unavailable": 0
+        },
+        "fallback": {
+          "correct": 2,
+          "abstained": 6,
+          "unavailable": 0
+        }
+      },
+      "status": {
+        "selected": 0,
+        "abstained": 6,
+        "invalid-output": 0,
+        "timeout": 0,
+        "provider-error": 0
+      }
+    }
+  },
+  "rows": [
+    {
+      "phase": "warm",
+      "id": "queue-before-errors",
+      "expected": 0,
+      "shipped": 1,
+      "chrono": 0,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:20:40.545372945Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 2329271791,
+        "load_duration": 233161408,
+        "prompt_eval_count": 135,
+        "prompt_eval_duration": 1834659045,
+        "eval_count": 4,
+        "eval_duration": 132834128
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 2347.7009319999997
+    },
+    {
+      "phase": "warm",
+      "id": "rejects-break-plateau",
+      "expected": 1,
+      "shipped": 1,
+      "chrono": 0,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:20:42.666412369Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 2113793771,
+        "load_duration": 136810020,
+        "prompt_eval_count": 132,
+        "prompt_eval_duration": 1719214559,
+        "eval_count": 4,
+        "eval_duration": 129858253
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 2116.973055
+    },
+    {
+      "phase": "warm",
+      "id": "capacity-ratchet",
+      "expected": 2,
+      "shipped": 2,
+      "chrono": 2,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:20:44.489484074Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1818715215,
+        "load_duration": 149282252,
+        "prompt_eval_count": 148,
+        "prompt_eval_duration": 1439850294,
+        "eval_count": 4,
+        "eval_duration": 126068804
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1822.175816
+    },
+    {
+      "phase": "warm",
+      "id": "step-together",
+      "expected": null,
+      "shipped": 1,
+      "chrono": null,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:20:45.540608643Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1048541110,
+        "load_duration": 127244257,
+        "prompt_eval_count": 133,
+        "prompt_eval_duration": 813729617,
+        "eval_count": 4,
+        "eval_duration": 58504823
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1050.718304
+    },
+    {
+      "phase": "warm",
+      "id": "slow-after-rejects",
+      "expected": 0,
+      "shipped": 1,
+      "chrono": null,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:20:46.65810744Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1114750665,
+        "load_duration": 76110884,
+        "prompt_eval_count": 135,
+        "prompt_eval_duration": 878281112,
+        "eval_count": 4,
+        "eval_duration": 85551343
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1117.888148
+    },
+    {
+      "phase": "warm",
+      "id": "failures-after-load-shed",
+      "expected": 1,
+      "shipped": 1,
+      "chrono": 2,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:20:47.89992712Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1238555736,
+        "load_duration": 119679329,
+        "prompt_eval_count": 139,
+        "prompt_eval_duration": 1000770596,
+        "eval_count": 4,
+        "eval_duration": 59115731
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1240.8859620000003
+    },
+    {
+      "phase": "warm",
+      "id": "pinned-through-relapse",
+      "expected": 2,
+      "shipped": 2,
+      "chrono": 2,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:20:48.94197995Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1039932774,
+        "load_duration": 73474413,
+        "prompt_eval_count": 137,
+        "prompt_eval_duration": 851501488,
+        "eval_count": 4,
+        "eval_duration": 58157206
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1041.6946769999995
+    },
+    {
+      "phase": "warm",
+      "id": "isolated-joint-flare",
+      "expected": null,
+      "shipped": 1,
+      "chrono": null,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:20:49.889753071Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 945547023,
+        "load_duration": 71321276,
+        "prompt_eval_count": 126,
+        "prompt_eval_duration": 761469745,
+        "eval_count": 4,
+        "eval_duration": 56836200
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 947.5597669999988
+    },
+    {
+      "phase": "warm",
+      "id": "slow-waves",
+      "expected": 0,
+      "shipped": 0,
+      "chrono": 0,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:20:50.897724786Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1005810765,
+        "load_duration": 68934693,
+        "prompt_eval_count": 135,
+        "prompt_eval_duration": 813433722,
+        "eval_count": 4,
+        "eval_duration": 60308450
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1007.6977000000006
+    },
+    {
+      "phase": "warm",
+      "id": "error-double-crest",
+      "expected": 1,
+      "shipped": 1,
+      "chrono": 2,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:20:51.933720063Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1033823221,
+        "load_duration": 73764494,
+        "prompt_eval_count": 137,
+        "prompt_eval_duration": 837291571,
+        "eval_count": 4,
+        "eval_duration": 57187805
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1035.5094790000003
+    },
+    {
+      "phase": "warm",
+      "id": "saturation-leads-three",
+      "expected": 2,
+      "shipped": 1,
+      "chrono": 2,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:20:52.953129157Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1017545966,
+        "load_duration": 62824020,
+        "prompt_eval_count": 137,
+        "prompt_eval_duration": 833996931,
+        "eval_count": 4,
+        "eval_duration": 59129933
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1019.320439000001
+    },
+    {
+      "phase": "warm",
+      "id": "blind-step-three",
+      "expected": null,
+      "shipped": 1,
+      "chrono": null,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:20:53.844557746Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 889549877,
+        "load_duration": 69187955,
+        "prompt_eval_count": 119,
+        "prompt_eval_duration": 694862874,
+        "eval_count": 4,
+        "eval_duration": 57464806
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 891.0170139999973
+    },
+    {
+      "phase": "warm",
+      "id": "slow-across-cpu-gap",
+      "expected": 0,
+      "shipped": 0,
+      "chrono": 0,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:20:54.844086582Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 997862297,
+        "load_duration": 86694293,
+        "prompt_eval_count": 131,
+        "prompt_eval_duration": 790305491,
+        "eval_count": 4,
+        "eval_duration": 57592740
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 999.2699030000003
+    },
+    {
+      "phase": "warm",
+      "id": "errors-across-scrape-gap",
+      "expected": 1,
+      "shipped": 1,
+      "chrono": 1,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:20:55.858028366Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1012206441,
+        "load_duration": 79256519,
+        "prompt_eval_count": 132,
+        "prompt_eval_duration": 805606515,
+        "eval_count": 4,
+        "eval_duration": 60177561
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1013.7999980000022
+    },
+    {
+      "phase": "warm",
+      "id": "hot-across-gap",
+      "expected": 2,
+      "shipped": 1,
+      "chrono": 2,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:20:56.860628932Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1000943021,
+        "load_duration": 67525651,
+        "prompt_eval_count": 132,
+        "prompt_eval_duration": 805012183,
+        "eval_count": 4,
+        "eval_duration": 61009765
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1002.5128839999998
+    },
+    {
+      "phase": "warm",
+      "id": "staggered-visibility",
+      "expected": null,
+      "shipped": 1,
+      "chrono": 1,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:20:57.876466803Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1013851226,
+        "load_duration": 77256354,
+        "prompt_eval_count": 128,
+        "prompt_eval_duration": 798801430,
+        "eval_count": 4,
+        "eval_duration": 58548061
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1015.6222930000004
+    },
+    {
+      "phase": "warm",
+      "id": "slow-step-survives",
+      "expected": 0,
+      "shipped": 0,
+      "chrono": 0,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:20:58.92579853Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1047644989,
+        "load_duration": 72710347,
+        "prompt_eval_count": 134,
+        "prompt_eval_duration": 850767393,
+        "eval_count": 4,
+        "eval_duration": 58844770
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1049.1455849999984
+    },
+    {
+      "phase": "warm",
+      "id": "failure-overtakes-delay",
+      "expected": 1,
+      "shipped": 1,
+      "chrono": 0,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:20:59.988186197Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1060631602,
+        "load_duration": 65777658,
+        "prompt_eval_count": 137,
+        "prompt_eval_duration": 865566817,
+        "eval_count": 4,
+        "eval_duration": 61745570
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1062.426445000001
+    },
+    {
+      "phase": "warm",
+      "id": "hot-after-cache-warmup",
+      "expected": 2,
+      "shipped": 2,
+      "chrono": null,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:01.03926892Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1049063471,
+        "load_duration": 73388767,
+        "prompt_eval_count": 137,
+        "prompt_eval_duration": 851262104,
+        "eval_count": 4,
+        "eval_duration": 58507319
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1050.6586700000007
+    },
+    {
+      "phase": "warm",
+      "id": "paired-partial-recovery",
+      "expected": null,
+      "shipped": 1,
+      "chrono": null,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:02.065017359Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1023929979,
+        "load_duration": 75346985,
+        "prompt_eval_count": 135,
+        "prompt_eval_duration": 820680753,
+        "eval_count": 4,
+        "eval_duration": 59570249
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1025.5606130000015
+    },
+    {
+      "phase": "warm",
+      "id": "slow-despite-cooling-bins",
+      "expected": 0,
+      "shipped": 0,
+      "chrono": 0,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:03.202765641Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1135959368,
+        "load_duration": 82927216,
+        "prompt_eval_count": 144,
+        "prompt_eval_duration": 905067433,
+        "eval_count": 4,
+        "eval_duration": 58891150
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1137.536261000001
+    },
+    {
+      "phase": "warm",
+      "id": "rejects-between-load-pulses",
+      "expected": 1,
+      "shipped": 1,
+      "chrono": 1,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:04.244687147Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1040196959,
+        "load_duration": 73827329,
+        "prompt_eval_count": 136,
+        "prompt_eval_duration": 833409004,
+        "eval_count": 4,
+        "eval_duration": 64795196
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1041.7760649999982
+    },
+    {
+      "phase": "warm",
+      "id": "hot-between-error-pulses",
+      "expected": 2,
+      "shipped": 1,
+      "chrono": 2,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:05.263396135Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1016955788,
+        "load_duration": 66334281,
+        "prompt_eval_count": 135,
+        "prompt_eval_duration": 810130136,
+        "eval_count": 4,
+        "eval_duration": 59861201
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1019.024766999999
+    },
+    {
+      "phase": "warm",
+      "id": "crossing-noise",
+      "expected": null,
+      "shipped": 1,
+      "chrono": null,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:06.410735549Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1143997274,
+        "load_duration": 72014450,
+        "prompt_eval_count": 148,
+        "prompt_eval_duration": 924040739,
+        "eval_count": 4,
+        "eval_duration": 65164407
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1146.7245709999988
+    },
+    {
+      "phase": "warm",
+      "id": "short-window-timeout",
+      "expected": 0,
+      "shipped": 1,
+      "chrono": 0,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:07.248541093Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 836029790,
+        "load_duration": 69640758,
+        "prompt_eval_count": 115,
+        "prompt_eval_duration": 657922910,
+        "eval_count": 4,
+        "eval_duration": 60476805
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 837.5791710000012
+    },
+    {
+      "phase": "warm",
+      "id": "short-window-rejects",
+      "expected": 1,
+      "shipped": 1,
+      "chrono": 1,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:08.121559952Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 871335104,
+        "load_duration": 74930062,
+        "prompt_eval_count": 117,
+        "prompt_eval_duration": 689520319,
+        "eval_count": 4,
+        "eval_duration": 58870918
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 872.8214999999982
+    },
+    {
+      "phase": "warm",
+      "id": "short-window-hot-host",
+      "expected": 2,
+      "shipped": 2,
+      "chrono": 2,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:08.980242411Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 857043692,
+        "load_duration": 73821811,
+        "prompt_eval_count": 113,
+        "prompt_eval_duration": 669756593,
+        "eval_count": 4,
+        "eval_duration": 58781923
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 858.5831069999986
+    },
+    {
+      "phase": "warm",
+      "id": "short-window-joint-jump",
+      "expected": null,
+      "shipped": 2,
+      "chrono": null,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:09.828757443Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 846748852,
+        "load_duration": 68372173,
+        "prompt_eval_count": 115,
+        "prompt_eval_duration": 664926485,
+        "eval_count": 4,
+        "eval_duration": 58634428
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 848.3577629999963
+    },
+    {
+      "phase": "warm",
+      "id": "long-baseline-slowdown",
+      "expected": 0,
+      "shipped": 1,
+      "chrono": 0,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:11.137979031Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1307474667,
+        "load_duration": 69351839,
+        "prompt_eval_count": 168,
+        "prompt_eval_duration": 1122482000,
+        "eval_count": 4,
+        "eval_duration": 57649495
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1308.9469310000059
+    },
+    {
+      "phase": "warm",
+      "id": "long-running-partial-failure",
+      "expected": 1,
+      "shipped": 1,
+      "chrono": 1,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:12.3271696Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1187588418,
+        "load_duration": 67444696,
+        "prompt_eval_count": 158,
+        "prompt_eval_duration": 1000810251,
+        "eval_count": 4,
+        "eval_duration": 59513162
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1189.0900359999941
+    },
+    {
+      "phase": "warm",
+      "id": "long-compute-ramp",
+      "expected": 2,
+      "shipped": 1,
+      "chrono": 2,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:13.633714046Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1304738486,
+        "load_duration": 67287387,
+        "prompt_eval_count": 170,
+        "prompt_eval_duration": 1110069238,
+        "eval_count": 4,
+        "eval_duration": 61394728
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1306.2393929999962
+    },
+    {
+      "phase": "warm",
+      "id": "interleaved-symptom-waves",
+      "expected": null,
+      "shipped": 1,
+      "chrono": 1,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:14.908829208Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1273408633,
+        "load_duration": 68144657,
+        "prompt_eval_count": 168,
+        "prompt_eval_duration": 1079963581,
+        "eval_count": 4,
+        "eval_duration": 58554467
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1275.0155319999976
+    },
+    {
+      "phase": "warm",
+      "id": "busy-host-new-delay",
+      "expected": 0,
+      "shipped": 0,
+      "chrono": 2,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:16.034672428Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1123999392,
+        "load_duration": 71838251,
+        "prompt_eval_count": 148,
+        "prompt_eval_duration": 928086897,
+        "eval_count": 4,
+        "eval_duration": 59445519
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1125.5626039999988
+    },
+    {
+      "phase": "warm",
+      "id": "slow-baseline-new-errors",
+      "expected": 1,
+      "shipped": 1,
+      "chrono": null,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:17.186684252Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1150348872,
+        "load_duration": 72842646,
+        "prompt_eval_count": 150,
+        "prompt_eval_duration": 951812782,
+        "eval_count": 4,
+        "eval_duration": 58841070
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1151.8724929999953
+    },
+    {
+      "phase": "warm",
+      "id": "noisy-baseline-new-heat",
+      "expected": 2,
+      "shipped": 1,
+      "chrono": 1,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:18.330277231Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1141863435,
+        "load_duration": 69918204,
+        "prompt_eval_count": 148,
+        "prompt_eval_duration": 955403561,
+        "eval_count": 4,
+        "eval_duration": 59395480
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1143.4858569999997
+    },
+    {
+      "phase": "warm",
+      "id": "left-censored-pair",
+      "expected": null,
+      "shipped": 1,
+      "chrono": null,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:19.364066491Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1032072195,
+        "load_duration": 73066300,
+        "prompt_eval_count": 133,
+        "prompt_eval_duration": 836758780,
+        "eval_count": 4,
+        "eval_duration": 60430491
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1033.5558059999967
+    },
+    {
+      "phase": "warm",
+      "id": "rebound-after-mitigation",
+      "expected": 0,
+      "shipped": 1,
+      "chrono": null,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:20.512155941Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1146444686,
+        "load_duration": 70092078,
+        "prompt_eval_count": 149,
+        "prompt_eval_duration": 955047651,
+        "eval_count": 4,
+        "eval_duration": 58997848
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1148.0817379999935
+    },
+    {
+      "phase": "warm",
+      "id": "second-phase-failures",
+      "expected": 1,
+      "shipped": 1,
+      "chrono": null,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:21.685237945Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1171054578,
+        "load_duration": 70671457,
+        "prompt_eval_count": 152,
+        "prompt_eval_duration": 972781984,
+        "eval_count": 4,
+        "eval_duration": 58081918
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1172.7494789999982
+    },
+    {
+      "phase": "warm",
+      "id": "host-still-pinned",
+      "expected": 2,
+      "shipped": 1,
+      "chrono": 2,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:22.832836019Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1145969595,
+        "load_duration": 68446752,
+        "prompt_eval_count": 149,
+        "prompt_eval_duration": 943710643,
+        "eval_count": 4,
+        "eval_duration": 58206848
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1147.4223580000034
+    },
+    {
+      "phase": "warm",
+      "id": "lockstep-relapse",
+      "expected": null,
+      "shipped": 1,
+      "chrono": null,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:23.952549334Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1118079235,
+        "load_duration": 67076403,
+        "prompt_eval_count": 146,
+        "prompt_eval_duration": 918656908,
+        "eval_count": 4,
+        "eval_duration": 58885158
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1119.7407560000065
+    },
+    {
+      "phase": "warm",
+      "id": "timeout-series-resumes",
+      "expected": 0,
+      "shipped": 1,
+      "chrono": 1,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:24.999126022Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1044059971,
+        "load_duration": 82668245,
+        "prompt_eval_count": 134,
+        "prompt_eval_duration": 832680523,
+        "eval_count": 4,
+        "eval_duration": 57342777
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1046.3153420000017
+    },
+    {
+      "phase": "warm",
+      "id": "failure-ramp-hot-on-return",
+      "expected": 1,
+      "shipped": 1,
+      "chrono": 1,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:26.005224467Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1004206886,
+        "load_duration": 68451439,
+        "prompt_eval_count": 133,
+        "prompt_eval_duration": 808864402,
+        "eval_count": 4,
+        "eval_duration": 59914674
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1005.8299780000016
+    },
+    {
+      "phase": "warm",
+      "id": "capacity-with-sparse-latency",
+      "expected": 2,
+      "shipped": 2,
+      "chrono": 2,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:27.145319626Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1138376451,
+        "load_duration": 81092066,
+        "prompt_eval_count": 142,
+        "prompt_eval_duration": 886701840,
+        "eval_count": 4,
+        "eval_duration": 81984570
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1139.992713000007
+    },
+    {
+      "phase": "warm",
+      "id": "first-visible-hot-and-failing",
+      "expected": null,
+      "shipped": 1,
+      "chrono": null,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:28.004164911Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 856973485,
+        "load_duration": 103872890,
+        "prompt_eval_count": 109,
+        "prompt_eval_duration": 627837741,
+        "eval_count": 4,
+        "eval_duration": 57628366
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 858.5825870000044
+    },
+    {
+      "phase": "warm",
+      "id": "delay-outlasts-two-hot-bursts",
+      "expected": 0,
+      "shipped": 0,
+      "chrono": 0,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:29.111945951Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1106030674,
+        "load_duration": 70150164,
+        "prompt_eval_count": 146,
+        "prompt_eval_duration": 903412173,
+        "eval_count": 4,
+        "eval_duration": 58109517
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1107.5790440000055
+    },
+    {
+      "phase": "warm",
+      "id": "failures-persist-after-latency-spike",
+      "expected": 1,
+      "shipped": 1,
+      "chrono": 0,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:30.264726717Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1151075008,
+        "load_duration": 81184747,
+        "prompt_eval_count": 151,
+        "prompt_eval_duration": 936922617,
+        "eval_count": 4,
+        "eval_duration": 61729147
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1152.7057629999981
+    },
+    {
+      "phase": "warm",
+      "id": "hot-bursts-merge",
+      "expected": 2,
+      "shipped": 1,
+      "chrono": 2,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:31.483059942Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1216585473,
+        "load_duration": 70148532,
+        "prompt_eval_count": 159,
+        "prompt_eval_duration": 1018914789,
+        "eval_count": 4,
+        "eval_duration": 60055810
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1218.1651090000014
+    },
+    {
+      "phase": "warm",
+      "id": "old-heat-new-failure-conflict",
+      "expected": null,
+      "shipped": 1,
+      "chrono": 2,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:32.54354301Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1058744330,
+        "load_duration": 69837260,
+        "prompt_eval_count": 138,
+        "prompt_eval_duration": 855078079,
+        "eval_count": 4,
+        "eval_duration": 57902862
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1060.2341300000044
+    },
+    {
+      "phase": "warm",
+      "id": "quiet-traffic-variation",
+      "expected": null,
+      "shipped": null,
+      "chrono": null,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:33.577390328Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1032286881,
+        "load_duration": 68394530,
+        "prompt_eval_count": 137,
+        "prompt_eval_duration": 829088197,
+        "eval_count": 4,
+        "eval_duration": 59169090
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1033.723211000004
+    },
+    {
+      "phase": "warm",
+      "id": "at-the-limits",
+      "expected": null,
+      "shipped": 1,
+      "chrono": null,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:34.572983691Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 993912082,
+        "load_duration": 69292150,
+        "prompt_eval_count": 133,
+        "prompt_eval_duration": 792504769,
+        "eval_count": 4,
+        "eval_duration": 56860878
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 995.3744899999947
+    },
+    {
+      "phase": "warm",
+      "id": "isolated-old-delay",
+      "expected": null,
+      "shipped": null,
+      "chrono": null,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:35.499223691Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 924656808,
+        "load_duration": 68199461,
+        "prompt_eval_count": 124,
+        "prompt_eval_duration": 731392290,
+        "eval_count": 4,
+        "eval_duration": 58137615
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 926.0996769999983
+    },
+    {
+      "phase": "warm",
+      "id": "confirmed-full-recovery",
+      "expected": null,
+      "shipped": null,
+      "chrono": null,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:36.518054017Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1017327437,
+        "load_duration": 67458558,
+        "prompt_eval_count": 134,
+        "prompt_eval_duration": 806371276,
+        "eval_count": 4,
+        "eval_duration": 60009255
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1018.8892659999983
+    },
+    {
+      "phase": "warm",
+      "id": "total-collector-outage",
+      "expected": null,
+      "shipped": null,
+      "chrono": null,
+      "status": "abstained",
+      "text": "0\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:37.194920961Z",
+        "response": "0\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 675121696,
+        "load_duration": 67198201,
+        "prompt_eval_count": 91,
+        "prompt_eval_duration": 472080024,
+        "eval_count": 4,
+        "eval_duration": 57594061
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 676.5640459999995
+    },
+    {
+      "phase": "warm",
+      "id": "collector-lost-during-incident",
+      "expected": null,
+      "shipped": null,
+      "chrono": null,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:38.122218065Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 925639619,
+        "load_duration": 68344783,
+        "prompt_eval_count": 122,
+        "prompt_eval_duration": 720153768,
+        "eval_count": 4,
+        "eval_duration": 58097134
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 927.161288000003
+    },
+    {
+      "phase": "warm",
+      "id": "only-latency-degrades",
+      "expected": 0,
+      "shipped": 0,
+      "chrono": 0,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:39.156284278Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1032462079,
+        "load_duration": 67491758,
+        "prompt_eval_count": 137,
+        "prompt_eval_duration": 830137605,
+        "eval_count": 4,
+        "eval_duration": 57733113
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1034.027163000006
+    },
+    {
+      "phase": "warm",
+      "id": "only-errors-visible-and-high",
+      "expected": 1,
+      "shipped": null,
+      "chrono": 1,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:40.160858215Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1002773195,
+        "load_duration": 65217077,
+        "prompt_eval_count": 133,
+        "prompt_eval_duration": 799249151,
+        "eval_count": 4,
+        "eval_duration": 59233970
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1004.4019059999991
+    },
+    {
+      "phase": "warm",
+      "id": "isolated-persistent-compute",
+      "expected": 2,
+      "shipped": 2,
+      "chrono": 2,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:41.172194767Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1009487586,
+        "load_duration": 74345325,
+        "prompt_eval_count": 134,
+        "prompt_eval_duration": 799010238,
+        "eval_count": 4,
+        "eval_duration": 58396116
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1011.072712000001
+    },
+    {
+      "phase": "warm",
+      "id": "slow-after-cpu-clears",
+      "expected": 0,
+      "shipped": 0,
+      "chrono": 0,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:42.195658388Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1021764062,
+        "load_duration": 63509672,
+        "prompt_eval_count": 135,
+        "prompt_eval_duration": 816491408,
+        "eval_count": 4,
+        "eval_duration": 61178075
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1023.340062999996
+    },
+    {
+      "phase": "warm",
+      "id": "errors-alone-after-recovery",
+      "expected": 1,
+      "shipped": 1,
+      "chrono": 1,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:43.236850003Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1039469453,
+        "load_duration": 71061619,
+        "prompt_eval_count": 138,
+        "prompt_eval_duration": 849001078,
+        "eval_count": 4,
+        "eval_duration": 57491322
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1040.9838400000008
+    },
+    {
+      "phase": "warm",
+      "id": "residual-compute-pressure",
+      "expected": 2,
+      "shipped": 2,
+      "chrono": 2,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:44.276004307Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1037510250,
+        "load_duration": 67602551,
+        "prompt_eval_count": 137,
+        "prompt_eval_duration": 853399662,
+        "eval_count": 4,
+        "eval_duration": 60541018
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1039.0072720000026
+    },
+    {
+      "phase": "warm",
+      "id": "partial-quiet-visibility",
+      "expected": null,
+      "shipped": null,
+      "chrono": null,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:45.118857499Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 841219974,
+        "load_duration": 69747846,
+        "prompt_eval_count": 114,
+        "prompt_eval_duration": 666458679,
+        "eval_count": 4,
+        "eval_duration": 59021262
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 842.7165839999943
+    },
+    {
+      "phase": "warm",
+      "id": "solo-delay-relapse",
+      "expected": 0,
+      "shipped": 0,
+      "chrono": 0,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:46.233172472Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1112748045,
+        "load_duration": 69038760,
+        "prompt_eval_count": 148,
+        "prompt_eval_duration": 917394911,
+        "eval_count": 4,
+        "eval_duration": 59831471
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1114.222112000003
+    },
+    {
+      "phase": "warm",
+      "id": "solo-error-relapse",
+      "expected": 1,
+      "shipped": 1,
+      "chrono": 1,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:47.346176256Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1111367842,
+        "load_duration": 68358589,
+        "prompt_eval_count": 150,
+        "prompt_eval_duration": 936729484,
+        "eval_count": 4,
+        "eval_duration": 59145080
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1112.8588229999878
+    },
+    {
+      "phase": "warm",
+      "id": "solo-heat-relapse",
+      "expected": 2,
+      "shipped": 2,
+      "chrono": 2,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:48.450109237Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1102186302,
+        "load_duration": 67996990,
+        "prompt_eval_count": 148,
+        "prompt_eval_duration": 922394445,
+        "eval_count": 4,
+        "eval_duration": 59412957
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1103.7456279999897
+    },
+    {
+      "phase": "warm",
+      "id": "alternating-before-blind-cutoff",
+      "expected": null,
+      "shipped": null,
+      "chrono": null,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:49.334831744Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 883105674,
+        "load_duration": 69682116,
+        "prompt_eval_count": 118,
+        "prompt_eval_duration": 694384944,
+        "eval_count": 4,
+        "eval_duration": 58584731
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 884.5520689999976
+    },
+    {
+      "phase": "cold",
+      "id": "queue-before-errors",
+      "expected": 0,
+      "shipped": 1,
+      "chrono": 0,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:51.385069686Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1942852057,
+        "load_duration": 770259480,
+        "prompt_eval_count": 135,
+        "prompt_eval_duration": 1038863669,
+        "eval_count": 4,
+        "eval_duration": 57662690
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1944.18538000001,
+      "residencyBefore": {
+        "models": []
+      }
+    },
+    {
+      "phase": "cold",
+      "id": "rejects-break-plateau",
+      "expected": 1,
+      "shipped": 1,
+      "chrono": 0,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:53.372094087Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1880418530,
+        "load_duration": 742869207,
+        "prompt_eval_count": 132,
+        "prompt_eval_duration": 1003849518,
+        "eval_count": 4,
+        "eval_duration": 58394441
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1881.8965529999987,
+      "residencyBefore": {
+        "models": []
+      }
+    },
+    {
+      "phase": "cold",
+      "id": "capacity-ratchet",
+      "expected": 2,
+      "shipped": 2,
+      "chrono": 2,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:55.512081648Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 2034795384,
+        "load_duration": 742522119,
+        "prompt_eval_count": 148,
+        "prompt_eval_duration": 1138812069,
+        "eval_count": 4,
+        "eval_duration": 59662645
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 2036.1958779999986,
+      "residencyBefore": {
+        "models": []
+      }
+    },
+    {
+      "phase": "cold",
+      "id": "step-together",
+      "expected": null,
+      "shipped": 1,
+      "chrono": null,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:57.578437764Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1958922388,
+        "load_duration": 778555004,
+        "prompt_eval_count": 133,
+        "prompt_eval_duration": 1038856697,
+        "eval_count": 4,
+        "eval_duration": 58677055
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1960.3187469999975,
+      "residencyBefore": {
+        "models": []
+      }
+    },
+    {
+      "phase": "cold",
+      "id": "busy-host-new-delay",
+      "expected": 0,
+      "shipped": 0,
+      "chrono": 2,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:21:59.69331568Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 2008891932,
+        "load_duration": 763461929,
+        "prompt_eval_count": 148,
+        "prompt_eval_duration": 1117370942,
+        "eval_count": 4,
+        "eval_duration": 57433497
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 2010.1902319999936,
+      "residencyBefore": {
+        "models": []
+      }
+    },
+    {
+      "phase": "cold",
+      "id": "alternating-before-blind-cutoff",
+      "expected": null,
+      "shipped": null,
+      "chrono": null,
+      "status": "abstained",
+      "text": "0\n\n  ",
+      "envelope": {
+        "model": "qwen2.5:0.5b",
+        "created_at": "2026-11-26T12:22:01.580637325Z",
+        "response": "0\n\n  ",
+        "done": true,
+        "done_reason": "length",
+        "total_duration": 1781841017,
+        "load_duration": 738529406,
+        "prompt_eval_count": 118,
+        "prompt_eval_duration": 913372670,
+        "eval_count": 4,
+        "eval_duration": 57303221
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 1783.094379000002,
+      "residencyBefore": {
+        "models": []
+      }
+    }
+  ],
+  "faults": [
+    {
+      "name": "malformed-envelope",
+      "expectedStatus": "invalid-output",
+      "expectedFallback": 0,
+      "passed": true,
+      "status": "invalid-output",
+      "text": null,
+      "envelope": null,
+      "raw": null,
+      "verified": null,
+      "fallback": 0,
+      "ms": 0.6171569999860367
+    },
+    {
+      "name": "unsupported-citation",
+      "expectedStatus": "invalid-output",
+      "expectedFallback": 0,
+      "passed": true,
+      "status": "invalid-output",
+      "text": "2",
+      "envelope": {
+        "done": true,
+        "response": "2"
+      },
+      "raw": 2,
+      "verified": null,
+      "fallback": 0,
+      "ms": 0.16495999999460764
+    },
+    {
+      "name": "explicit-abstention",
+      "expectedStatus": "abstained",
+      "expectedFallback": null,
+      "passed": true,
+      "status": "abstained",
+      "text": "0",
+      "envelope": {
+        "done": true,
+        "response": "0"
+      },
+      "raw": 0,
+      "verified": {
+        "lane": null,
+        "check": null,
+        "citations": []
+      },
+      "fallback": null,
+      "ms": 0.05905999999959022
+    },
+    {
+      "name": "oversized-body",
+      "expectedStatus": "invalid-output",
+      "expectedFallback": 0,
+      "passed": true,
+      "status": "invalid-output",
+      "text": null,
+      "envelope": null,
+      "raw": null,
+      "verified": null,
+      "fallback": 0,
+      "ms": 0.1386800000036601
+    },
+    {
+      "name": "http-error",
+      "expectedStatus": "provider-error",
+      "expectedFallback": 0,
+      "passed": true,
+      "status": "provider-error",
+      "text": null,
+      "envelope": null,
+      "raw": null,
+      "verified": null,
+      "fallback": 0,
+      "ms": 0.04121199999644887
+    },
+    {
+      "name": "stall",
+      "expectedStatus": "timeout",
+      "expectedFallback": 0,
+      "passed": true,
+      "status": "timeout",
+      "text": null,
+      "envelope": null,
+      "raw": null,
+      "verified": null,
+      "fallback": 0,
+      "ms": 4901.570428999999
+    }
+  ]
+}
