@@ -28,6 +28,8 @@ The production proposal is a same-origin Node endpoint behind authentication, wi
 
 Vite dev and Node preview can opt into a loopback Ollama adapter. The operator must disable Ollama cloud features and select an installed local model. The adapter allows one in-flight request per instance, caps response bytes and generated tokens, and forwards the existing two-second abort signal. It cannot submit actions or replace the rule diagnosis; it can select only a validated next check. Rules remain the default and the fallback. No hosted provider, credentials, or public deployment were added.
 
+The Phase 1 recovery keeps the two-second inference default but allows an explicit 250–15,000 ms local rehearsal budget. The local adapter bounds warm-up and uses schema-constrained generation; the existing validator and fallback still control delivered results. The browser allows 17 seconds for the maximum configured budget. The offline research comparators are unchanged.
+
 ## ADR-005 — Link the replay cursor to canonical evidence
 
 The client derives timeline events from the selected scenario's samples, using the same inclusive thresholds and severity precedence as the diagnostic engine. Historical replay points are observations. The M2 diagnosis continues to cite its latest snapshot. The selected chart point can change without changing that diagnosis.

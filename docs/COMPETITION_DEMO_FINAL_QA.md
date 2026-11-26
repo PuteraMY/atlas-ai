@@ -60,6 +60,29 @@ Serve the built client and a dedicated same-origin Node diagnosis endpoint behin
 | Comparison | `npm run evaluate:provider` measured 4/4 rules vs 3/4 injected-policy relevance and 32/32 exact fallbacks in this run. This is offline test evidence, not live AI evidence. Manual comparison and any operator time savings remain unmeasured. |
 | Accessibility and UI | Chromium tests exercise 1440px and 320px, EN/BM, keyboard, reduced motion, topology, replay and retry. The suite writes `desktop-en.png` and `mobile-bm.png` under `test-results/`. |
 
+## Phase 1 recovery and verification
+
+The optional local adapter now supports `ATLAS_OLLAMA_DEADLINE_MS` (250–15,000 ms, default 2,000 ms), bounded warm-up and schema-constrained output. The browser permits 17 seconds. PR #56 historically reported 6/12 accepted with Qwen 2.5 1.5B and 3/12 with 3B at the 15-second budget. Delivered relevance was 9/12 and 12/12 respectively versus 12/12 for rules in both runs. Neither accepted any healthy or error-surge response. These measurements were not reproduced in the recovery runner; rules remain the recording default.
+
+Recovery QA passed typecheck, lint, build, 326 unit tests and 17 Chromium tests. Captures are generated under `test-results/`: `desktop-en.png` (1440px), `mobile-390-en.png`, `mobile-390-drawer.png`, and `mobile-bm.png` (320px). Capture and overflow assertions are not visual sign-off. On mobile, open the scenario menu before selecting a replay. The Node preview, not static hosting, is needed for the server-check segment.
+
+The offline holdout returned 20/32 relevant decisions for each of rules and two scripted selectors, with 65/65 fault probes passing. An isolated CPU linear autoencoder detected 1,000/1,000 injected incidents versus 506/1,000 for the threshold predicate, but adding it would increase false alarms from 8/500 to 13/500 across healthy and benign-shift episodes. The splits used separate seeds from the same synthetic generator, not independent real telemetry. No learned detector was integrated.
+
+## Phase 2B benchmark rerun
+
+Run `npx --no-install tsx evaluation/detector-robustness.ts` and `npx --no-install tsx evaluation/early-warning.ts`. Both are offline and synthetic. Neither changes the dashboard detector.
+
+| Detector on 1,600 final windows | Precision | Recall | Specificity | False alarms | Balanced accuracy |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Logistic regression | 95.09% | 96.75% | 85.00% | 60/400 (15.00%) | 90.88% |
+| Existing threshold rules | 94.28% | 37.08% | 93.25% | 27/400 (6.75%) | 65.17% |
+
+Logistic regression trained on 1,280 windows, chose its 0.45 threshold on 640 separate validation windows, and then scored the final windows without tuning. Final-only conditions included benign transients and recovery; 49 of its 60 false alarms came from the transient condition. Precision reflects the synthetic 75% incident mix. These are not autoencoder results; the historical autoencoder experiment has no runnable implementation in this checkpoint, so improvement from its reported 2.6% false alarm rate is unverified.
+
+The CPU early-warning benchmark compares last-value persistence with an eight-sample linear extrapolation over a six-sample horizon. Persistence issued no pre-crossing warnings. Linear trend warned on 24/24 gradual crossings, with mean lead of 5 samples and 7/1,108 false alarms. For rise then recovery, it warned on 2/2 crossings, with mean lead of 4 samples and 125/2,455 false alarms. It missed all 24 abrupt crossings and made no stable-run false alarms. Lead is conditional on successful warnings; sample spacing is not specified in wall-clock units.
+
+The M3D rerun stayed at 20/32 primary matches and 32/32 grounding in each arm. The separate four-scenario provider control restored the exact rules baseline on 32/32 fault probes; its injected selector was relevant on 2/3 accepted cases. No local Ollama executable or loopback endpoint was available on this runner, so no new local inference latency or accepted-selection metrics were measured. The hybrid relevance and autoencoder targets remain open.
+
 ## Final release gates
 
 - [x] Frontend integration merged into `main` through PR #46
