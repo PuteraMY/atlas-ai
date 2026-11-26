@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test';
+// The existing client aborts an unanswered diagnosis request after five seconds.
+const diagnosisRequestDeadlineMs = 5_000;
 
 test('rejects a mismatched server reply and preserves the cited observation through retry', async ({ page }) => {
   await page.goto('/');
@@ -78,6 +80,34 @@ test('pausing replay freezes the cursor until playback resumes', async ({ page }
   await expect.poll(async () => Number(await progress.getAttribute('value'))).toBeGreaterThan(Number(pausedAt));
 });
 
+test('replay stops on the final tick and restarts from the first observation', async ({ page }) => {
+  await page.clock.install();
+  await page.goto('/');
+  const cursor = page.getByRole('slider');
+  await cursor.press('ArrowLeft');
+  await expect(cursor).toHaveValue('10');
+  const play = page.getByRole('button', { name: 'Play replay' });
+  await play.click();
+  await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible();
+  await page.clock.runFor(900);
+  await expect(cursor).toHaveValue('11');
+  await expect(play).toBeVisible({ timeout: 500 });
+  await play.click();
+  await expect(cursor).toHaveValue('0');
+});
+
+test('reset restores the latest healthy observation and keeps keyboard focus', async ({ page }) => {
+  await page.goto('/');
+  const play = page.getByRole('button', { name: 'Play replay' });
+  await play.click();
+  await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible();
+  const reset = page.getByRole('button', { name: 'Reset scenario' });
+  await reset.press('Enter');
+  await expect(play).toBeVisible();
+  await expect(page.getByRole('slider')).toHaveValue('11');
+  await expect(reset).toBeFocused();
+});
+
 test('offers retry after a validated provider fallback', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Error surge', exact: true }).click();
@@ -101,17 +131,34 @@ test('captures the desktop rehearsal', async ({ page }, info) => {
   await page.screenshot({ path: info.outputPath('desktop-en.png'), fullPage: true, animations: 'disabled' });
 });
 
+test.describe('390px mobile rehearsal', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  test('captures the error surge and verifies evidence alignment', async ({ page }, info) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Open scenario menu' }).tap();
+    await page.screenshot({ path: info.outputPath('mobile-390-drawer.png'), animations: 'disabled' });
+    await page.getByRole('button', { name: 'Error surge', exact: true }).tap();
+    await page.getByRole('button', { name: /synthetic:errors:09:55/ }).tap();
+    await expect(page.getByRole('slider')).toHaveAttribute('aria-valuetext', '09:55 · 11.8% · Threshold 5%');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.screenshot({ path: info.outputPath('mobile-390-en.png'), fullPage: true, animations: 'disabled' });
+  });
+});
+
 test.describe('narrow mobile rehearsal', () => {
   test.use({ viewport: { width: 320, height: 740 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
   test('keeps keyboard evidence usable offline and translates an in-flight deadline', async ({ page, context }, info) => {
+    await page.clock.install();
     await page.goto('/');
+    await page.getByRole('button', { name: 'Open scenario menu' }).tap();
     await page.getByRole('button', { name: 'CPU saturation', exact: true }).tap();
     await page.route('**/api/diagnose', () => {}, { times: 1 });
     await page.getByRole('button', { name: 'Check on server' }).tap();
     await expect(page.getByRole('status')).toContainText('Checking evidence');
     await page.getByRole('button', { name: 'Switch language to Bahasa Melayu' }).tap();
     await expect(page.getByRole('status')).toContainText('Menyemak bukti');
-    await expect(page.getByRole('status')).toContainText('Masa semakan pelayan tamat', { timeout: 8500 });
+    await page.clock.fastForward(diagnosisRequestDeadlineMs);
+    await expect(page.getByRole('status')).toContainText('Masa semakan pelayan tamat');
     await context.setOffline(true);
     await page.getByRole('button', { name: 'Cuba semula' }).tap();
     await expect(page.getByRole('status')).toContainText('Semakan pelayan gagal');

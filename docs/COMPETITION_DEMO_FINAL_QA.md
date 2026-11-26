@@ -60,6 +60,34 @@ Serve the built client and a dedicated same-origin Node diagnosis endpoint behin
 | Comparison | `npm run evaluate:provider` measured 4/4 rules vs 3/4 injected-policy relevance and 32/32 exact fallbacks in this run. This is offline test evidence, not live AI evidence. Manual comparison and any operator time savings remain unmeasured. |
 | Accessibility and UI | Chromium tests exercise 1440px and 320px, EN/BM, keyboard, reduced motion, topology, replay and retry. The suite writes `desktop-en.png` and `mobile-bm.png` under `test-results/`. |
 
+## Phase 2C qualification — 2026-11-26
+
+Reconciled checkpoint `aa7161b` against `main` (`2290a34`) and the open draft PRs. Recovered the Liquid Glass sidebar, accessible mobile drawer, replay end/reset fixes and benchmark sources. Did not import draft runtime changes (warmup, schema output, extended deadlines) or change the M2/M3 algorithms. Keep the rules-only recording script. On narrow screens open the scenario menu before selecting a replay.
+
+Typecheck, lint, production build, **326 unit tests** and **17 Chromium tests** passed. Chromium covered replay, evidence and topology alignment, EN/BM, keyboard focus, reduced motion, and offline/deadline recovery with retry on the loopback Node preview. Captures under `test-results/`: `desktop-en.png` (1440px), `mobile-bm.png` (320px), `mobile-390-en.png`, and `mobile-390-drawer.png`. Browser assertions checked page overflow; the PNGs could not be visually inspected in this session. Design sign-off is pending.
+
+### Investigation selection
+
+The frozen M3D rerun reproduced **20/32 primary matches and 32/32 grounding** per arm, and **65/65 fault recoveries**. Snapshot-only selectors cannot distinguish the six matched pairs with identical terminal evidence but opposite temporal priorities. The current contract also cannot explicitly abstain on the ambiguous cases.
+
+On 20 fresh synthetic windows, offline chronology matched **20/20** vs **12/20** for snapshot rules, grounded **20/20**, and passed **41/41** fault and no-call probes. The authored rubric favors chronology and was not independently adjudicated. In a real CPU-only Ollama 0.13.5 run with `smollm2:135m`, the offline hybrid accepted **23/24** attempts and grounded **23/23** accepted outputs, but only **8/23** accepted outputs were relevant. One timeout restored chronology, yielding **9/24** relevant deliveries. Attempt p95 was **1.507 s**, separate warmup **4.575 s**. The existing snapshot CLI accepted **0/12** at **2.003 s** p95. The model met the pilot latency target, not the 95% relevance gate; 24 attempts repeated eight distinct windows. See [reproduction commands and protocol limits](DECISIONS.md#phase-2c--do-not-enable-hybrid-investigation-selection).
+
+### Detector and early warning
+
+Run `npx --no-install tsx evaluation/detector-robustness.ts` to reproduce the recovered Phase 2B logistic regression result: **90.88%** balanced accuracy, **96.75%** recall and **15.00%** false alarms vs **6.75%** for rules. Transients accounted for 49 of the model's 60 false alarms. These are window-level rates and not directly comparable to the new frame-level rates below.
+
+Run `npx --no-install tsx evaluation/phase2c-ml/cli.ts` for the CPU rules/LR/deep autoencoder comparison. This is a new runnable implementation, not an exact reproduction of the historical linear autoencoder: its reported 13/500 false alarms vs 8/500 for rules lack a runnable historical implementation in the recovered checkpoint. The new study fits on 288 episodes, chooses thresholds on 96 validation episodes, and scores 144 final episodes with benign transients, recovery, mixed incidents and three final-only families. No threshold is chosen using final labels.
+
+| Final holdout | Frame recall | Frame false alarms | Incidents detected | Recovery false alarms |
+| --- | ---: | ---: | ---: | ---: |
+| Shipped rules | 38.44% | 3/2,855 (0.11%) | 62/112 | 2/336 |
+| Logistic regression | 77.54% | 36/2,855 (1.26%) | 102/112 | 15/336 |
+| Deep autoencoder | 75.87% | 217/2,855 (7.60%) | 94/112 | 210/336 |
+
+The autoencoder missed the 1.6% target. Logistic regression improved recall over rules in this study but added false alarms, particularly around transients and recovery. The learned arms see two prior frames while rules see only the current frame. This single seeded synthetic study does not establish generalization or a fair model-only gain. Both remain offline.
+
+Run `npx --no-install tsx evaluation/early-warning.ts` for the preserved CPU benchmark. Persistence produced no pre-crossing warnings; linear trend warned on 24/24 gradual crossings (mean lead 5 samples, 7/1,108 false alarms) and 2/2 rise-then-recovery crossings (mean lead 4 samples, 125/2,455 false alarms). It missed all 24 abrupt crossings and had no stable-run false alarms. Lead is conditional on successful warnings and samples have no wall-clock duration.
+
 ## Final release gates
 
 - [x] Frontend integration merged into `main` through PR #46
