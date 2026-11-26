@@ -60,6 +60,24 @@ Serve the built client and a dedicated same-origin Node diagnosis endpoint behin
 | Comparison | `npm run evaluate:provider` measured 4/4 rules vs 3/4 injected-policy relevance and 32/32 exact fallbacks in this run. This is offline test evidence, not live AI evidence. Manual comparison and any operator time savings remain unmeasured. |
 | Accessibility and UI | Chromium tests exercise 1440px and 320px, EN/BM, keyboard, reduced motion, topology, replay and retry. The suite writes `desktop-en.png` and `mobile-bm.png` under `test-results/`. |
 
+## Phase 4 checkpoint recovery and qualification
+
+Recovered the Phase 3B frontend from `4b5af8d` and nine independent evaluation files from `0924772` onto `2290a34`. The overlapping draft PRs were not merged; their proposed provider warmup and longer deadlines are not in this candidate. Shipped M2/M3 algorithms and server behavior are unchanged. Keep the rules-only recording script; open the scenario drawer to select a replay on narrow screens.
+
+Fresh checks on the recovered tree: typecheck, lint, production build, 330 unit tests, 21 Chromium tests, all `evaluate:*` scripts, and `npm audit` (zero reported vulnerabilities). Chromium verified desktop and narrow layouts, BM/EN, keyboard and reduced motion, replay and citation alignment, and preview verification with offline/deadline recovery and retry. New run captures are `desktop-en.png`, `mobile-bm.png`, `mobile-390-en.png`, and `mobile-390-drawer.png` under `test-results/`. Automated checks are not design sign-off.
+
+| Component | Evidence and qualification |
+| --- | --- |
+| Architecture and production integration | Rules-first assessment of synthetic telemetry; optional local-only selector remains off by default. Experimental models stay offline. Loopback Vite preview is not a hardened production server. Authentication, rate limits, health checks, and public deployment have not been qualified. |
+| Hybrid and evidence grounding | `npx --no-install tsx evaluation/phase2c.ts`: chronology 20/20 relevant and grounded vs 12/20 relevant for snapshot rules on synthetic, chronology-oriented fixtures; 41/41 fault and no-call probes. Historical `smollm2:135m` pilot accepted 23/24 attempts, grounded 23/23, but only 8/23 accepted choices were relevant (9/24 deliveries including fallback). Historical attempt p95 was 1.507 s, excluding 4.575 s warmup. Local Ollama was unavailable for a fresh run. No model meets the relevance qualification gate on current evidence. |
+| Machine learning | `npx --no-install tsx evaluation/phase2c-ml/cli.ts`: final frame recall 77.54%, false alarms 36/2,855 (1.26%), 102/112 incidents detected. Unseen-family recall was 36%. Rules: 38.44% recall and 3/2,855 false alarms (0.11%). This reproduces the baseline, not an optimization. The learned detector sees two prior frames, so this is not a matched-input model-only gain. |
+| Deep learning | Same run: CPU autoencoder recall 75.87%, false alarms 217/2,855 (7.60%), including 210/336 recovery frames; 94/112 incidents detected. Missed the 1.6% gate. The recovered experiment fits on 288 episodes, calibrates on 96, and scores 144 final episodes; it is not the historical linear autoencoder (reported 13/500 false alarms vs 8/500 for rules; implementation not recovered). |
+| Predictive AI | `npx --no-install tsx evaluation/early-warning.ts`: linear trend warned on all 24 gradual crossings, five samples mean lead; 94.21% precision, 79.17% recall per window, and 7/1,108 false alarms. It missed all 24 abrupt crossings. Rise-then-recovery produced 125/2,455 false alarms and 6.02% precision. Persistence gave no pre-crossing warnings. No new predictor qualified. |
+| Explainability and safety | Browser QA verified citation-to-observation navigation; explanatory uncertainty and approval requirements remain visible. There is no infrastructure execution path. Offline fault checks and the dependency audit do not establish production security. |
+| Performance | Built JS/CSS gzip sizes were 58.68/5.54 kB. No fresh inference, production load, or real-device timing measurements. |
+
+`npx --no-install tsx evaluation/detector-robustness.ts` also reproduced the older window-level logistic regression result: 96.75% recall, 15% false alarms vs 6.75% for rules. This is not comparable to the frame-level rates. No final holdout was used for tuning in this recovery.
+
 ## Final release gates
 
 - [x] Frontend integration merged into `main` through PR #46
@@ -78,3 +96,18 @@ Use Node 22+. Run `npm ci`, `npm run typecheck`, `npm run lint`, `npm test`, `np
 ## Submission description (draft; verify competition rules)
 
 **ATLAS AI** is an evidence-first cloud incident investigation prototype. It replays synthetic infrastructure signals, connects diagnosis citations to the exact observation, presents an explicitly simulated signal topology, and supports English and Bahasa Melayu. The local diagnostic baseline uses deterministic rules and communicates uncertainty and human approval requirements. Separate offline research evaluates AI-assisted investigation selection and fault-tolerant evidence policies. The competition demo does not use live cloud telemetry or claim autonomous remediation.
+
+## Integrated cloud hero — local Chromium spot check (2026-11-26)
+
+Viewport captures of the default healthy scenario, JPEG quality 88, DPR 1:
+
+| Capture | Dimensions | Size |
+| --- | ---: | ---: |
+| [Desktop EN](visual-qa/hero-desktop-en.jpg) | 1440 × 1000 | 143,519 bytes |
+| [Mobile BM](visual-qa/hero-mobile-bm.jpg) | 320 × 800 | 39,640 bytes |
+
+Rendered DOM confirmed “Healthy baseline” in EN and “Keadaan normal” after switching to BM; document scroll width matched viewport width in both captures. Both files were passed to the image reader, but the session could not view image input. Clipping, artwork placement, and fidelity to the reference still need human visual review.
+
+Contrast spot check: computed hero text colors against the brightest base-gradient stop (`#172342`) give 13.92:1 for the heading, 11.02:1 for the accent label, and 7.98:1 for observation metadata; the healthy badge gives 10.57:1 against its solid fill. All exceed the WCAG AA 4.5:1 threshold for normal text for those color pairs. This does not measure composited SVG overlap, other scenarios, or the rest of the dashboard.
+
+Browser timing: production Vite build in a temporary output directory, loopback preview on port 4298 (suite uses 4197), headless Chromium 157 on a two-vCPU Linux runner, no CPU/network throttling, non-loopback requests blocked, five fresh contexts per viewport. Median FCP / observed LCP / load event end: desktop **328 / 328 / 108 ms**; mobile emulation **252 / 252 / 113 ms**. Timings are for the initial EN load before the mobile language switch, sampled after a 300 ms post-render wait. These are local spot measurements, not real-device or field metrics, and do not isolate the cost of the hero.
