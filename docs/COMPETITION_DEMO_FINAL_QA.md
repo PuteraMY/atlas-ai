@@ -78,3 +78,18 @@ Use Node 22+. Run `npm ci`, `npm run typecheck`, `npm run lint`, `npm test`, `np
 ## Submission description (draft; verify competition rules)
 
 **ATLAS AI** is an evidence-first cloud incident investigation prototype. It replays synthetic infrastructure signals, connects diagnosis citations to the exact observation, presents an explicitly simulated signal topology, and supports English and Bahasa Melayu. The local diagnostic baseline uses deterministic rules and communicates uncertainty and human approval requirements. Separate offline research evaluates AI-assisted investigation selection and fault-tolerant evidence policies. The competition demo does not use live cloud telemetry or claim autonomous remediation.
+
+## Integrated cloud hero — local Chromium spot check (2026-11-26)
+
+Viewport captures of the default healthy scenario, JPEG quality 88, DPR 1:
+
+| Capture | Dimensions | Size |
+| --- | ---: | ---: |
+| [Desktop EN](visual-qa/hero-desktop-en.jpg) | 1440 × 1000 | 143,519 bytes |
+| [Mobile BM](visual-qa/hero-mobile-bm.jpg) | 320 × 800 | 39,640 bytes |
+
+Rendered DOM confirmed “Healthy baseline” in EN and “Keadaan normal” after switching to BM; document scroll width matched viewport width in both captures. Both files were passed to the image reader, but the session could not view image input. Clipping, artwork placement, and fidelity to the reference still need human visual review.
+
+Contrast spot check: computed hero text colors against the brightest base-gradient stop (`#172342`) give 13.92:1 for the heading, 11.02:1 for the accent label, and 7.98:1 for observation metadata; the healthy badge gives 10.57:1 against its solid fill. All exceed the WCAG AA 4.5:1 threshold for normal text for those color pairs. This does not measure composited SVG overlap, other scenarios, or the rest of the dashboard.
+
+Browser timing: production Vite build in a temporary output directory, loopback preview on port 4298 (suite uses 4197), headless Chromium 157 on a two-vCPU Linux runner, no CPU/network throttling, non-loopback requests blocked, five fresh contexts per viewport. Median FCP / observed LCP / load event end: desktop **328 / 328 / 108 ms**; mobile emulation **252 / 252 / 113 ms**. Timings are for the initial EN load before the mobile language switch, sampled after a 300 ms post-render wait. These are local spot measurements, not real-device or field metrics, and do not isolate the cost of the hero.
