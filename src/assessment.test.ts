@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { assess, type SelectCheck } from '../server/assessment';
 import { assessScenario, isDiagnosisResponse } from './diagnosis-contract';
 import { localProvider } from '../server/local-provider';
+import { incidentThresholds } from './engine';
 
 const request = { scenario: 'latency' } as const;
 const baseline = assessScenario(request);
@@ -17,12 +18,26 @@ describe('local provider transport (injected HTTP responses, not inference)', ()
     const [url, init] = transport.mock.calls[0];
     expect(url).toBe('http://127.0.0.1:11434/api/generate');
     expect(init).toMatchObject({ redirect: 'error', signal: expect.any(AbortSignal) });
-    expect(JSON.parse(String(init?.body))).toMatchObject({ format: 'json', stream: false, model: 'test-model' });
+    const payload = JSON.parse(String(init?.body));
+    expect(payload).toMatchObject({
+      stream: false, model: 'test-model', options: { temperature: 0, seed: 42, num_predict: 48 },
+      format: { anyOf: [
+        { additionalProperties: false, required: ['check', 'evidenceId'], properties: {
+          check: { enum: ['inspect-errors', 'compare-traces', 'inspect-workload'] },
+          evidenceId: { enum: baseline.result.evidence.map(e => e.id) },
+        } },
+        { additionalProperties: false, properties: {} },
+      ] },
+    });
+    expect(JSON.parse(payload.prompt.split('\n')[1])).toContainEqual([latencyId, 'latency',
+      baseline.result.evidence.find(item => item.id === latencyId)!.value, incidentThresholds.latency]);
   });
 
   it.each([
     [() => new Response('x'.repeat(8193)), 'invalid-output'],
     [() => Response.json({ done: true, response: '{' }), 'invalid-output'],
+    [() => Response.json({ done: true, response: '{}' }), 'invalid-output'],
+    [() => Response.json({ done: true, response: JSON.stringify({ ...choice, check: 'inspect-workload' }) }), 'invalid-output'],
     [() => new Response('private', { status: 503 }), 'provider-error'],
   ] as const)('falls back without exposing provider contents (%#)', async (reply, reason) => {
     const response = await assess(request, localProvider('test-model', async () => reply()));

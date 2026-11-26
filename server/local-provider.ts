@@ -13,11 +13,22 @@ export function localProvider(model: string | undefined, request = fetch): Selec
         method: 'POST', redirect: 'error', signal,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          model, stream: false, format: 'json', options: { temperature: 0, seed: 42, num_predict: 100 },
-          prompt: 'Choose the highest-priority read-only next check supported by threshold-crossing evidence. Prefer errors over latency over CPU. ' +
-            'Return only JSON with check and evidenceId, or {} if no check applies. ' +
-            'Use inspect-errors for errors, compare-traces for latency, inspect-workload for cpu. Copy the exact evidence ID. Do not infer root cause.\n' +
-            JSON.stringify(evidence.map(e => ({ ...e, threshold: incidentThresholds[e.metric] }))),
+          model, stream: false, options: { temperature: 0, seed: 42, num_predict: 48 },
+          format: {
+            anyOf: [
+              {
+                type: 'object', additionalProperties: false, required: ['check', 'evidenceId'],
+                properties: {
+                  check: { enum: ['inspect-errors', 'compare-traces', 'inspect-workload'] },
+                  evidenceId: { enum: evidence.map(e => e.id) },
+                },
+              },
+              { type: 'object', additionalProperties: false, properties: {} },
+            ],
+          },
+          prompt: 'Pick a read-only check for value >= threshold. Priority: errors (inspect-errors), latency (compare-traces), cpu (inspect-workload). ' +
+            'Return {"check":...,"evidenceId":...} using the exact ID, or {} if none. Rows: [id,metric,value,threshold]\n' +
+            JSON.stringify(evidence.map(e => [e.id, e.metric, e.value, incidentThresholds[e.metric]])),
         }),
       });
       if (!response.ok || !response.body) {
