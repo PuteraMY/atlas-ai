@@ -1,5 +1,15 @@
 # Architectural decisions
 
+## Phase 4D: local Hybrid AI remains evaluation-only
+
+The live preview is rules-only. The benchmark uses the same nonhistorical assessment boundary as the preview; the frozen M3 assessment remains byte-for-byte unchanged. `ATLAS_OLLAMA_DEADLINE_MS` accepts 1–5000 ms, defaults to 2000 ms, and reserves 100 ms at the ceiling for verification and response handling. No retry is issued inside inference. Current threshold crossings become ranked index choices; the canonical evidence verifier still controls acceptance. Snapshot eligibility does not establish temporal causality or calibrated abstention.
+
+November 26 CPU pilot: Ollama 0.13.5, cloud off, two AMD EPYC 9V45 vCPUs, ~7.7 GiB RAM, zero VRAM. The recovered structured-output adapter at the new deadline accepted 0/12 per model: Qwen 11 timeouts/1 invalid output (4908.7 ms p95), SmolLM2 5 timeouts/7 invalid outputs (4903.3 ms p95). After preload, warmup and compact index output, one attempt per existing development fixture accepted 3/3 eligible for `qwen2.5:0.5b` (4761.8 ms p95 over four requests) and 1/3 for `smollm2:135m` (1747.7 ms p95 over four requests). Preload/warmup took 871/6730 ms and 436/2439 ms respectively, outside the warm request timings. The healthy case made no model call. Rules alone were relevant and grounded on 4/4, so these results do not show incremental usefulness. Fresh labeled holdout, chronology comparison, cold request distribution and qualification remain open.
+
+## Phase 4D-5 / 4E: keep learned experiments offline
+
+Use independently verified citations and calibrate the acceptance cutoff on a split separate from model fitting. Measure abstentions and delivered fallback choices separately: replaying chronology exactly preserves its unsafe choices on ambiguous synthetic episodes. None of the rankers met coverage and delivered safety gates, and no detector met both recall and false-alert gates. Do not add a runtime flag or evaluate the final temporal holdout on these configurations. See [final QA](COMPETITION_DEMO_FINAL_QA.md#phase-4d-5--learned-ranking-did-not-qualify) for the protocol and results.
+
 ## ADR-001: Competition-first, evidence-driven development
 Status: proposed.
 Use a deterministic simulated incident as the initial end-to-end vertical slice, explicitly labeled as simulated. Integrate real read-only cloud data only after security and competition requirements are confirmed.
@@ -39,6 +49,14 @@ A citation resolves against the active fixture by metric, observation time and v
 M3C runs the existing server assessment with its disabled-provider path and with a scripted, evidence-only selector. The runner stays outside the application bundle. A predeclared scenario rubric scores the actual returned investigation and distinguishes citation validity, threshold support and primary-incident relevance. Fault cases require exact baseline restoration apart from the expected reason. Measured CLI timings use the real server deadline. Unit tests use virtual time for deadline assertions.
 
 The reliability gate and the comparison of usefulness are separate outcomes. A passing harness can report that the baseline outperformed the injected selector. See the [evaluation protocol and measurements](evaluation/M3C.md) and [provider enablement gates](evaluation/ENABLEMENT.md).
+
+## Phase 2C — Do not enable hybrid investigation selection
+
+Use the offline chronology control as the comparator for any future local model trial, not just the terminal snapshot. It picks the longest uninterrupted active breach, abstains on tied leaders, and verifies incomplete windows. This is investigation priority, not root cause. A failed model attempt restores the offline chronology result; the shipped M2/M3 fallback remains unchanged.
+
+Run `npm exec --offline tsx -- evaluation/phase2c.ts` for controls and fault probes. With cloud-disabled loopback Ollama and an installed local model, run `ATLAS_OLLAMA_LOCAL_ONLY=1 npm exec --offline tsx -- evaluation/phase2c.ts smollm2:135m`. The latter prints per-case JSON even when the model gate fails. On 20 newly authored synthetic windows, snapshot rules matched 12 labels and chronology matched 20 (8 paired wins, no losses); 41/41 fault probes passed. This pilot used authored, not independently adjudicated labels, and favors chronology by construction.
+
+On Ollama 0.13.5 CPU-only, the hybrid accepted 23/24 attempts; all 23 were grounded but only 8 were primary-relevant. One timeout restored chronology, giving 9/24 relevant deliveries on attempted rows. Attempt p95 was 1,507 ms; completed-generation p95 was 1,379 ms (23 samples, excluding the timeout). Warmup was separate (4,575 ms). The existing snapshot CLI accepted 0/12 at 2,003 ms p95; rules fallback accounted for all 12 relevant deliveries. Keep model selection offline: format validity and evidence grounding did not establish usefulness, and repeated attempts on eight distinct windows do not establish general latency or quality.
 
 ## ADR-007 — Keep the ranking experiment offline and preserve the scenario boundary
 
@@ -113,3 +131,9 @@ Use M2 for the competition demo. Process termination can leave dirty cache pages
 ## Frontend checkpoint — Share one replay cursor
 
 The Investigator presents cited observations before interpretation. Citations, timeline events, and the simulated signal topology share the existing chart cursor. Topology nodes show the selected fixture sample, not inferred service dependencies or live infrastructure. They neither request data nor perform actions. Server confirmation and the deterministic M2 baseline are unchanged.
+
+## Phase 2C — Keep learned telemetry detection offline
+
+Run `./node_modules/.bin/tsx evaluation/phase2c-ml/cli.ts` with the existing dependencies to reproduce the synthetic rules/LR/autoencoder comparison. Split by whole episode, fit on training only, select learned thresholds by validation frame F1, and reserve final episodes (including three final-only families) for scoring. Recovery frames are negative; an alert after an incident ends is not a detection. The rules arm calls the shipped detector unchanged, but sees only the current frame; the learned arms see the two preceding frames as well.
+
+Keep M2 unchanged. This is a single seeded, same-generator study, not independent field validation. The learned models improved final frame F1 but raised more false alarms than rules. The autoencoder in particular alerted on 210 of 336 recovery frames. Neither result supports replacing the runtime policy.

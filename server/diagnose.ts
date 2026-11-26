@@ -1,5 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { assess, type SelectCheck } from './assessment';
+import type { SelectCheck } from './assessment';
+import { assess } from './hybrid-assessment';
 import { diagnosisPath, isDiagnosisRequest, type DiagnosisError, type DiagnosisResponse } from '../src/diagnosis-contract';
 
 const maxBytes = 256;
@@ -12,6 +13,7 @@ function reply(res: ServerResponse, status: number, body: DiagnosisResponse | Di
 export function diagnosisHandler(selectCheck?: SelectCheck) {
   return async (req: IncomingMessage, res: ServerResponse, next: () => void) => {
     if (req.url?.split('?')[0] !== diagnosisPath) return next();
+    const startedAt = performance.now();
     if (req.method !== 'POST') {
       res.setHeader('Allow', 'POST');
       return reply(res, 405, { error: 'method' });
@@ -39,7 +41,15 @@ export function diagnosisHandler(selectCheck?: SelectCheck) {
       return;
     }
     if (!isDiagnosisRequest(input)) return reply(res, 400, { error: 'invalid-request' });
-    const response = await assess(input, selectCheck);
-    if (!res.destroyed) reply(res, 200, response);
+    const client = new AbortController();
+    const disconnect = () => client.abort();
+    res.once('close', disconnect);
+    try {
+      if (res.destroyed) return;
+      const response = await assess(input, selectCheck, client.signal, startedAt);
+      if (!res.destroyed) reply(res, 200, response);
+    } finally {
+      res.off('close', disconnect);
+    }
   };
 }

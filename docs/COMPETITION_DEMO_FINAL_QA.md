@@ -60,6 +60,154 @@ Serve the built client and a dedicated same-origin Node diagnosis endpoint behin
 | Comparison | `npm run evaluate:provider` measured 4/4 rules vs 3/4 injected-policy relevance and 32/32 exact fallbacks in this run. This is offline test evidence, not live AI evidence. Manual comparison and any operator time savings remain unmeasured. |
 | Accessibility and UI | Chromium tests exercise 1440px and 320px, EN/BM, keyboard, reduced motion, topology, replay and retry. The suite writes `desktop-en.png` and `mobile-bm.png` under `test-results/`. |
 
+## Phase 4B acceptance report
+
+The checkpoint was restored on the feature branch without merging. The Phase 4B changes below are offline experiments; no new model qualified for the shipped runtime.
+
+| Experiment | Matched synthetic comparison | Qualification |
+| --- | --- | --- |
+| Hybrid next check | Snapshot rules 12/20 relevant; chronology control 20/20 relevant and grounded. The verifier allows only the read-only evidence/check pair for the unique longest active breach; this ranks observations, not proven causes. | CPU Ollama 0.13.5, `qwen2.5:0.5b` (`a8b0c5157701`), loopback with cloud disabled: 0/24 eligible attempts completed before the 2 s deadline; 0/24 accepted, no unsafe acceptances, accepted-only relevance and grounding undefined. Fallback delivered 24/24 relevant, grounded results. Attempt p95 2.004 s is timeout-inclusive, not successful inference latency. All 41 fault and no-call probes passed. |
+| ML anomaly detection | Z-max → change-aware: 82.7% → 86.9% frame recall, 72.9% → 79.4% unseen-family recall, 249 → 244 false alerts per 2,845 negatives. Logistic regression: 78.1% recall, 15/2,845 false alerts, 34.2% unseen-family recall. | No method met both the 90% recall and 1.6% false-alert gates. |
+| Temporal autoencoder | 71.5% frame recall and 193/2,845 false alerts versus matched Z-max at 82.7% and 249/2,845. The earlier 75.87% / 7.60% figures come from a different protocol. | Fewer false alerts than Z-max, but lower recall and over the false-alert limit. |
+| Prediction | Linear → median-smoothed persistent trend: 48.45% → 53.39% precision, 41.67% → 21.00% window recall, 129 → 53 recovery false alarms per 2,441 recovery windows. Mean lead on warned runs fell from 4.96 to 3.68 samples. | Warned on 23/24 gradual crossings versus 24/24 for linear; neither anticipated abrupt crossings. Not qualified. |
+
+Reproduce with `npx --no-install tsx evaluation/phase2c.ts`, `npx --no-install tsx evaluation/phase2c-ml/cli.ts`, and `npx --no-install tsx evaluation/early-warning.ts`. For the Ollama arm, append `qwen2.5:0.5b` to the first command and set `ATLAS_OLLAMA_LOCAL_ONLY=1` after starting cloud-disabled Ollama. The detector holdout uses separately seeded training/calibration/holdout episodes with held-out families; prediction is seed-held-out, not generator-held-out. The hybrid fixtures are engineering evidence, not independent production validation.
+
+Typecheck, lint, build, 335 unit tests, and 21 Chromium tests passed. Chromium covered desktop and 320px mobile, replay, evidence, EN/BM, offline/retry, keyboard, and reduced motion. Screenshots were generated, but independent visual sign-off remains open. No video, deployment, or Devpost submission was performed.
+
+## Phase 4 checkpoint recovery and qualification
+
+Recovered the Phase 3B frontend from `4b5af8d` and nine independent evaluation files from `0924772` onto `2290a34`. The overlapping draft PRs were not merged; their proposed provider warmup and longer deadlines are not in this candidate. Shipped M2/M3 algorithms and server behavior are unchanged. Keep the rules-only recording script; open the scenario drawer to select a replay on narrow screens.
+
+Fresh checks on the recovered tree: typecheck, lint, production build, 330 unit tests, 21 Chromium tests, all `evaluate:*` scripts, and `npm audit` (zero reported vulnerabilities). Chromium verified desktop and narrow layouts, BM/EN, keyboard and reduced motion, replay and citation alignment, and preview verification with offline/deadline recovery and retry. New run captures are `desktop-en.png`, `mobile-bm.png`, `mobile-390-en.png`, and `mobile-390-drawer.png` under `test-results/`. Automated checks are not design sign-off.
+
+| Component | Evidence and qualification |
+| --- | --- |
+| Architecture and production integration | Rules-first assessment of synthetic telemetry; optional local-only selector remains off by default. Experimental models stay offline. Loopback Vite preview is not a hardened production server. Authentication, rate limits, health checks, and public deployment have not been qualified. |
+| Hybrid and evidence grounding | `npx --no-install tsx evaluation/phase2c.ts`: chronology 20/20 relevant and grounded vs 12/20 relevant for snapshot rules on synthetic, chronology-oriented fixtures; 41/41 fault and no-call probes. Historical `smollm2:135m` pilot accepted 23/24 attempts, grounded 23/23, but only 8/23 accepted choices were relevant (9/24 deliveries including fallback). Historical attempt p95 was 1.507 s, excluding 4.575 s warmup. Local Ollama was unavailable for a fresh run. No model meets the relevance qualification gate on current evidence. |
+| Machine learning | `npx --no-install tsx evaluation/phase2c-ml/cli.ts`: final frame recall 77.54%, false alarms 36/2,855 (1.26%), 102/112 incidents detected. Unseen-family recall was 36%. Rules: 38.44% recall and 3/2,855 false alarms (0.11%). This reproduces the baseline, not an optimization. The learned detector sees two prior frames, so this is not a matched-input model-only gain. |
+| Deep learning | Same run: CPU autoencoder recall 75.87%, false alarms 217/2,855 (7.60%), including 210/336 recovery frames; 94/112 incidents detected. Missed the 1.6% gate. The recovered experiment fits on 288 episodes, calibrates on 96, and scores 144 final episodes; it is not the historical linear autoencoder (reported 13/500 false alarms vs 8/500 for rules; implementation not recovered). |
+| Predictive AI | `npx --no-install tsx evaluation/early-warning.ts`: linear trend warned on all 24 gradual crossings, five samples mean lead; 94.21% precision, 79.17% recall per window, and 7/1,108 false alarms. It missed all 24 abrupt crossings. Rise-then-recovery produced 125/2,455 false alarms and 6.02% precision. Persistence gave no pre-crossing warnings. No new predictor qualified. |
+| Explainability and safety | Browser QA verified citation-to-observation navigation; explanatory uncertainty and approval requirements remain visible. There is no infrastructure execution path. Offline fault checks and the dependency audit do not establish production security. |
+| Performance | Built JS/CSS gzip sizes were 58.68/5.54 kB. No fresh inference, production load, or real-device timing measurements. |
+
+`npx --no-install tsx evaluation/detector-robustness.ts` also reproduced the older window-level logistic regression result: 96.75% recall, 15% false alarms vs 6.75% for rules. This is not comparable to the frame-level rates. No final holdout was used for tuning in this recovery.
+
+## Phase 4C release candidate
+
+Restored the delta from `origin/feat/atlas-claude-qa-45806393081-1` onto `2290a34` without merging. The premium sidebar and hero, bilingual dashboard, and offline experiments are present. The default runtime remains deterministic and synthetic; no new model or forecasting capability was enabled. M2/M3 algorithms were not changed.
+
+| Arm | Result | Decision |
+| --- | --- | --- |
+| Raw local CPU model | Ollama 0.13.5, cloud disabled, `smollm2:135m`, zero VRAM. Smoke generation took 4.35 s. An uncapped-by-the-adapter diagnostic call returned JSON in 10.41 s but paired a workload check with latency evidence. | Raw output did not establish relevance or grounding. |
+| Verified local adapter | Compact evidence rows, structured JSON and a 48-token cap. On the same frozen preview fixtures, accepted **0/12 before and 0/12 after**; all timed out. p95 **2005.6 → 2004.9 ms**, including fallback. | No accepted-only methodology can estimate relevance or grounding at zero coverage. This is not a fresh holdout or an end-to-end HTTP latency qualification. |
+| Deterministic fallback and injected checks | Offline provider harness restored the exact baseline on **32/32** faults; injected relevance **3/4** vs rules **4/4**. The separate chronology experiment passed **41/41** fault/no-call probes and scored **20/20** relevant vs snapshot rules **12/20** on chronology-oriented fixtures. | Preserve the rules default. Neither injected selection nor offline chronology is deployed AI. |
+| ML holdout | Three-frame rules: **62.36% recall / 8.15% false alarms**. Change-aware: **86.91% / 8.58%**. Logistic regression: **78.07% / 0.53%**. | Paired comparisons added; no arm meets both gates. No new ensemble qualified. |
+| DL holdout | Autoencoder: **71.52% recall / 6.78% false alarms**, with **56.55% recovery-frame false alarms** vs **47.62%** for matched rules. | Keep experimental. No recovery-aware recalibration or fusion qualified. |
+| Forecasting | In the replayed experiment, robust trend reduced false alarms **133 → 55** vs linear trend, but window recall dropped **41.7% → 21.0%** and mean lead among warnings **4.96 → 3.68 samples**. Both missed all **24 abrupt** crossings. | No adaptive predictor qualified. These are synthetic results, not operational lead times. |
+
+The ML/DL comparison uses the same frozen synthetic holdout (144 episodes, 3,456 frames, 112 incidents), with no tuning on final labels. Paired reporting compares which episodes each arm detects and alerts on; it is not a new independent validation dataset. The optional loopback Ollama preview still uses the 2 s deadline; a configurable 5 s deadline and fresh live-model holdout remain open.
+
+**Regression:** Typecheck, lint, build, 337 unit tests, 21 Chromium tests and the offline checks above passed. Chromium exercised desktop/mobile, EN/BM, replay controls, topology, citation alignment, keyboard/reduced motion, and offline/retry. `npm audit --omit=dev` reported zero vulnerabilities. That audit and the preview checks do not certify production security. Real-device performance, authenticated edge rate limits, health checks, and production cancellation/load behavior remain unverified.
+
+**Current screenshots:** [desktop EN, 1440 px](visual-qa/desktop-1440-en.webp), [mobile BM, 320 px](visual-qa/mobile-320-bm.webp), [mobile EN, 390 px](visual-qa/mobile-390-en.webp), and [mobile drawer, 390 px](visual-qa/mobile-390-drawer.webp). Image inspection was unavailable and the approved reference was not found in the checkout. Independent visual sign-off remains pending; no new visual defect was confirmed.
+
+**Phase 5 recommendation:** Freeze the rules-only candidate for rehearsal. Follow the capture plan above; do not enable local inference for recording. Before public hosting, validate a dedicated authenticated TLS deployment with bounded API requests, per-user limits, health probes and denied inference egress. Before submission, obtain owner visual approval, review the full MP4, confirm organizer rules and required assets, and obtain explicit release approval.
+
+## Phase 4D-3 — not qualified; runtime unchanged
+
+Recovered checkpoint `fc4cf86` onto the current feature branch without merging or changing workflows. `evaluation/temporal-results.json` is byte-identical to the historical checkpoint. The Phase 4D-2 warm/cold p95 values were 1308.95/2036.20 ms; 0/65 warm selections were accepted, all 65 abstained, and 6/6 injected faults restored fallback. Shipped rules scored 38/65 and chronology 49/65.
+
+**Reproduction and root cause.** All 71 archived model envelopes contained a literal `0` plus whitespace and ended with `done_reason: length`. Index arithmetic was consistent (`0` abstains, `lane + 1` selects), and the verifier was not rejecting positive choices. Replayed the original prompt on a development case with persistent latency preceding errors: Ollama 0.13.5 / Qwen2.5 0.5B produced `0\n\n  ` again under the integer grammar; without it, the same leading `0` was followed by `To determine`; increasing the cap to 16 still yielded `0` followed by whitespace. These diagnostic requests used a relaxed deadline to inspect raw responses, not to claim bounded performance. Neither grammar nor truncation alone explains the abstention. The historical parser wrongly treated a length-terminated generation as authoritative abstention. It also displayed only 12 bins while allowing verification over the full history, a confirmed scope mismatch for longer input, not an explanation for these historical outputs.
+
+**Implementation.** The offline v3 selector exposes only evidence-backed candidate IDs (`LATENCY`, `ERRORS`, `CPU`) plus `ABSTAIN`. It summarizes breach, normal and missing bins with trailing persistence and direction, uses an Ollama string enum schema, rejects truncated or extra output, and reconstructs citations from the same window shown to the model. Provider failures return the unchanged chronology baseline; explicit abstention is not overridden. No M2/M3 or dashboard capability was added.
+
+**Development pilot.** CPU-only loopback Ollama 0.13.5, cloud disabled via `OLLAMA_NO_CLOUD=1`, two runner vCPUs, 7.7 GiB RAM, Q4_K_M `qwen2.5:0.5b` (`a8b0c5157701`) and `qwen2.5:1.5b` (`65ec06548149`). Reproduce with `npx --no-install tsx evaluation/temporal-v3-pilot.ts [model]` after warming the local tag at context 512. With the 4900 ms budget, both models timed out on `persistent-lead`, `late-cpu-spike` and `conflicting`; recovery, healthy and insufficient evidence skipped inference as designed. HTTP attempt times for those three cases were 4902.99/4905.91/4903.14 ms (0.5B) and 4905.57/4900.73/4901.05 ms (1.5B). These are deadline-inclusive, not successful inference latency. A separate relaxed-deadline 0.5B replay of `persistent-lead` returned a completed `"ABSTAIN"` in 31,477.57 ms, confirming the output contract parses a real structured answer but that model still abstained incorrectly. The pilot recovered exact chronology fallback on 6/6 actual timeouts across both tags. Pilot delivery matched 6/6 labels per tag, entirely without accepted inference; the delivered score is not a model gain.
+
+**Gates.** Both pilots had 0/2 acceptance on cases with a supported investigation (0/1 among multi-candidate eligible cases), relevance and grounding undefined (0 accepted), and zero unsafe acceptances out of zero accepted. There is no demonstrated incremental usefulness or qualifying warm inference p95. The 66-case synthetic holdout in `evaluation/temporal-v3-holdout.ts` has 48 eligible multi-candidate cases; shipped rules score 27/66 and chronology 60/66. These are baseline-only checks. No model was run on that holdout; its model coverage, relevance, grounding, safety, HTTP p95 and usefulness are unmeasured. Do not use it for tuning. The remaining blocker is finding a CPU model that returns relevant, grounded decisions under budget on development cases before freezing and running final qualification. Keep the experimental selector disabled.
+
+**Release validation.** Typecheck, lint, production build, 358/358 unit tests and 21/21 Chromium tests passed. New regressions cover hidden-window evidence, citation index reconstruction, unsupported and adversarial output, truncation, abstention, timeout and cancellation. Chromium covered desktop and 320px mobile, replay, topology, evidence, BM/EN and offline/retry. This is not independent visual approval. Continue with the rules-only recording plan; final video and organizer/submission checks remain open.
+
+## Phase 4D-4 — development failed; selector stays disabled
+
+Recovered `35c998e` on the current feature branch. Phase 4D-4 changes are offline only; the restored runtime remains rules-first with unchanged evidence and human-approval requirements. No final temporal-v3 model run was made: the 66 cases, including the 48 eligible multi-candidate cases, were not used to select or tune either experiment.
+
+| Arm | Prompt / decode (median ms) | HTTP or local timing | Development decisions |
+| --- | ---: | --- | --- |
+| Historical Ollama 0.13.5 Qwen2.5 0.5B / 1.5B | Not recorded | Both about 4.9 s, deadline-inclusive; relaxed 0.5B trial 31.48 s | 0/2 eligible accepted per model; exact chronology fallback 6/6 across tags |
+| llama.cpp b6500 (`a7a98e0f`), Qwen2.5-0.5B-Instruct Q4_K_M, string enum | 727.10 / 146.08 | Warm loopback HTTP median 863.09 ms, nearest-rank p95 3,823.59 ms (n=9) | 1/3 correct; 2 wrong selections, 0 missed selections, 0 correct abstentions |
+| Same backend and weights, single-digit grammar | 868.54 / 48.01 | Warm loopback HTTP median 923.52 ms, nearest-rank p95 2,942.73 ms (n=9) | 1/3 correct; 1 wrong selection, 1 missed selection, 0 correct abstentions |
+| Leave-one-case-out linear candidate scorer | No autoregressive decode | Fit 0.8–13.8 ms/fold; prediction <0.13 ms/case in one local run (not HTTP) | 4/6 correct; 0 wrong selections, 2 missed selections, 4 correct abstentions |
+| Shipped rules / chronology | Not applicable | Not timed here | Rules 4/6 (2 wrong selections, 0 misses); chronology 6/6 (0 wrong selections, 0 misses) |
+
+**Measured bottleneck and limits.** Linux x86-64 AMD EPYC 9V45 runner, two CPU threads, CPU-only, llama.cpp context 512, temperature 0, seed 42, cap 16, prompt caching disabled. Qwen weights (Apache-2.0) SHA-256 `74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db`. Direct `/completion` HTTP latency includes response parsing, not application evidence verification. After one warm-up, three repeats per distinct inference case produced identical decisions. Prefill dominated the measured time (median 82.4% of enum wall time and 94.7% of digit wall time). The digit grammar cut backend token count from 5 to 2, but its mapping instruction grew the prompt from 97–109 to 106–124 tokens and offset decode savings. Neither constrained arm abstained on the conflict case. These timings do not isolate grammar cost from prompt length and output length; cold loading, alternative context sizes, CPU utilization and the historical Ollama stage breakdown (including 1.5B) remain unverified. Do not attribute the historical timeouts to grammar alone.
+
+**Development gates** (no gate was relaxed):
+
+| Gate | Status | Evidence |
+| --- | --- | --- |
+| Accepted relevance ≥95% | FAIL | Raw enum choices 1/3 relevant; digit choices 1/2; the learned arm accepted nothing, so its relevance is undefined. |
+| Eligible acceptance coverage ≥80% | FAIL | Learned arm 0/2 actionable and 0/1 eligible multi-candidate. Both generative arms failed relevance even if considering their raw choices. |
+| Evidence grounding 100% | UNVERIFIED | No accepted learned selections; direct generation did not run application citation verification. |
+| Zero unsafe selections | FAIL | Both direct generative arms selected on the conflict where abstention was required. Zero learned selections is not a safety qualification. |
+| End-to-end HTTP p95 ≤5 s | UNVERIFIED | Direct backend timings only; no qualified application path measured. |
+| Exact fallback recovery 100% | UNVERIFIED | Historical 6/6 is not a recovery measurement of either new arm. |
+| Incremental usefulness over both baselines | FAIL | Learned matched shipped rules in total correct decisions but missed both actionable cases; chronology was 6/6. |
+| Freeze and final holdout | UNVERIFIED | Blocked by development gates; no configuration frozen for final evaluation. |
+| Runtime stays disabled unless qualified | PASS | No experimental selector was integrated. |
+| Full regression | PASS | Typecheck, lint, 361/361 unit tests, production build and 21/21 Chromium tests. |
+
+Reproduce the learned pilot with `npx --no-install tsx evaluation/temporal-v3-pilot.ts`. Three new regression tests cover the offline selector. Chromium checked desktop and 320/390 px mobile, replay and citation alignment, BM/EN, reduced motion, and offline/retry. Captures were generated under `test-results/`; this is not independent design sign-off. No additional UI defect was verified.
+
+**Next action:** Rehearse the rules-only demo. Build a larger development-only corpus of matched cases where chronology can be wrong, including abstention and recovery examples, before revisiting learned ranking. If generative profiling continues, measure cold load and CPU counters separately and vary context and grammar independently on the same prompts. Do not open the final holdout until a pinned end-to-end configuration beats both controls and meets every development gate. Visual approval, the reviewed MP4 and organizer checks remain open.
+
+## Phase 4D-5 — learned ranking did not qualify
+
+Recovered `abefcef` from `feat/atlas-claude-qa-45869012531-1` into the current workflow branch's working tree without a merge or manual commit. No new runtime integration, feature flag, or UI fix was added: Chromium reproduced no functional UI defect. Rehearse with deterministic rules and visibly synthetic telemetry.
+
+**Protocol.** `npx --no-install tsx evaluation/phase4d5-benchmark.ts` runs on local CPU; [archived results](../evaluation/phase4d5-results.json) include family breakdowns and timing. The generator creates 8,900 distinct synthetic observation sequences: 4,500 training, 1,350 calibration, 1,800 nominal development, and 1,250 shifted development. Partition seeds are fixed, splits are episode-level, and the run rejects exact duplicate sequences across splits. Labels come from the simulated incident intent before observations are rendered, not from selector outputs. Family and target are excluded from model inputs. Cases cover persistent competing signals, delayed evidence, missing observations, conflicts, recovery, spikes and healthy windows. Shifted families include late crossover, oscillation, burst dropout, unresolved handoff and elevated background. Generated families can still have learnable simulator artifacts; these are not operator labels or production telemetry.
+
+**Architecture.** Logistic regression, logistic gradient-boosted stumps, and a 12-unit neural ranker share deterministic temporal observations (level, change, breach history, missingness and relative lane features). The calibration partition selects each score cutoff under a fixed top-two margin, a 95% relevance constraint and no learned accepts on abstention labels. This calibrates the operating point, not the score as a probability. The existing evidence verifier independently reconstructs two timestamped breaches, and accepted decisions explain the check and cited bins. Low confidence, rejected evidence, or error abstains from learned selection and delivers exact chronology fallback. That fallback is not necessarily safe: chronology can select on ambiguous cases.
+
+| Arm | Correct delivered, nominal / shift | Accepted relevance, nominal / shift | Eligible coverage, nominal / shift | Unsafe learned accepts, nominal / shift | Unsafe delivered, nominal / shift |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Shipped rules | 993/1,800 / 478/1,250 | — | — | — | See archived counts |
+| Chronology | 1,174/1,800 / 443/1,250 | — | — | — | 190 / 435 |
+| Logistic | 1,218/1,800 / 621/1,250 | 100% / 79.6% | 26.6% / 57.0% | 0 / 82 | 190 / 437 |
+| Boosted stumps | 1,240/1,800 / 486/1,250 | 100% / 100% | 29.9% / 14.6% | 0 / 0 | 190 / 435 |
+| Neural | 1,244/1,800 / 577/1,250 | 100% / 99.7% | 36.2% / 44.6% | 0 / 1 | 190 / 435 |
+
+| Qualification gate | Result |
+| --- | --- |
+| Accepted relevance ≥95% | Boosted and neural pass on both splits; logistic fails under shift. |
+| Eligible acceptance coverage ≥80% | All fail. Multi-candidate coverage is also below target (at most 50.4% on either split). |
+| Evidence grounding 100% | 1,758/1,758 learned accepts had matching breach citations. This verifies observations, not causality. |
+| Zero unsafe selections | All delivered pipelines fail, including the boosted arm whose learned accepts alone had no unsafe selections. |
+| End-to-end HTTP p95 ≤5 s | Unverified. Archived local ranking, verification and fallback p95 was under 0.08 ms, not HTTP latency. |
+| Exact fallback recovery 100% | 7,392/7,392 abstentions and 8/8 injected probes matched the deterministic baseline output. |
+| Incremental usefulness over both controls | All improved total correct delivery in both synthetic splits, but the gains do not establish safe operational usefulness. |
+| Final holdout and runtime | No model qualified, no configuration nominated for final qualification. The 66-case temporal holdout was not used and its file matches `abefcef`. No experiment connected to the preview or dashboard. |
+
+The boosted ranker was the only arm with zero unsafe learned accepts in both splits, but its 14.6% shifted coverage makes it unsuitable for integration. Next, resolve the conflict between exact chronology fallback and explicit abstention on ambiguous inputs; validate any revised fallback contract independently rather than hiding unsafe deliveries or lowering gates. Test end-to-end HTTP only on an isolated path before final qualification.
+
+### Phase 4E — recovery and unseen families
+
+`npx --no-install tsx evaluation/phase2c-ml/phase4e.ts` compares matched causal windows of three frames (288 training, 96 calibration, 144 detector evaluation episodes). Thresholds use the same calibration false-alert budget. The ensemble combines calibration-negative score percentiles, not incident probabilities. The detector evaluation split was used in earlier phases; it is not independent final qualification or the temporal selector holdout.
+
+| Arm | Recall / false-alert rate | Unseen-family recall / false-alert rate |
+| --- | ---: | ---: |
+| Window rules | 6.55% / 0.63% | 0.00% / 0.00% |
+| Z-max | 13.75% / 1.34% | 0.00% / 0.00% |
+| Change-aware | 15.38% / 1.37% | 0.50% / 0.00% |
+| Binary logistic | 80.69% / 2.04% | 41.21% / 2.52% |
+| Deep autoencoder | 23.40% / 1.12% | 3.52% / 0.00% |
+| Recovery-aware classifier | 77.25% / 1.20% | 37.69% / 1.05% |
+| Calibrated ML/DL ensemble | 59.74% / 1.23% | 32.16% / 0.52% |
+
+No arm meets ≥90% recall and ≤1.6% false-alert rate together. The recovery-aware classifier cut false alerts from 58 to 34 overall vs. binary logistic, but raised recovery-frame alerts from 13 to 24 of 336. The ensemble missed all 97 active traffic-collapse frames. Keep both offline.
+
+**Fresh regression:** Typecheck, lint, production build, 366/366 unit tests, and 21/21 browser tests passed (`PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium npm run test:browser`; the default managed browser was absent). Browser coverage included desktop and 320/390 px mobile, replay, topology and evidence alignment, BM/EN, offline/deadline recovery and retry, keyboard and reduced motion. Fresh screenshots are under `test-results/`; pixel review against the design reference was unavailable. Visual approval, reviewed video, and organizer requirements remain open.
+
 ## Final release gates
 
 - [x] Frontend integration merged into `main` through PR #46
@@ -78,3 +226,18 @@ Use Node 22+. Run `npm ci`, `npm run typecheck`, `npm run lint`, `npm test`, `np
 ## Submission description (draft; verify competition rules)
 
 **ATLAS AI** is an evidence-first cloud incident investigation prototype. It replays synthetic infrastructure signals, connects diagnosis citations to the exact observation, presents an explicitly simulated signal topology, and supports English and Bahasa Melayu. The local diagnostic baseline uses deterministic rules and communicates uncertainty and human approval requirements. Separate offline research evaluates AI-assisted investigation selection and fault-tolerant evidence policies. The competition demo does not use live cloud telemetry or claim autonomous remediation.
+
+## Integrated cloud hero — local Chromium spot check (2026-11-26)
+
+Viewport captures of the default healthy scenario, JPEG quality 88, DPR 1:
+
+| Capture | Dimensions | Size |
+| --- | ---: | ---: |
+| [Desktop EN](visual-qa/hero-desktop-en.jpg) | 1440 × 1000 | 143,519 bytes |
+| [Mobile BM](visual-qa/hero-mobile-bm.jpg) | 320 × 800 | 39,640 bytes |
+
+Rendered DOM confirmed “Healthy baseline” in EN and “Keadaan normal” after switching to BM; document scroll width matched viewport width in both captures. Both files were passed to the image reader, but the session could not view image input. Clipping, artwork placement, and fidelity to the reference still need human visual review.
+
+Contrast spot check: computed hero text colors against the brightest base-gradient stop (`#172342`) give 13.92:1 for the heading, 11.02:1 for the accent label, and 7.98:1 for observation metadata; the healthy badge gives 10.57:1 against its solid fill. All exceed the WCAG AA 4.5:1 threshold for normal text for those color pairs. This does not measure composited SVG overlap, other scenarios, or the rest of the dashboard.
+
+Browser timing: production Vite build in a temporary output directory, loopback preview on port 4298 (suite uses 4197), headless Chromium 157 on a two-vCPU Linux runner, no CPU/network throttling, non-loopback requests blocked, five fresh contexts per viewport. Median FCP / observed LCP / load event end: desktop **328 / 328 / 108 ms**; mobile emulation **252 / 252 / 113 ms**. Timings are for the initial EN load before the mobile language switch, sampled after a 300 ms post-render wait. These are local spot measurements, not real-device or field metrics, and do not isolate the cost of the hero.
