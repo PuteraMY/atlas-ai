@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { Activity, ArrowDownRight, ArrowUpRight, AudioWaveform, ChartNoAxesColumn, Check, ChevronRight, CircleDot, Clock3, Cpu, Gauge, Globe2, Layers3, RotateCcw, ShieldCheck, Waves } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { Activity, ArrowDownRight, ArrowUpRight, AudioWaveform, ChartNoAxesColumn, Check, ChevronRight, CircleDot, Clock3, Cpu, Gauge, Globe2, Layers3, Menu, RotateCcw, ShieldCheck, Waves, X } from 'lucide-react';
 import { generateTelemetry, incidentThresholds, scenarios, type Scenario } from './engine';
 import { ruleDiagnosis, type Evidence } from './diagnostics';
+import { CloudHero } from './CloudHero';
 import { DiagnosisPanel } from './DiagnosisPanel';
 import { ObservationChart, Sparkline } from './ObservationChart';
 import { metricLabel, metricValue, scenarioLabels, severityLabel, storyMetric, timeline, type Metric } from './replay';
@@ -23,17 +24,22 @@ function Replay({ scenario, ms }: { scenario: Scenario; ms: boolean }) {
 
   useEffect(() => {
     if (!playing) return;
-    const timer = window.setInterval(() => {
-      setIndex(previous => {
-        if (previous >= samples.length - 1) {
-          setPlaying(false);
-          return previous;
-        }
-        return previous + 1;
-      });
+    const timer = window.setTimeout(() => {
+      const next = index + 1;
+      setIndex(next);
+      if (next === samples.length - 1) setPlaying(false);
     }, 900);
-    return () => window.clearInterval(timer);
-  }, [playing, samples.length]);
+    return () => window.clearTimeout(timer);
+  }, [playing, index, samples.length]);
+
+  function togglePlayback() {
+    if (playing) {
+      setPlaying(false);
+      return;
+    }
+    if (index === samples.length - 1) setIndex(0);
+    setPlaying(true);
+  }
 
   function seek(nextIndex: number) {
     setPlaying(false);
@@ -51,16 +57,16 @@ function Replay({ scenario, ms }: { scenario: Scenario; ms: boolean }) {
   }
 
   return <div className="replay">
-    <div className="hero">
+    <CloudHero><div className="hero">
       <div><p className="label accent"><i className="index-mark"/>{ms ? 'Analisis insiden' : 'Incident diagnostics'}</p>
         <h1>{scenarioLabels[scenario][ms ? 1 : 0]}</h1>
         <p className="window"><Clock3 size={15}/><span className="mono">{samples[0].time} — {last.time}</span><span aria-hidden="true">/</span>
           {samples.length} {ms ? 'cerapan' : 'observations'}</p>
       </div>
       <span className={`severity ${phase}`}><CircleDot size={14}/>{severityLabel(phase, ms)}</span>
-    </div>
+    </div></CloudHero>
     <div className="replay-transport" role="group" aria-label={ms ? "Kawalan ulang tayang" : "Replay controls"}>
-      <button className="replay-button" type="button" aria-pressed={playing} onClick={() => { if (index >= samples.length - 1) setIndex(0); setPlaying(value => !value); }}>
+      <button className="replay-button" type="button" aria-pressed={playing} onClick={togglePlayback}>
         {playing ? (ms ? "Jeda" : "Pause") : (ms ? "Main ulang tayang" : "Play replay")}
       </button>
       <progress aria-label={ms ? "Kemajuan ulang tayang" : "Replay progress"} max={samples.length} value={index + 1}/>
@@ -116,8 +122,66 @@ function Replay({ scenario, ms }: { scenario: Scenario; ms: boolean }) {
 
 export default function App() {
   const [scenario, setScenario] = useState<Scenario>('healthy');
+  const [resetCount, setResetCount] = useState(0);
   const [ms, setMs] = useState(false);
+  function resetScenario() {
+    setScenario('healthy');
+    setResetCount(count => count + 1);
+  }
+  const drawer = useRef<HTMLDialogElement>(null);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [hash, setHash] = useState(() => window.location.hash);
+  useEffect(() => {
+    const syncHash = () => setHash(window.location.hash);
+    window.addEventListener('hashchange', syncHash);
+    return () => window.removeEventListener('hashchange', syncHash);
+  }, []);
+  const sidebarToggleLabel = sidebarCollapsed
+    ? (ms ? 'Kembangkan bar sisi' : 'Expand sidebar')
+    : (ms ? 'Kuncupkan bar sisi' : 'Collapse sidebar');
   useEffect(() => { document.documentElement.lang = ms ? 'ms' : 'en'; }, [ms]);
+  useEffect(() => {
+    const desktop = window.matchMedia?.('(min-width: 801px)');
+    if (!desktop) return;
+    function closeOnDesktop() {
+      if (desktop.matches) drawer.current?.close();
+    }
+    desktop.addEventListener('change', closeOnDesktop);
+    return () => desktop.removeEventListener('change', closeOnDesktop);
+  }, []);
+
+  function navigation(onDone?: () => void) {
+    const desktop = !onDone;
+    const collapsed = desktop && sidebarCollapsed;
+    const sections = [
+      ['topology', Layers3, ms ? 'Topologi simulasi' : 'Simulated topology'],
+      ['signals', Activity, ms ? 'Penjelajah isyarat' : 'Signal explorer'],
+      ['assessment', ShieldCheck, ms ? 'Penilaian insiden' : 'Incident assessment'],
+    ] as const;
+    return <>
+      <div className="side-head"><p className="label">{ms ? 'Senario' : 'Scenarios'}</p><button className="reset" title={ms ? 'Tetapkan semula' : 'Reset scenario'} aria-label={ms ? 'Tetapkan semula senario' : 'Reset scenario'} onClick={() => { resetScenario(); onDone?.(); }}><RotateCcw size={15}/></button></div>
+      <div className="scenarios">
+        {desktop && <span className="scenario-indicator" aria-hidden="true" style={{ '--active-row': scenarios.indexOf(scenario) } as CSSProperties}/>}
+        {scenarios.map(id => {
+          const Icon = icons[id];
+          const label = scenarioLabels[id][ms ? 1 : 0];
+          return <button key={id} className="scenario" aria-label={label} title={collapsed ? label : undefined} aria-pressed={scenario === id} onClick={() => { setScenario(id); onDone?.(); }}>
+            <Icon size={17} aria-hidden="true"/><span className="nav-text">{label}</span>{id === scenario && <Check className="scenario-check" size={14} aria-hidden="true"/>}
+             {collapsed && <span className="sidebar-tooltip" aria-hidden="true">{label}</span>}
+          </button>;
+        })}
+      </div>
+      <nav aria-label={ms ? 'Bahagian analisis' : 'Diagnostic sections'}>
+        <p className="label">{ms ? 'Dalam senario ini' : 'In this replay'}</p>
+        {sections.map(([id, Icon, label]) => <a key={id} href={`#${id}`} aria-current={hash === `#${id}` ? 'location' : undefined} onClick={onDone} aria-label={label} title={collapsed ? label : undefined}>
+          <Icon size={15} aria-hidden="true"/><span className="nav-text">{label}</span><ArrowUpRight className="nav-arrow" size={14} aria-hidden="true"/>
+          {collapsed && <span className="sidebar-tooltip" aria-hidden="true">{label}</span>}
+        </a>)}
+      </nav>
+    </>;
+  }
+
   return <>
     <a className="skip" href="#workspace">{ms ? 'Langkau ke analisis' : 'Skip to diagnostics'}</a>
     <header className="topbar">
@@ -127,27 +191,34 @@ export default function App() {
         <Globe2 size={15}/><span lang="en" className={!ms ? 'current' : ''}>EN</span><span aria-hidden="true">/</span><span lang="ms" className={ms ? 'current' : ''}>BM</span>
       </button>
     </header>
-    <div className="shell">
-      <aside>
-        <div className="side-head"><p className="label">{ms ? 'Senario' : 'Scenarios'}</p><button className="reset" title={ms ? 'Tetapkan semula' : 'Reset scenario'} aria-label={ms ? 'Tetapkan semula senario' : 'Reset scenario'} onClick={() => setScenario('healthy')}><RotateCcw size={15}/></button></div>
-        <div className="scenarios">{scenarios.map(id => {
-          const Icon = icons[id];
-          return <button key={id} className="scenario" aria-pressed={scenario === id} onClick={() => setScenario(id)}>
-            <Icon size={17}/><span>{scenarioLabels[id][ms ? 1 : 0]}</span>{id === scenario && <Check size={14}/>}
-          </button>;
-        })}</div>
-        <nav aria-label={ms ? 'Bahagian analisis' : 'Diagnostic sections'}>
-          <p className="label">{ms ? 'Dalam senario ini' : 'In this replay'}</p>
-          <a href="#topology"><Layers3 size={15}/>{ms ? 'Topologi simulasi' : 'Simulated topology'}<ArrowUpRight size={14}/></a>
-          <a href="#signals"><Activity size={15}/>{ms ? 'Penjelajah isyarat' : 'Signal explorer'}<ArrowUpRight size={14}/></a>
-          <a href="#assessment"><ShieldCheck size={15}/>{ms ? 'Penilaian insiden' : 'Incident assessment'}<ArrowUpRight size={14}/></a>
-        </nav>
+    <div className={`shell${sidebarCollapsed ? ' sidebar-collapsed' : ''}`}>
+      <aside className="sidebar nav-surface">
+        <button type="button" className="sidebar-toggle" aria-expanded={!sidebarCollapsed} aria-controls="desktop-navigation" aria-label={sidebarToggleLabel} title={sidebarToggleLabel} onClick={() => setSidebarCollapsed(value => !value)}>
+          <ChevronRight size={18} aria-hidden="true"/>
+        </button>
+        <div id="desktop-navigation">{navigation()}</div>
       </aside>
+      <div className="mobile-nav">
+        <button type="button" className="drawer-trigger" aria-haspopup="dialog" aria-expanded={drawerOpen} aria-controls="scenario-drawer" onClick={() => { drawer.current?.showModal(); setDrawerOpen(true); }}>
+          <Menu size={18} aria-hidden="true"/>{ms ? 'Buka menu senario' : 'Open scenario menu'}
+        </button>
+        <dialog ref={drawer} id="scenario-drawer" className="drawer nav-surface" aria-labelledby="drawer-title" onClose={() => setDrawerOpen(false)} onClick={event => {
+          if (event.target !== event.currentTarget) return;
+          const { left, right, top, bottom } = event.currentTarget.getBoundingClientRect();
+          if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) event.currentTarget.close();
+        }}>
+          <div className="drawer-head">
+            <h2 id="drawer-title">{ms ? 'Menu senario' : 'Scenario menu'}</h2>
+            <button type="button" autoFocus aria-label={ms ? 'Tutup menu senario' : 'Close scenario menu'} onClick={() => drawer.current?.close()}><X size={19} aria-hidden="true"/></button>
+          </div>
+          {navigation(() => drawer.current?.close())}
+        </dialog>
+      </div>
       <main id="workspace" tabIndex={-1}>
         <div className="notice"><span className="demo-tag"><i/>{ms ? 'Data simulasi' : 'Simulated data'}</span>
           <span>{ms ? 'Inferens AI dinyahaktifkan secara lalai.' : 'AI inference is disabled by default.'}</span>
           <span className="live-status">{ms ? 'Telemetri langsung tidak disambungkan' : 'Live telemetry not connected'}</span></div>
-        <Replay key={scenario} scenario={scenario} ms={ms}/>
+        <Replay key={`${scenario}:${resetCount}`} scenario={scenario} ms={ms}/>
       </main>
     </div>
   </>;
