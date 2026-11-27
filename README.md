@@ -1,11 +1,20 @@
 # atlas-ai
-ATLAS AI — An autonomous cloud intelligence platform for infrastructure monitoring, AI-powered diagnostics, cost optimization, and human-approved remediation.
+ATLAS AI is an evidence-first cloud incident investigation prototype. When a dashboard shows a spike but not why it matters, ATLAS links the assessment to the exact sampled observation. Operators and trainees can replay synthetic incidents, trace cited signals on a simulated topology, and inspect uncertainty before deciding what to check next. It does not connect to live cloud telemetry or execute remediation.
+
+```mermaid
+flowchart LR
+  Fixtures[Synthetic telemetry] --> Browser[Dashboard, replay and local rules]
+  Browser -->|Same-origin scenario ID| Node[Node diagnosis endpoint]
+  Node --> Rules[Deterministic rules and evidence]
+  Rules -->|Validated assessment| Browser
+  Research[Offline AI evaluation] -. not on production path .-> Rules
+```
 
 ## Run the diagnostic replay locally
 
 Use Node 22 or later. Run `npm ci` and `npm run dev`. Select a synthetic scenario and choose **Check on server** under **Incident assessment**. The local finding appears immediately. A successful request confirms the rule-based assessment and its cited evidence. If the request fails, the dashboard keeps the local assessment and offers a retry.
 
-For a built-client check, run `npm run build` followed by `npx vite preview`. Both local servers handle `POST /api/diagnose` with an `application/json` body such as `{"scenario":"latency"}`. Allowed scenarios are `healthy`, `latency`, `errors` and `saturation`. The response contains the scenario and M2 diagnostic result including source, observation time, citations, uncertainty and approval requirement. Invalid JSON or fields return 400, unsupported methods 405, oversized bodies 413 and incompatible media types 415.
+For a built-client check, run `npm run build` followed by `npm start`, then open `http://127.0.0.1:8080/`. Install with `npm ci` (including build/runtime tooling); the server defaults to loopback and accepts `PORT` and `ATLAS_HOST`. Both local servers handle `POST /api/diagnose` with an `application/json` body such as `{"scenario":"latency"}`. Allowed scenarios are `healthy`, `latency`, `errors` and `saturation`. The response contains the scenario and M2 diagnostic result including source, observation time, citations, uncertainty and approval requirement. Invalid JSON or fields return 400, unsupported methods 405, oversized bodies 413 and incompatible media types 415.
 
 The frontend and endpoint use deterministic simulated telemetry. The default server has no model provider configured and needs no credentials. Automated tests inject an adapter to exercise the evidence-constrained AI selection path, deadline and fallback. Serving only the static `dist/` directory provides the local rule assessment. Server confirmation requires the Node handler. No production hosting is configured.
 
