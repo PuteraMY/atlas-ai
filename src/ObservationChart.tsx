@@ -30,7 +30,7 @@ export function ObservationChart({ samples, metric, index, ms, onIndex, cursor }
   const cited = snapshot([item]).find(e => e.metric === metric)!;
   const text = `${item.time} · ${value(item[metric])} · ${ms ? 'Ambang' : 'Threshold'} ${value(threshold)}`;
 
-  return <section id="signals" className="panel signals" aria-labelledby="signal-title">
+  return <section id="signals" tabIndex={-1} className="panel signals" aria-labelledby="signal-title">
     <div className="panel-head">
       <div><p className="label">{ms ? 'Isyarat diperhatikan' : 'Observed signal'}</p>
         <h2 id="signal-title">{metricLabel(metric, ms)}</h2></div>

@@ -59,7 +59,7 @@ export function DiagnosisPanel({ baseline, ms, onCite }: { baseline: DiagnosisRe
 
   const retry = assessment.status === 'failed' || assessment.status === 'timeout'
     || (assessment.status === 'success' && ['timeout', 'provider-error', 'invalid-output'].includes(result.fallbackReason));
-  return <section id="assessment" className="panel diagnosis" aria-labelledby="diagnosis-heading">
+  return <section id="assessment" tabIndex={-1} className="panel diagnosis" aria-labelledby="diagnosis-heading">
     <div className="panel-head">
       <div><p className="label accent">{ms ? 'Penyiasat AI' : 'AI Investigator'}</p>
         <h2 id="diagnosis-heading">{ms ? 'Penilaian insiden' : 'Incident assessment'}</h2></div>

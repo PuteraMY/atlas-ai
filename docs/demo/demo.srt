@@ -1,0 +1,55 @@
+1
+00:00:01,245 --> 00:00:09,745
+When a cloud service starts failing, responders need more than another chart.
+
+2
+00:00:10,400 --> 00:00:18,900
+ATLAS connects each finding to the observation behind it. This dashboard uses simulated telemetry, not a live cloud account.
+
+3
+00:00:23,071 --> 00:00:31,571
+Here is a simulated error surge. We can play the incident forward, pause it, and seek to an exact observation.
+
+4
+00:00:33,012 --> 00:00:41,512
+Moving the cursor manually stops playback. The timeline contains twelve observations spaced five minutes apart.
+
+5
+00:00:45,455 --> 00:00:53,955
+The topology groups the available infrastructure signals. It does not infer real service dependencies.
+
+6
+00:00:57,509 --> 00:01:06,009
+Selecting CPU changes the chart while preserving the observation time. We can use that context to compare signals without confusing correlation with cause.
+
+7
+00:01:09,470 --> 00:01:17,970
+The investigator cites the first observed threshold crossing. At nine forty, errors reached six point one percent against a five percent threshold.
+
+8
+00:01:23,082 --> 00:01:31,582
+Selecting that citation moves the cursor to the source observation. The actual crossing could have occurred between samples, and a root cause is not proven.
+
+9
+00:01:36,517 --> 00:01:45,017
+Checking on the server sends a scenario identifier to the same origin Node application. The server validates it and uses deterministic rules.
+
+10
+00:01:50,096 --> 00:01:58,596
+The browser can investigate locally even when the server is unavailable. This release does not activate an experimental model or take action on infrastructure.
+
+11
+00:02:03,507 --> 00:02:12,007
+Offline provider experiments accepted zero model selections across thirty-six local CPU attempts. All thirty-six used the rules fallback.
+
+12
+00:02:17,109 --> 00:02:25,609
+That is a synthetic fixture result, not general incident accuracy. The rules baseline remains operational independently of model qualification.
+
+13
+00:02:30,525 --> 00:02:39,025
+The same investigation is available in English and Bahasa Melayu. The evidence stays tied to the same observation.
+
+14
+00:02:42,054 --> 00:02:50,554
+ATLAS focuses on reproducible investigation: inspect the signal, follow the evidence, and keep infrastructure changes under human control.

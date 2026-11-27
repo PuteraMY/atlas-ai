@@ -1,5 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { assess, type SelectCheck } from './assessment';
+import type { SelectCheck } from './assessment';
+import { assess } from './hybrid-assessment';
 import { diagnosisPath, isDiagnosisRequest, type DiagnosisError, type DiagnosisResponse } from '../src/diagnosis-contract';
 
 const maxBytes = 256;
@@ -11,7 +12,20 @@ function reply(res: ServerResponse, status: number, body: DiagnosisResponse | Di
 
 export function diagnosisHandler(selectCheck?: SelectCheck) {
   return async (req: IncomingMessage, res: ServerResponse, next: () => void) => {
-    if (req.url?.split('?')[0] !== diagnosisPath) return next();
+    const path = req.url?.split('?')[0];
+    if (path === '/api/healthz' || path === '/api/readyz') {
+      res.setHeader('Cache-Control', 'no-store');
+      if (req.method !== 'GET' && req.method !== 'HEAD') {
+        res.writeHead(405, { Allow: 'GET, HEAD' }).end();
+        return;
+      }
+      // Readiness is for the rules-first process, not an optional model or public ingress.
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(req.method === 'HEAD' ? undefined : JSON.stringify({ status: path === '/api/healthz' ? 'ok' : 'ready' }));
+      return;
+    }
+    if (path !== diagnosisPath) return next();
+    const startedAt = performance.now();
     if (req.method !== 'POST') {
       res.setHeader('Allow', 'POST');
       return reply(res, 405, { error: 'method' });
@@ -20,7 +34,18 @@ export function diagnosisHandler(selectCheck?: SelectCheck) {
       return reply(res, 415, { error: 'media-type' });
     }
 
-    // Count actual bytes so chunked bodies cannot bypass the limit.
+    if (Number(req.headers['content-length']) > maxBytes) {
+      res.setHeader('Connection', 'close');
+      return reply(res, 413, { error: 'too-large' });
+    }
+
+    // Count actual bytes so chunked bodies cannot bypass the limit. Bound the
+    // upload separately so incomplete requests never enter the assessment.
+    const uploadDeadline = setTimeout(() => {
+      if (res.destroyed || res.writableEnded) return;
+      res.setHeader('Connection', 'close');
+      reply(res, 408, { error: 'invalid-request' });
+    }, 1000);
     const chunks: Buffer[] = [];
     let size = 0;
     let input: unknown;
@@ -28,18 +53,30 @@ export function diagnosisHandler(selectCheck?: SelectCheck) {
       for await (const chunk of req.iterator({ destroyOnReturn: false })) {
         size += chunk.length;
         if (size > maxBytes) {
-          req.resume();
+          if (res.writableEnded || res.destroyed) return;
+          res.setHeader('Connection', 'close');
           return reply(res, 413, { error: 'too-large' });
         }
         chunks.push(chunk);
       }
       input = JSON.parse(Buffer.concat(chunks).toString('utf8'));
     } catch {
-      if (!res.destroyed) reply(res, 400, { error: 'invalid-request' });
+      if (!res.destroyed && !res.writableEnded) reply(res, 400, { error: 'invalid-request' });
       return;
+    } finally {
+      clearTimeout(uploadDeadline);
     }
+    if (res.destroyed || res.writableEnded) return;
     if (!isDiagnosisRequest(input)) return reply(res, 400, { error: 'invalid-request' });
-    const response = await assess(input, selectCheck);
-    if (!res.destroyed) reply(res, 200, response);
+    const client = new AbortController();
+    const disconnect = () => client.abort();
+    res.once('close', disconnect);
+    try {
+      if (res.destroyed) return;
+      const response = await assess(input, selectCheck, client.signal, startedAt);
+      if (!res.destroyed) reply(res, 200, response);
+    } finally {
+      res.off('close', disconnect);
+    }
   };
 }

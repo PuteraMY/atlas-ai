@@ -11,7 +11,8 @@ export default defineConfig({
     viewport: { width: 1440, height: 1000 },
   },
   webServer: {
-    command: 'npm run build && npx --no-install vite preview --host 127.0.0.1 --port 4197 --strictPort',
+    command: 'npm run build && npm start',
+    env: { ATLAS_HOST: '127.0.0.1', PORT: '4197' },
     url: baseURL,
     reuseExistingServer: false,
   },
