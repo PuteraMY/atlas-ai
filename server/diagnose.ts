@@ -13,6 +13,15 @@ function reply(res: ServerResponse, status: number, body: DiagnosisResponse | Di
 }
 
 export function diagnosisHandler(selectCheck?: SelectCheck) {
+  // Hold the slot until the adapter itself settles, including after a client timeout.
+  // An uncooperative local adapter can consume its slots but cannot grow an unbounded queue.
+  let running = 0;
+  const bounded: SelectCheck | undefined = selectCheck && (async (evidence, signal) => {
+    if (signal.aborted || running >= 4) throw new Error('Local adapter unavailable');
+    running++;
+    try { return await selectCheck(evidence, signal); }
+    finally { running--; }
+  });
   return async (req: IncomingMessage, res: ServerResponse, next: () => void) => {
     const path = req.url?.split('?')[0];
     if (path === '/api/healthz' || path === '/api/readyz') {
@@ -75,7 +84,7 @@ export function diagnosisHandler(selectCheck?: SelectCheck) {
     res.once('close', disconnect);
     try {
       if (res.destroyed) return;
-      const response = await assess(input, selectCheck, client.signal, startedAt);
+      const response = await assess(input, bounded, client.signal, startedAt);
       if (!res.destroyed) {
         res.setHeader('Vary', 'Accept');
         if (req.headers.accept?.trim().toLowerCase() === diagnosisV2MediaType) {
