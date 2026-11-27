@@ -1,0 +1,13 @@
+{
+  "seed": 6112701,
+  "cases": 192,
+  "pairs": 96,
+  "protocolCommits": [
+    "a77f6f3",
+    "f196d12"
+  ],
+  "sha256": {
+    "inputs": "78162f415865bfd1e5491be696f8006a9aa8758d6e14d3611b7d831ea1e255ba",
+    "labels": "a4a64da3ad749a9b0ea99b91cf7a93aa96a68a5e37624ad089d22c7885e98353"
+  }
+}
