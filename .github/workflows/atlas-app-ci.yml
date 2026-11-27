@@ -27,6 +27,8 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci --no-audit --no-fund
+      - name: Verify recovered experiments and protected holdout
+        run: sha256sum --quiet --check evaluation/phase6a/recovery.sha256
       - run: npm run typecheck
       - run: npm run lint
       - run: npm test

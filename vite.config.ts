@@ -11,5 +11,5 @@ export default defineConfig({
       configurePreviewServer(server) { server.middlewares.use(diagnosisHandler()); },
     },
   ],
-  test: { environment: 'node', include: ['src/**/*.test.ts', 'evaluation/**/*.test.ts'] },
+  test: { environment: 'node', include: ['src/**/*.test.ts', 'server/**/*.test.ts', 'evaluation/**/*.test.ts'] },
 });
