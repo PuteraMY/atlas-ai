@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test';
+// The existing client aborts an unanswered diagnosis request after five seconds.
+const diagnosisRequestDeadlineMs = 5_000;
 
 test('rejects a mismatched server reply and preserves the cited observation through retry', async ({ page }) => {
   await page.goto('/');
@@ -78,6 +80,34 @@ test('pausing replay freezes the cursor until playback resumes', async ({ page }
   await expect.poll(async () => Number(await progress.getAttribute('value'))).toBeGreaterThan(Number(pausedAt));
 });
 
+test('replay stops on the final tick and restarts from the first observation', async ({ page }) => {
+  await page.clock.install();
+  await page.goto('/');
+  const cursor = page.getByRole('slider');
+  await cursor.press('ArrowLeft');
+  await expect(cursor).toHaveValue('10');
+  const play = page.getByRole('button', { name: 'Play replay' });
+  await play.click();
+  await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible();
+  await page.clock.runFor(900);
+  await expect(cursor).toHaveValue('11');
+  await expect(play).toBeVisible({ timeout: 500 });
+  await play.click();
+  await expect(cursor).toHaveValue('0');
+});
+
+test('reset restores the latest healthy observation and keeps keyboard focus', async ({ page }) => {
+  await page.goto('/');
+  const play = page.getByRole('button', { name: 'Play replay' });
+  await play.click();
+  await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible();
+  const reset = page.getByRole('button', { name: 'Reset scenario' });
+  await reset.press('Enter');
+  await expect(play).toBeVisible();
+  await expect(page.getByRole('slider')).toHaveValue('11');
+  await expect(reset).toBeFocused();
+});
+
 test('offers retry after a validated provider fallback', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Error surge', exact: true }).click();
@@ -92,6 +122,81 @@ test('offers retry after a validated provider fallback', async ({ page }) => {
   await expect(page.getByRole('status')).toContainText('AI inference is disabled');
 });
 
+test('moves the cloud layers in opposite directions with a mouse and clears motion on leave', async ({ page }) => {
+  await page.goto('/');
+  const hero = page.locator('.cloud-hero');
+  const bounds = (await hero.boundingBox())!;
+  const layers = hero.locator('.cloud-hero__near, .cloud-hero__far');
+  const offsets = () => layers.evaluateAll(nodes => nodes.map(node => new DOMMatrix(getComputedStyle(node).transform).m41));
+  await page.mouse.move(bounds.x + bounds.width * 0.8, bounds.y + bounds.height * 0.7);
+  await expect.poll(async () => {
+    const [far, near] = await offsets();
+    return far < -0.5 && near > 2;
+  }).toBe(true);
+  await page.mouse.move(0, 0);
+  await expect.poll(offsets).toEqual([0, 0]);
+});
+
+test('resets active cloud parallax when reduced motion is enabled', async ({ page }) => {
+  await page.goto('/');
+  const hero = page.locator('.cloud-hero');
+  const art = hero.locator('.cloud-hero__art');
+  const offset = () => art.evaluate(node => (node as SVGElement).style.getPropertyValue('--cloud-x'));
+  const bounds = (await hero.boundingBox())!;
+  await page.mouse.move(bounds.x + bounds.width * 0.8, bounds.y + bounds.height * 0.7);
+  await expect.poll(offset).not.toBe('');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect.poll(offset).toBe('');
+  await page.mouse.move(bounds.x + bounds.width * 0.2, bounds.y + bounds.height * 0.7);
+  await expect(hero.locator('.cloud-hero__near')).toHaveCSS('transform', 'none');
+  expect(await offset()).toBe('');
+});
+
+test('keeps the bilingual dashboard within the viewport at competition widths', async ({ page }, info) => {
+  test.setTimeout(60_000);
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+  await page.goto('/');
+  for (const width of [320, 390, 768, 1024, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const language of ['en', 'ms']) {
+      if (language === 'ms') await page.getByRole('button', { name: 'Switch language to Bahasa Melayu' }).click();
+      await expect(page.locator('html')).toHaveAttribute('lang', language);
+      const desktop = page.locator('.sidebar');
+      const drawerTrigger = page.locator('.drawer-trigger');
+      if (width < 801) {
+        await expect(desktop).toBeHidden();
+        await expect(drawerTrigger).toBeVisible();
+        await drawerTrigger.click();
+        const drawer = page.getByRole('dialog', { name: language === 'ms' ? 'Menu senario' : 'Scenario menu' });
+        await expect(drawer).toBeVisible();
+        await page.keyboard.press('Escape');
+        await expect(drawer).toBeHidden();
+      } else {
+        await expect(desktop).toBeVisible();
+        await expect(drawerTrigger).toBeHidden();
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), `${width}px ${language}`).toBeLessThanOrEqual(width);
+      await page.screenshot({ path: info.outputPath(`${width}-${language}.png`), animations: 'disabled' });
+    }
+    await page.getByRole('button', { name: /Tukar bahasa ke bahasa Inggeris/ }).click();
+  }
+  expect(errors).toEqual([]);
+});
+
+test('moves keyboard focus from the mobile drawer to the linked section', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Open scenario menu' }).press('Enter');
+  const drawer = page.getByRole('dialog');
+  await drawer.getByRole('link', { name: 'Incident assessment' }).press('Enter');
+  await expect(drawer).toBeHidden();
+  await expect(page).toHaveURL(/#assessment$/);
+  await expect(page.getByRole('region', { name: 'Incident assessment' })).toBeFocused();
+  await expect(page.getByRole('button', { name: 'Play replay' })).toHaveCSS('min-height', '44px');
+});
+
 test('captures the desktop rehearsal', async ({ page }, info) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Error surge', exact: true }).click();
@@ -101,17 +206,48 @@ test('captures the desktop rehearsal', async ({ page }, info) => {
   await page.screenshot({ path: info.outputPath('desktop-en.png'), fullPage: true, animations: 'disabled' });
 });
 
+test.describe('390px mobile rehearsal', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  test('keeps the cloud illustration static on touch without reduced motion', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto('/');
+    const hero = page.locator('.cloud-hero');
+    await expect(hero).toBeVisible();
+    expect(await page.evaluate(() => matchMedia('(pointer: coarse)').matches)).toBe(true);
+    await hero.tap();
+    await expect(hero.locator('.cloud-hero__near')).toHaveCSS('transform', 'none');
+    expect(await hero.locator('.cloud-hero__art').evaluate(node => (node as SVGElement).style.getPropertyValue('--cloud-x'))).toBe('');
+  });
+
+  test('captures the error surge and verifies evidence alignment', async ({ page }, info) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Open scenario menu' }).tap();
+    const reset = page.getByRole('dialog').getByRole('button', { name: 'Reset scenario' });
+    await expect(reset).toHaveCSS('width', '44px');
+    await expect(reset).toHaveCSS('height', '44px');
+    await page.screenshot({ path: info.outputPath('mobile-390-drawer.png'), animations: 'disabled' });
+    await page.getByRole('button', { name: 'Error surge', exact: true }).tap();
+    await page.getByRole('button', { name: /synthetic:errors:09:55/ }).tap();
+    await expect(page.getByRole('slider')).toHaveAttribute('aria-valuetext', '09:55 · 11.8% · Threshold 5%');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.screenshot({ path: info.outputPath('mobile-390-en.png'), fullPage: true, animations: 'disabled' });
+  });
+});
+
 test.describe('narrow mobile rehearsal', () => {
   test.use({ viewport: { width: 320, height: 740 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
   test('keeps keyboard evidence usable offline and translates an in-flight deadline', async ({ page, context }, info) => {
+    await page.clock.install();
     await page.goto('/');
+    await page.getByRole('button', { name: 'Open scenario menu' }).tap();
     await page.getByRole('button', { name: 'CPU saturation', exact: true }).tap();
     await page.route('**/api/diagnose', () => {}, { times: 1 });
     await page.getByRole('button', { name: 'Check on server' }).tap();
     await expect(page.getByRole('status')).toContainText('Checking evidence');
     await page.getByRole('button', { name: 'Switch language to Bahasa Melayu' }).tap();
     await expect(page.getByRole('status')).toContainText('Menyemak bukti');
-    await expect(page.getByRole('status')).toContainText('Masa semakan pelayan tamat', { timeout: 8500 });
+    await page.clock.fastForward(diagnosisRequestDeadlineMs);
+    await expect(page.getByRole('status')).toContainText('Masa semakan pelayan tamat');
     await context.setOffline(true);
     await page.getByRole('button', { name: 'Cuba semula' }).tap();
     await expect(page.getByRole('status')).toContainText('Semakan pelayan gagal');
