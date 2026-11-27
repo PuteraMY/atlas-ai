@@ -1,0 +1,16 @@
+{
+  "source": "published-phase2c-development",
+  "metrics": [
+    "latency",
+    "errors",
+    "cpu"
+  ],
+  "examples": 51,
+  "weights": [
+    -0.9126851433124127,
+    1.217009330263173,
+    3.631784822734632,
+    -1.2578252645786525,
+    1.9112701165852033
+  ]
+}
