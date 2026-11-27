@@ -2,7 +2,7 @@
 import { baseline, features, horizons, limits, metrics, usable, type Frame } from './features.ts';
 const sizes = {train:560, calibration:240} as const;
 const seeds = {train:602911, calibration:360281} as const;
-const families = ['steady','quiet-spike','demand-step','demand-ramp','capacity-flap','latency','errors','cpu','collapse','mixed'];
+const families = ['steady','quiet-spike','demand-step','demand-ramp','capacity-flap','latency','errors','cpu','collapse','mixed','benign-contraction','elastic-rebalance'];
 function generate(split:keyof typeof sizes) {
   let state:number=seeds[split];
   const rand=()=>{state=(Math.imul(1664525,state)+1013904223)>>>0;return state/2**32};
@@ -15,7 +15,7 @@ function generate(split:keyof typeof sizes) {
     const scale=.65+rand()*.95, tail=2+Math.floor(rand()*6), phase=rand()*6;
     const ambient=[100+rand()*180,.15+rand()*1.6,25+rand()*39,500+rand()*850];
     const jitter=.5+.9*rand(), period=1+Math.floor(rand()*3), severity=1+rand()*.7;
-    const incident=families.indexOf(family)>=4, active:boolean[]=[], recovery:boolean[]=[], trueValues:number[][]=[];
+    const incident=['latency','errors','cpu','mixed','collapse','capacity-flap'].includes(family), active:boolean[]=[], recovery:boolean[]=[], trueValues:number[][]=[];
     const samples:Frame[]=[];
     for(let t=0;t<length;t++){
       const load=Math.sin(t/(4+ep%4)+phase)*.7 + noise()*.4;
@@ -30,6 +30,13 @@ function generate(split:keyof typeof sizes) {
       if(family.startsWith('demand-') && t>=onset && (plateau || t<end)){
         const loadup=scale*(family==='demand-step'?1:Math.min(1,(t-onset+1)/7));
         x[3]+=470*loadup; x[0]+=110*loadup; x[2]+=24*loadup; x[1]+=.25*loadup;
+      }
+      if(family==='benign-contraction' && t>=onset && t<end){
+        const fraction=.55*Math.min(1,(t-onset+1)/3);
+        x[3]*=1-fraction; x[2]*=1-.45*fraction; x[0]*=1-.25*fraction;
+      }
+      if(family==='elastic-rebalance' && t>=onset && t<end){
+        x[2]+=25*v; x[3]+=340*v; x[0]+=28*v;
       }
       if(family==='latency'){x[0]+=320*v; x[3]-=60*v;}
       if(family==='errors'){x[1]+=6.1*v; x[3]-=150*v;}
