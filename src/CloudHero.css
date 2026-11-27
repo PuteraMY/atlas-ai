@@ -1,0 +1,59 @@
+.cloud-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  align-items: center;
+  min-height: 214px;
+  margin: 16px 0 18px;
+  padding: 20px clamp(16px, 3vw, 32px);
+  border: 1px solid #344568;
+  border-radius: 12px;
+  background: linear-gradient(115deg, #111a31 25%, #101a33 68%, #172342);
+}
+
+.cloud-hero__copy {
+  min-width: 0;
+  width: 56%;
+}
+
+.cloud-hero__art {
+  position: absolute;
+  z-index: -1;
+  inset-inline-end: 0;
+  inset-block-start: 50%;
+  width: 48%;
+  height: auto;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .cloud-hero__far,
+  .cloud-hero__mid,
+  .cloud-hero__near {
+    transform: translate(calc(var(--cloud-x, 0px) * var(--cloud-depth)), calc(var(--cloud-y, 0px) * var(--cloud-depth)));
+    transition: transform 160ms ease-out;
+  }
+
+  .cloud-hero__far { --cloud-depth: -.35; }
+  .cloud-hero__mid { --cloud-depth: .45; }
+  .cloud-hero__near { --cloud-depth: 1; }
+}
+
+@media (max-width: 940px) {
+  .cloud-hero__copy { width: 100%; }
+  .cloud-hero__art { width: 58%; opacity: .26; }
+}
+
+@media (max-width: 520px) {
+  .cloud-hero { min-height: 0; }
+  .cloud-hero__copy { width: 100%; }
+  .cloud-hero__art {
+    position: static;
+    justify-self: end;
+    width: min(100%, 290px);
+    opacity: .85;
+    transform: none;
+  }
+}
