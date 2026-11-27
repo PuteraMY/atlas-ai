@@ -1,4 +1,7 @@
+import { request as httpRequest } from 'node:http';
 import { expect, test } from '@playwright/test';
+// Allow the existing five-second client timeout plus browser scheduling overhead.
+const deadlineAssertionTimeoutMs = 7_000;
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/');
@@ -36,6 +39,35 @@ test('follows the error incident, inspects citations by keyboard and confirms ag
   await expect(page.getByRole('status')).toContainText('Server confirmed');
 });
 
+test('rules-first preview exposes process probes and validates diagnosis requests', async ({ request }) => {
+  const health = await request.get('/api/healthz');
+  expect(health.status()).toBe(200);
+  expect(await health.json()).toEqual({ status: 'ok' });
+  expect(health.headers()['cache-control']).toBe('no-store');
+  const ready = await request.head('/api/readyz');
+  expect(ready.status()).toBe(200);
+  expect(await ready.text()).toBe('');
+  expect((await request.post('/api/readyz')).status()).toBe(405);
+  expect((await request.post('/api/diagnose', { data: { scenario: 'x'.repeat(256) } })).status()).toBe(413);
+  expect((await request.post('/api/diagnose', { data: { scenario: 'invalid' } })).status()).toBe(400);
+  expect((await request.post('/api/diagnose', { data: { scenario: 'errors' } })).status()).toBe(200);
+});
+
+test('preview bounds incomplete diagnosis uploads', async ({ baseURL }) => {
+  const status = await new Promise<number | undefined>((resolve, reject) => {
+    const req = httpRequest(new URL('/api/diagnose', baseURL), {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'Content-Length': '21' },
+    }, res => {
+      res.resume();
+      res.once('end', () => { resolve(res.statusCode); req.destroy(); });
+    });
+    req.once('error', reject);
+    req.setTimeout(4_000, () => req.destroy(new Error('No upload deadline response')));
+    req.write('{');
+  });
+  expect(status).toBe(408);
+});
+
 test('keeps the local finding through a network failure and a successful retry', async ({ page, context }) => {
   await page.getByRole('button', { name: 'Error surge', exact: true }).click();
   await context.setOffline(true);
@@ -45,6 +77,42 @@ test('keeps the local finding through a network failure and a successful retry',
   await context.setOffline(false);
   await page.getByRole('button', { name: 'Retry server check' }).click();
   await expect(page.getByRole('status')).toContainText('Server confirmed');
+});
+
+test('desktop sidebar collapses by keyboard and moves its active indicator', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const sidebar = page.locator('.sidebar');
+  const toggle = sidebar.locator('.sidebar-toggle');
+  const indicator = sidebar.locator('.scenario-indicator');
+  const shell = page.locator('.shell');
+  await expect(shell).toHaveCSS('transition-property', 'grid-template-columns');
+  await expect(shell).toHaveCSS('transition-timing-function', 'cubic-bezier(0.22, 1.14, 0.36, 1)');
+  await expect(toggle).toHaveAccessibleName('Collapse sidebar');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await expect(indicator).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)');
+  await toggle.focus();
+  await page.keyboard.press('Enter');
+  await expect(toggle).toBeFocused();
+  await expect(toggle).toHaveAccessibleName('Expand sidebar');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  const errors = sidebar.getByRole('button', { name: 'Error surge', exact: true });
+  await expect(errors).toHaveAttribute('title', 'Error surge');
+  await expect(errors.locator('.nav-text')).toBeHidden();
+  await expect(indicator).toHaveCSS('transition-property', 'transform');
+  await errors.click();
+  await expect(errors).toHaveAttribute('aria-pressed', 'true');
+  await expect(indicator).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 108)');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(indicator).toHaveCSS('transition-duration', '0s');
+  await page.getByRole('button', { name: /Switch language to Bahasa Melayu/ }).click();
+  await expect(toggle).toHaveAccessibleName('Kembangkan bar sisi');
+  const selected = sidebar.getByRole('button', { name: 'Lonjakan ralat', exact: true });
+  await expect(selected).toHaveAttribute('title', 'Lonjakan ralat');
+  await expect(sidebar.getByRole('link', { name: 'Penjelajah isyarat' })).toHaveAttribute('title', 'Penjelajah isyarat');
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await expect(selected.locator('.nav-text')).toBeVisible();
+  await expect(selected).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('switching scenarios during a pending check restores the new local result', async ({ page }) => {
@@ -60,17 +128,42 @@ test('switching scenarios during a pending check restores the new local result',
 test('labels a client deadline and allows a fresh confirmation', async ({ page }) => {
   await page.route('**/api/diagnose', () => {}, { times: 1 });
   await page.getByRole('button', { name: 'Check on server' }).click();
-  await expect(page.getByRole('status')).toContainText('Server check timed out', { timeout: 8500 });
+  await expect(page.getByRole('status')).toContainText('Server check timed out', { timeout: deadlineAssertionTimeoutMs });
   await page.getByRole('button', { name: 'Retry server check' }).click();
   await expect(page.getByRole('status')).toContainText('Server confirmed');
 });
 
 test.describe('mobile Bahasa Melayu', () => {
   test.use({ viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
+  test('keeps keyboard focus in the scenario drawer and returns it on dismissal', async ({ page }) => {
+    const trigger = page.getByRole('button', { name: 'Open scenario menu' });
+    const drawer = page.getByRole('dialog', { name: 'Scenario menu' });
+    await expect(page.getByRole('button', { name: 'Error surge', exact: true })).toBeHidden();
+    await trigger.focus();
+    await page.keyboard.press('Enter');
+    await expect(drawer.getByRole('button', { name: 'Close scenario menu' })).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(drawer.getByRole('button', { name: 'Reset scenario' })).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(drawer).toBeHidden();
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    await expect(trigger).toBeFocused();
+    await trigger.tap();
+    await drawer.getByRole('link', { name: 'Signal explorer' }).tap();
+    await expect(drawer).toBeHidden();
+    await expect(page).toHaveURL(/#signals$/);
+  });
+
   test('inspects a touched observation, follows citations and recovers with reduced motion', async ({ page }) => {
     await page.getByRole('button', { name: 'Switch language to Bahasa Melayu' }).tap();
     await expect(page.locator('html')).toHaveAttribute('lang', 'ms');
-    await page.getByRole('button', { name: 'Lonjakan ralat', exact: true }).tap();
+    const trigger = page.getByRole('button', { name: 'Buka menu senario' });
+    await trigger.tap();
+    const drawer = page.getByRole('dialog', { name: 'Menu senario' });
+    await expect(drawer).toBeVisible();
+    await drawer.getByRole('button', { name: 'Lonjakan ralat', exact: true }).tap();
+    await expect(drawer).toBeHidden();
+    await expect(trigger).toBeFocused();
     await expect(page.locator('.replay')).toHaveCSS('animation-name', 'none');
     await expect(page.locator('.scenario').first()).toHaveCSS('transition-duration', '0s');
     await expect(page.getByRole('heading', { name: 'Kegagalan permintaan meningkat' })).toBeVisible();
