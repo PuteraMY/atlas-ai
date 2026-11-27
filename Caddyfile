@@ -22,6 +22,8 @@
 	}
 	reverse_proxy 127.0.0.1:8080 {
 		header_up X-Atlas-Principal {http.auth.user.id}
+		header_up X-Atlas-Ingress-Token {$ATLAS_INGRESS_TOKEN}
+		header_up -Authorization
 		header_up -Forwarded
 		transport http {
 			dial_timeout 2s

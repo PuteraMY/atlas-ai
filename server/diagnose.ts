@@ -3,10 +3,12 @@ import type { SelectCheck } from './assessment';
 import { assess } from './hybrid-assessment';
 import { diagnosisPath, isDiagnosisRequest, type DiagnosisError, type DiagnosisResponse } from '../src/diagnosis-contract';
 
+import { diagnosisV2, diagnosisV2MediaType } from './diagnosis-v2';
+
 const maxBytes = 256;
 
-function reply(res: ServerResponse, status: number, body: DiagnosisResponse | DiagnosisError) {
-  res.writeHead(status, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+function reply(res: ServerResponse, status: number, body: DiagnosisResponse | DiagnosisError, mediaType = 'application/json') {
+  res.writeHead(status, { 'Content-Type': mediaType, 'Cache-Control': 'no-store' });
   res.end(JSON.stringify(body));
 }
 
@@ -74,7 +76,12 @@ export function diagnosisHandler(selectCheck?: SelectCheck) {
     try {
       if (res.destroyed) return;
       const response = await assess(input, selectCheck, client.signal, startedAt);
-      if (!res.destroyed) reply(res, 200, response);
+      if (!res.destroyed) {
+        res.setHeader('Vary', 'Accept');
+        if (req.headers.accept?.trim().toLowerCase() === diagnosisV2MediaType) {
+          reply(res, 200, diagnosisV2(response), diagnosisV2MediaType);
+        } else reply(res, 200, response);
+      }
     } finally {
       res.off('close', disconnect);
     }

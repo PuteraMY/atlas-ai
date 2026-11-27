@@ -34,7 +34,7 @@ export async function assess(request: DiagnosisRequest, selectCheck?: SelectChec
     const selection = await Promise.race([selectCheck(structuredClone(baseline.evidence), controller.signal), timeout]);
     if (controller.signal.aborted || performance.now() >= expiresAt) return fallback('timeout');
     const verified = selectInvestigation(samples, baseline, selection);
-    if (performance.now() >= startedAt + 5000) return fallback('timeout');
+    if (controller.signal.aborted || performance.now() >= expiresAt) return fallback('timeout');
     return verified ? { scenario, ...verified } : fallback('invalid-output');
   } catch {
     return fallback(controller.signal.aborted || performance.now() >= expiresAt ? 'timeout' : 'provider-error');
