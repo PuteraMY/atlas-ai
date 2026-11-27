@@ -1,0 +1,31 @@
+{
+	admin off
+	skip_install_trust
+	auto_https disable_redirects
+	servers {
+		max_header_size 8KiB
+		timeouts {
+			read_header 3s
+			read_body 8s
+			write 15s
+			idle 15s
+		}
+	}
+}
+
+{$ATLAS_SITE:https://localhost:8443} {
+	bind {$ATLAS_INGRESS_BIND:127.0.0.1}
+	tls {$ATLAS_TLS_ISSUER:internal}
+	header Strict-Transport-Security "max-age=31536000"
+	basicauth {
+		judge {$ATLAS_JUDGE_HASH}
+	}
+	reverse_proxy 127.0.0.1:8080 {
+		header_up X-Atlas-Principal {http.auth.user.id}
+		header_up -Forwarded
+		transport http {
+			dial_timeout 2s
+			response_header_timeout 6s
+		}
+	}
+}
