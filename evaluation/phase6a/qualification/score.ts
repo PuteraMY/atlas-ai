@@ -7,7 +7,8 @@ import { fileURLToPath } from 'node:url';
 import { chronoBaseline, shipped } from '../../temporal-selector';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
-const [stage, destination] = process.argv.slice(2);
+const [stage, destination, representation = 'raw'] = process.argv.slice(2);
+if (!['raw', 'canonical-utc'].includes(representation)) throw Error('Unknown clock representation');
 if (!['numeric', 'hybrid', 'language'].includes(stage) || !destination) {
   throw Error('Usage: tsx score.ts numeric|hybrid|language output.json');
 }
@@ -23,6 +24,14 @@ const wire = readFileSync(resolve(root, 'inputs.json'));
 const manifest = JSON.parse(readFileSync(resolve(root, 'manifest.json'), 'utf8'));
 if (createHash('sha256').update(wire).digest('hex') !== manifest.sha256.inputs) throw Error('Holdout bytes changed');
 const episodes: Episode[] = JSON.parse(wire.toString());
+if (representation === 'canonical-utc') {
+  for (const { samples } of episodes) for (const row of samples) {
+    const instant = Date.parse(row.time);
+    if (!Number.isFinite(instant)) throw Error('Unparseable UTC observation');
+    row.time = new Date(instant).toISOString();
+    if (instant !== Date.parse(row.time)) throw Error('UTC projection changed time');
+  }
+}
 const metrics: Metric[] = ['latency', 'errors', 'cpu'];
 const cuts = { latency: 450, errors: 5, cpu: 85 };
 const directory = new URL('../', import.meta.url);
