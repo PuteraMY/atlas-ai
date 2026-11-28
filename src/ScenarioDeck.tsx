@@ -1,6 +1,7 @@
 import { Activity, AudioWaveform, Cpu, Gauge, ShieldCheck } from 'lucide-react';
 import { analyze, generateTelemetry, scenarios, type Scenario } from './engine';
-import { scenarioLabels, severityLabel } from './replay';
+import { scenarioLabels, severityLabel, storyMetric } from './replay';
+import { Sparkline } from './ObservationChart';
 
 const glyphs = { healthy: Activity, latency: Gauge, errors: AudioWaveform, saturation: Cpu };
 
@@ -26,7 +27,8 @@ export function ScenarioDeck({
         {scenarios.map((candidate, position) => {
           const Icon = glyphs[candidate];
           const chosen = scenario === candidate;
-          const severity = analyze(generateTelemetry(candidate)).severity;
+          const samples = generateTelemetry(candidate);
+          const severity = analyze(samples).severity;
           const label = scenarioLabels[candidate][ms ? 1 : 0];
           return (
             <button
@@ -41,6 +43,9 @@ export function ScenarioDeck({
               <span className="case-deck-count">0{position + 1}</span>
               <Icon size={18} aria-hidden="true" />
               <span className="case-deck-name">{label}<small>{severityLabel(severity, ms)}</small></span>
+              <span className="case-deck-spark" aria-hidden="true">
+                <Sparkline values={samples.map((sample) => sample[storyMetric(candidate)])} />
+              </span>
               <span className="case-deck-indicator" aria-hidden="true" />
             </button>
           );
