@@ -1,4 +1,4 @@
-# atlas-ai
+# ATLAS AI
 ATLAS AI is an evidence-first cloud incident investigation prototype. When a dashboard shows a spike but not why it matters, ATLAS links the assessment to the exact sampled observation. Operators and trainees can replay synthetic incidents, trace cited signals on a simulated topology, and inspect uncertainty before deciding what to check next. It does not connect to live cloud telemetry or execute remediation.
 
 ```mermaid
@@ -9,6 +9,10 @@ flowchart LR
   Rules -->|Validated assessment| Browser
   Research[Offline AI evaluation] -. not on production path .-> Rules
 ```
+
+## Competition review
+
+Choose **Start investigation** to open the error-surge replay. Select the first threshold crossing, compare it with the latest cited observation and request server confirmation. English and Bahasa Melayu use the same evidence and thresholds. The portable owner preview includes the local replay and fallback. The Node version also serves the confirmation API. [Screenshots, review instructions and competition description](docs/PHASE6C_RELEASE.md) · [Frozen model qualification](docs/PHASE6A.md)
 
 ## Run the diagnostic replay locally
 

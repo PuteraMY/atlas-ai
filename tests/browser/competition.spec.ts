@@ -273,3 +273,16 @@ test.describe('narrow mobile rehearsal', () => {
     await expect(page.getByRole('slider')).toHaveValue('0');
   });
 });
+
+test('starts the featured investigation and traces its advisory to the source', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Start investigation' }).press('Enter');
+  await expect(page.getByRole('heading', { name: 'Error surge' })).toBeVisible();
+  await expect(page).toHaveURL(/#assessment$/);
+  await page.getByRole('button', { name: /First threshold crossing/ }).click();
+  await expect(page.getByRole('slider')).toHaveAttribute('aria-valuetext', /09:40 · 6.1%/);
+  await page.getByRole('link', { name: 'Inspect observation' }).press('Enter');
+  const cursor = page.getByRole('slider');
+  await expect(cursor).toBeFocused();
+  await expect(cursor).toHaveAttribute('aria-valuetext', '09:55 · 11.8% · Threshold 5%');
+});

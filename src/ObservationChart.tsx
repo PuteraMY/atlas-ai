@@ -42,6 +42,9 @@ export function ObservationChart({ samples, metric, index, ms, onIndex, cursor }
       <div aria-hidden="true" className="y-axis mono">{[max, max / 2, 0].map(n => <span key={n}>{value(n)}</span>)}</div>
       <div className="plot-area">
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="signal-area" x2="0%" y2="100%">
+          <stop stopColor="#a86bfa" stopOpacity=".47"/><stop offset="1" stopColor="#865dd6" stopOpacity=".035"/>
+        </linearGradient></defs>
         {[0,25,50,75,100].map(n => <line key={n} className="gridline" x1="0" x2="100" y1={n} y2={n}/>)}
         <polygon points={`0,100 ${points} 100,100`} className="chart-fill"/>
         <line className="threshold" x1="0" x2="100" y1={y(threshold)} y2={y(threshold)}/>
