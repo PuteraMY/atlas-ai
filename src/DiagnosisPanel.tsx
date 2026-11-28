@@ -121,6 +121,21 @@ export function DiagnosisPanel({
           {hasEvidence ? statusText[assessment.status] : serverStatus['missing-data']}
         </p>
         {hasEvidence && (
+          <div className="investigator-steps" role="list" aria-label={ms ? 'Langkah siasatan' : 'Investigation steps'}>
+            {([
+              { label: ms ? 'Semak isyarat' : 'Inspect signal', status: 'done' },
+              { label: ms ? 'Pautkan bukti' : 'Link evidence', status: 'done' },
+              { label: ms ? 'Nilai hipotesis' : 'Review hypothesis', status: 'review' },
+              { label: ms ? 'Kelulusan manusia' : 'Human approval', status: 'pending' },
+            ] as const).map((step, index) => (
+              <div key={step.status + index} role="listitem" className={`investigator-step ${step.status}`}>
+                <span className="step-dot" aria-hidden="true">{step.status === 'done' ? '✓' : index + 1}</span>
+                <span>{step.label}</span>
+              </div>
+            ))}
+          </div>
+        )}
+        {hasEvidence && (
           <div className="diagnosis-grid">
             <div className="evidence">
               <div className="label">

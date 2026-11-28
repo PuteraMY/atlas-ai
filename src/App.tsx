@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import {
   Activity,
   Box,
-  Compass,
   Database,
   Network,
   Play,
@@ -19,7 +18,11 @@ import {
   Cpu,
   Gauge,
   Globe2,
+  BrainCircuit,
   Layers3,
+  Home,
+  Radio,
+  FileText,
   Menu,
   RotateCcw,
   ShieldCheck,
@@ -32,7 +35,11 @@ import { AtlasMark } from './AtlasMark';
 import { CloudHero } from './CloudHero';
 import { DiagnosisPanel } from './DiagnosisPanel';
 import { ExperimentalAILab } from './ExperimentalAILab';
+import { ScenarioDeck } from './ScenarioDeck';
 import { ObservationChart, Sparkline } from './ObservationChart';
+import './visual-refresh.css';
+import './command-deck.css';
+import './reference-dashboard.css';
 import {
   metricLabel,
   metricValue,
@@ -66,10 +73,12 @@ function Replay({
   scenario,
   ms,
   investigate,
+  onScenarioChange,
 }: {
   scenario: Scenario;
   ms: boolean;
   investigate: () => void;
+  onScenarioChange: (next: Scenario) => void;
 }) {
   const samples = useMemo(() => generateTelemetry(scenario), [scenario]);
   const result = useMemo(() => ruleDiagnosis(samples), [samples]);
@@ -80,6 +89,7 @@ function Replay({
   const [playing, setPlaying] = useState(false);
   const cursor = useRef<HTMLInputElement>(null);
   const phase = result.diagnosis.severity;
+  const firstBreach = samples.find((sample) => sample[primary] >= incidentThresholds[primary]);
 
   useEffect(() => {
     if (!playing) return;
@@ -118,13 +128,15 @@ function Replay({
   }
 
   return (
-    <div className="replay">
+    <div className="replay reference-replay">
       <CloudHero>
         <div className="hero">
           <div className="hero-intro">
             <div className="hero-brand">
               <AtlasMark /> ATLAS AI
+              <span className="hero-release-tag">{ms ? 'Ruang kerja demo' : 'Demo workspace'}</span>
             </div>
+            <p className="hero-kicker">{ms ? 'PENYIASATAN BERASASKAN BUKTI' : 'EVIDENCE-FIRST INVESTIGATION'}</p>
             <h1>
               {ms ? 'Kecerdasan awan' : 'Cloud intelligence'}
               <br />
@@ -132,8 +144,8 @@ function Replay({
             </h1>
             <p className="hero-summary">
               {ms
-                ? 'Jejaki isyarat, siasat insiden dan semak bukti dalam satu ruang kerja.'
-                : 'Trace a signal from first breach to a verified, read-only investigation.'}
+                ? 'Mengesan anomali, menjejaki bukti dan membimbing respons insiden awan secara selamat.'
+                : 'Trace cloud anomalies, inspect linked evidence and guide safe incident response.'}
             </p>
             <div className="hero-actions">
               <a href="#assessment" onClick={investigate}>
@@ -146,10 +158,10 @@ function Replay({
               </a>
             </div>
           </div>
-          <div className="hero-facts">
+          <div className="hero-facts" aria-label={ms ? 'Ringkasan data simulasi' : 'Simulated summary'}>
             <span className="source-pill">
               <i />
-              {ms ? 'Mod simulasi' : 'Simulation mode'}
+              {ms ? 'Papan pemuka simulasi' : 'Simulated workspace'}
             </span>
             <div>
               <Network />
@@ -166,10 +178,10 @@ function Replay({
               </span>
             </div>
             <div>
-              <Clock3 />
+              <ShieldCheck />
               <span>
-                <b>{last.time}</b>
-                {ms ? 'Sampel terkini' : 'Latest sample'}
+                <b>{phase === 'healthy' ? '0' : '1'}</b>
+                {ms ? 'Insiden dalam senario' : 'Incidents in scenario'}
               </span>
             </div>
           </div>
@@ -191,6 +203,15 @@ function Replay({
             <Clock3 size={12} />
             {samples[0].time} – {last.time} · {ms ? 'Ulang tayang' : 'Replay window'}
           </p>
+          <div className="incident-context">
+            <span>
+              <small>{ms ? 'Pelanggaran pertama diperhatikan' : 'First observed breach'}</small>
+              <strong>{firstBreach?.time ?? (ms ? 'Tiada' : 'None')}</strong>
+            </span>
+            <a href="#assessment" aria-label={ms ? 'Lihat penilaian dan bukti insiden' : 'View incident assessment and evidence'}>
+              {ms ? 'Semak bukti' : 'View evidence'} <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+          </div>
         </section>
         <div
           className="metrics"
@@ -381,6 +402,7 @@ function Replay({
           </section>
         </div>
       </div>
+      <ScenarioDeck scenario={scenario} ms={ms} onChoose={onScenarioChange} />
       <ExperimentalAILab scenario={scenario} ms={ms} />
     </div>
   );
@@ -433,6 +455,22 @@ export default function App() {
     ] as const;
     return (
       <>
+        <nav className="reference-side-links" aria-label={ms ? 'Navigasi ruang kerja' : 'Workspace navigation'}>
+          {([
+            ['workspace', Home, ms ? 'Gambaran Keseluruhan' : 'Overview'],
+            ['signals', Radio, ms ? 'Pemantauan Simulasi' : 'Simulated monitoring'],
+            ['assessment', ShieldCheck, ms ? 'Insiden & Siasatan' : 'Incidents & evidence'],
+            ['experimental-ai-title', BrainCircuit, 'AI Investigator'],
+            ['incident-replay', Play, ms ? 'Simulasi & Replay' : 'Simulation & replay'],
+            ['case-deck-title', Layers3, ms ? 'Senario Ujian' : 'Test scenarios'],
+            ['actions-title', FileText, ms ? 'Laporan & Bukti' : 'Reports & evidence'],
+          ] as const).map(([id, Icon, label]) => (
+            <a key={id} href={`#${id}`} aria-label={label} title={collapsed ? label : undefined} aria-current={(hash || '#workspace') === `#${id}` ? 'location' : undefined}
+              onClick={(event) => { if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) onDone?.(); }}>
+              <Icon size={17} aria-hidden="true" /><span className="nav-text">{label}</span>
+            </a>
+          ))}
+        </nav>
         <div className="side-head">
           <p className="label">{ms ? 'Senario' : 'Scenarios'}</p>
           <button
@@ -525,10 +563,11 @@ export default function App() {
   }
 
   const topLinks = [
-    ['workspace', Compass, ms ? 'Papan pemuka' : 'Dashboard'],
-    ['incident-replay', Clock3, ms ? 'Insiden' : 'Incidents'],
+    ['workspace', Home, ms ? 'Papan Pemuka' : 'Dashboard'],
+    ['assessment', ShieldCheck, ms ? 'Insiden' : 'Incidents'],
     ['signals', ChartNoAxesColumn, ms ? 'Analisis' : 'Analytics'],
-    ['assessment', ScanLine, ms ? 'Penyiasat AI' : 'AI Investigator'],
+    ['topology', Layers3, ms ? 'Perkhidmatan' : 'Services'],
+    ['experimental-ai-title', BrainCircuit, 'AI Investigator'],
   ] as const;
   return (
     <>
@@ -636,16 +675,30 @@ export default function App() {
           </dialog>
         </div>
         <main id="workspace" tabIndex={-1}>
-          <div className="notice">
-            <span className="demo-tag">
-              <i />
-              {ms ? 'Data simulasi' : 'Simulated data'}
-            </span>
-            <span>
-              {ms ? 'Inferens AI dinyahaktifkan secara lalai untuk diagnosis. Makmal AI eksperimen tersedia di bawah.' : 'AI inference is disabled by default for diagnosis. Experimental AI models are available below.'}
-            </span>
+          <div className="notice" role="group" aria-label={ms ? 'Status ruang kerja' : 'Workspace status'}>
+            <div className="notice-heading">
+              <span className="demo-tag"><i />{ms ? 'DATA SIMULASI' : 'SIMULATED DATA'}</span>
+              <strong>{ms ? 'Pusat penyiasatan' : 'Investigation workspace'}</strong>
+            </div>
+            <div className="notice-statuses">
+              <span className="notice-chip notice-chip-active">
+                <ShieldCheck size={14} aria-hidden="true" />
+                {ms ? 'Enjin bukti M2 aktif' : 'M2 evidence engine active'}
+              </span>
+              <a className="notice-chip notice-chip-ai" href="#experimental-ai-title">
+                <BrainCircuit size={14} aria-hidden="true" />
+                {ms ? '3 model AI eksperimen' : '3 experimental AI models'}
+                <ArrowUpRight size={13} aria-hidden="true" />
+              </a>
+            </div>
             <span className="live-status">
+              <CircleDot size={12} aria-hidden="true" />
               {ms ? 'Telemetri langsung tidak disambungkan' : 'Live telemetry not connected'}
+            </span>
+            <span className="notice-subtext">
+              {ms
+                ? 'Inferens AI dinyahaktifkan untuk diagnosis operasi. Model eksperimen boleh dijalankan secara pilihan.'
+                : 'AI inference is disabled for operational diagnosis. Research models are available on an opt-in basis.'}
             </span>
           </div>
           <Replay
@@ -653,6 +706,7 @@ export default function App() {
             scenario={scenario}
             ms={ms}
             investigate={() => setScenario(scenario === 'healthy' ? 'errors' : scenario)}
+            onScenarioChange={setScenario}
           />
         </main>
       </div>
