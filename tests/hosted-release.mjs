@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict';
 import process from 'node:process';
 import { URL } from 'node:url';
+import { previewProxy } from './preview-proxy.mjs';
 import { chromium } from '@playwright/test';
 
 const site = new URL(process.env.DEMO_URL);
 if (!(site.protocol === 'https:' || site.origin.startsWith('http://127.0.0.1:'))) throw new Error('Use HTTPS outside loopback');
 if (!process.env.DEMO_JUDGE_PASSWORD) throw new Error('A preview password is required');
-const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE });
+const browser = await chromium.launch({ proxy: previewProxy(site), executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE });
 try {
   const anonymous = await browser.newContext();
   const denied = await anonymous.request.get(site.origin);
