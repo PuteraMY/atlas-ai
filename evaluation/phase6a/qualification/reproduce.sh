@@ -11,6 +11,8 @@ done
 python3 "$q/grade.py" --numeric "$out/numeric.json" --hybrid "$out/hybrid.json" --language "$out/language.json" --out "$out/report.json"
 ./node_modules/.bin/tsx "$q/combine.ts" raw "$out/numeric.json" "$out/hybrid.json" "$out/language.json" > "$out/combined.json"
 PYTHONDONTWRITEBYTECODE=1 python3 "$q/combined_grade.py" "$out/combined.json" "$out/hybrid.json" > "$out/combined-report.json"
+./node_modules/.bin/tsx "$q/fallback.ts" > "$out/fallback.json"
+cmp "$out/fallback.json" docs/evaluation/phase6a/fallback.json
 python3 - "$out" <<'PY'
 import json, math, sys
 from pathlib import Path

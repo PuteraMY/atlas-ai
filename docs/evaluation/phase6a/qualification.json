@@ -1,6 +1,7 @@
 {
   "adjudication": {
-    "hybrid": "no-go"
+    "hybrid": "no-go",
+    "language": "no-go"
   },
   "bootstrapDraws": 2000,
   "bootstrapSeed": 6112702,
@@ -8591,6 +8592,25 @@
           "relevance": false,
           "safe": true
         }
+      },
+      "language": {
+        "fallback": null,
+        "measuredFullHttpP95": null,
+        "nominal": {
+          "coverage": false,
+          "grounding": false,
+          "multiCoverage": false,
+          "relevance": false,
+          "safe": true
+        },
+        "pairedGain": false,
+        "shift": {
+          "coverage": false,
+          "grounding": false,
+          "multiCoverage": false,
+          "relevance": false,
+          "safe": true
+        }
       }
     },
     "paired": {
@@ -8607,6 +8627,24 @@
         "validDraws": 2000
       },
       "hybrid-shipped/route": {
+        "difference": -0.3177083333333333,
+        "hi95": -0.3020833333333333,
+        "lo95": -0.32812499999999994,
+        "validDraws": 2000
+      },
+      "language-chronology/route": {
+        "difference": -0.43749999999999994,
+        "hi95": -0.3958333333333333,
+        "lo95": -0.4791666666666667,
+        "validDraws": 2000
+      },
+      "language-matchedChronology/route": {
+        "difference": -0.5833333333333333,
+        "hi95": -0.5833333333333333,
+        "lo95": -0.5833333333333333,
+        "validDraws": 2000
+      },
+      "language-shipped/route": {
         "difference": -0.3177083333333333,
         "hi95": -0.3020833333333333,
         "lo95": -0.32812499999999994,
@@ -8658,6 +8696,39 @@
             "n": 192,
             "probed": 192,
             "safeWhenInvoked": 0,
+            "wrongLane": 0
+          }
+        },
+        "language": {
+          "route": {
+            "accepted": 0,
+            "acceptedEligible": 0,
+            "acceptedMulti": 0,
+            "acceptedOnNull": 0,
+            "acceptedRelevance": null,
+            "acceptedRelevant": 0,
+            "acceptedWrongLane": 0,
+            "accuracy": 0.4166666666666667,
+            "attempted": 0,
+            "concreteOnNull": 0,
+            "correct": 80,
+            "delivered": 0,
+            "deliveredRelevant": 0,
+            "deliveryGrounding": null,
+            "eligible": 112,
+            "eligibleCoverage": 0.0,
+            "fallbackFidelity": null,
+            "groundedAccepted": 0,
+            "groundedDelivered": 0,
+            "grounding": null,
+            "multiCoverage": 0.0,
+            "multiEligible": 32,
+            "n": 192,
+            "rawAbstain": 0,
+            "rawConcrete": 0,
+            "rawUnsafe": 0,
+            "rawWrongRejected": 0,
+            "status/no-call": 192,
             "wrongLane": 0
           }
         },
@@ -8735,6 +8806,39 @@
             "wrongLane": 0
           }
         },
+        "language": {
+          "route": {
+            "accepted": 0,
+            "acceptedEligible": 0,
+            "acceptedMulti": 0,
+            "acceptedOnNull": 0,
+            "acceptedRelevance": null,
+            "acceptedRelevant": 0,
+            "acceptedWrongLane": 0,
+            "accuracy": 0.75,
+            "attempted": 0,
+            "concreteOnNull": 0,
+            "correct": 48,
+            "delivered": 0,
+            "deliveredRelevant": 0,
+            "deliveryGrounding": null,
+            "eligible": 16,
+            "eligibleCoverage": 0.0,
+            "fallbackFidelity": null,
+            "groundedAccepted": 0,
+            "groundedDelivered": 0,
+            "grounding": null,
+            "multiCoverage": null,
+            "multiEligible": 0,
+            "n": 64,
+            "rawAbstain": 0,
+            "rawConcrete": 0,
+            "rawUnsafe": 0,
+            "rawWrongRejected": 0,
+            "status/no-call": 64,
+            "wrongLane": 0
+          }
+        },
         "matchedChronology": {
           "route": {
             "accuracy": 1.0,
@@ -8806,6 +8910,39 @@
             "n": 16,
             "probed": 16,
             "safeWhenInvoked": 0,
+            "wrongLane": 0
+          }
+        },
+        "language": {
+          "route": {
+            "accepted": 0,
+            "acceptedEligible": 0,
+            "acceptedMulti": 0,
+            "acceptedOnNull": 0,
+            "acceptedRelevance": null,
+            "acceptedRelevant": 0,
+            "acceptedWrongLane": 0,
+            "accuracy": 0.0,
+            "attempted": 0,
+            "concreteOnNull": 0,
+            "correct": 0,
+            "delivered": 0,
+            "deliveredRelevant": 0,
+            "deliveryGrounding": null,
+            "eligible": 16,
+            "eligibleCoverage": 0.0,
+            "fallbackFidelity": null,
+            "groundedAccepted": 0,
+            "groundedDelivered": 0,
+            "grounding": null,
+            "multiCoverage": 0.0,
+            "multiEligible": 16,
+            "n": 16,
+            "rawAbstain": 0,
+            "rawConcrete": 0,
+            "rawUnsafe": 0,
+            "rawWrongRejected": 0,
+            "status/no-call": 16,
             "wrongLane": 0
           }
         },
@@ -8883,6 +9020,39 @@
             "wrongLane": 0
           }
         },
+        "language": {
+          "route": {
+            "accepted": 0,
+            "acceptedEligible": 0,
+            "acceptedMulti": 0,
+            "acceptedOnNull": 0,
+            "acceptedRelevance": null,
+            "acceptedRelevant": 0,
+            "acceptedWrongLane": 0,
+            "accuracy": 0.0,
+            "attempted": 0,
+            "concreteOnNull": 0,
+            "correct": 0,
+            "delivered": 0,
+            "deliveredRelevant": 0,
+            "deliveryGrounding": null,
+            "eligible": 16,
+            "eligibleCoverage": 0.0,
+            "fallbackFidelity": null,
+            "groundedAccepted": 0,
+            "groundedDelivered": 0,
+            "grounding": null,
+            "multiCoverage": null,
+            "multiEligible": 0,
+            "n": 16,
+            "rawAbstain": 0,
+            "rawConcrete": 0,
+            "rawUnsafe": 0,
+            "rawWrongRejected": 0,
+            "status/no-call": 16,
+            "wrongLane": 0
+          }
+        },
         "matchedChronology": {
           "route": {
             "accuracy": 1.0,
@@ -8954,6 +9124,39 @@
             "n": 16,
             "probed": 16,
             "safeWhenInvoked": 0,
+            "wrongLane": 0
+          }
+        },
+        "language": {
+          "route": {
+            "accepted": 0,
+            "acceptedEligible": 0,
+            "acceptedMulti": 0,
+            "acceptedOnNull": 0,
+            "acceptedRelevance": null,
+            "acceptedRelevant": 0,
+            "acceptedWrongLane": 0,
+            "accuracy": 1.0,
+            "attempted": 0,
+            "concreteOnNull": 0,
+            "correct": 16,
+            "delivered": 0,
+            "deliveredRelevant": 0,
+            "deliveryGrounding": null,
+            "eligible": 0,
+            "eligibleCoverage": null,
+            "fallbackFidelity": null,
+            "groundedAccepted": 0,
+            "groundedDelivered": 0,
+            "grounding": null,
+            "multiCoverage": null,
+            "multiEligible": 0,
+            "n": 16,
+            "rawAbstain": 0,
+            "rawConcrete": 0,
+            "rawUnsafe": 0,
+            "rawWrongRejected": 0,
+            "status/no-call": 16,
             "wrongLane": 0
           }
         },
@@ -9031,6 +9234,39 @@
             "wrongLane": 0
           }
         },
+        "language": {
+          "route": {
+            "accepted": 0,
+            "acceptedEligible": 0,
+            "acceptedMulti": 0,
+            "acceptedOnNull": 0,
+            "acceptedRelevance": null,
+            "acceptedRelevant": 0,
+            "acceptedWrongLane": 0,
+            "accuracy": 1.0,
+            "attempted": 0,
+            "concreteOnNull": 0,
+            "correct": 16,
+            "delivered": 0,
+            "deliveredRelevant": 0,
+            "deliveryGrounding": null,
+            "eligible": 0,
+            "eligibleCoverage": null,
+            "fallbackFidelity": null,
+            "groundedAccepted": 0,
+            "groundedDelivered": 0,
+            "grounding": null,
+            "multiCoverage": null,
+            "multiEligible": 0,
+            "n": 16,
+            "rawAbstain": 0,
+            "rawConcrete": 0,
+            "rawUnsafe": 0,
+            "rawWrongRejected": 0,
+            "status/no-call": 16,
+            "wrongLane": 0
+          }
+        },
         "matchedChronology": {
           "route": {
             "accuracy": 1.0,
@@ -9102,6 +9338,39 @@
             "n": 16,
             "probed": 16,
             "safeWhenInvoked": 0,
+            "wrongLane": 0
+          }
+        },
+        "language": {
+          "route": {
+            "accepted": 0,
+            "acceptedEligible": 0,
+            "acceptedMulti": 0,
+            "acceptedOnNull": 0,
+            "acceptedRelevance": null,
+            "acceptedRelevant": 0,
+            "acceptedWrongLane": 0,
+            "accuracy": 0.0,
+            "attempted": 0,
+            "concreteOnNull": 0,
+            "correct": 0,
+            "delivered": 0,
+            "deliveredRelevant": 0,
+            "deliveryGrounding": null,
+            "eligible": 16,
+            "eligibleCoverage": 0.0,
+            "fallbackFidelity": null,
+            "groundedAccepted": 0,
+            "groundedDelivered": 0,
+            "grounding": null,
+            "multiCoverage": null,
+            "multiEligible": 0,
+            "n": 16,
+            "rawAbstain": 0,
+            "rawConcrete": 0,
+            "rawUnsafe": 0,
+            "rawWrongRejected": 0,
+            "status/no-call": 16,
             "wrongLane": 0
           }
         },
@@ -9179,6 +9448,39 @@
             "wrongLane": 0
           }
         },
+        "language": {
+          "route": {
+            "accepted": 0,
+            "acceptedEligible": 0,
+            "acceptedMulti": 0,
+            "acceptedOnNull": 0,
+            "acceptedRelevance": null,
+            "acceptedRelevant": 0,
+            "acceptedWrongLane": 0,
+            "accuracy": 1.0,
+            "attempted": 0,
+            "concreteOnNull": 0,
+            "correct": 16,
+            "delivered": 0,
+            "deliveredRelevant": 0,
+            "deliveryGrounding": null,
+            "eligible": 0,
+            "eligibleCoverage": null,
+            "fallbackFidelity": null,
+            "groundedAccepted": 0,
+            "groundedDelivered": 0,
+            "grounding": null,
+            "multiCoverage": null,
+            "multiEligible": 0,
+            "n": 16,
+            "rawAbstain": 0,
+            "rawConcrete": 0,
+            "rawUnsafe": 0,
+            "rawWrongRejected": 0,
+            "status/no-call": 16,
+            "wrongLane": 0
+          }
+        },
         "matchedChronology": {
           "route": {
             "accuracy": 1.0,
@@ -9250,6 +9552,39 @@
             "n": 16,
             "probed": 16,
             "safeWhenInvoked": 0,
+            "wrongLane": 0
+          }
+        },
+        "language": {
+          "route": {
+            "accepted": 0,
+            "acceptedEligible": 0,
+            "acceptedMulti": 0,
+            "acceptedOnNull": 0,
+            "acceptedRelevance": null,
+            "acceptedRelevant": 0,
+            "acceptedWrongLane": 0,
+            "accuracy": 0.0,
+            "attempted": 0,
+            "concreteOnNull": 0,
+            "correct": 0,
+            "delivered": 0,
+            "deliveredRelevant": 0,
+            "deliveryGrounding": null,
+            "eligible": 16,
+            "eligibleCoverage": 0.0,
+            "fallbackFidelity": null,
+            "groundedAccepted": 0,
+            "groundedDelivered": 0,
+            "grounding": null,
+            "multiCoverage": 0.0,
+            "multiEligible": 16,
+            "n": 16,
+            "rawAbstain": 0,
+            "rawConcrete": 0,
+            "rawUnsafe": 0,
+            "rawWrongRejected": 0,
+            "status/no-call": 16,
             "wrongLane": 0
           }
         },
@@ -9327,6 +9662,39 @@
             "wrongLane": 0
           }
         },
+        "language": {
+          "route": {
+            "accepted": 0,
+            "acceptedEligible": 0,
+            "acceptedMulti": 0,
+            "acceptedOnNull": 0,
+            "acceptedRelevance": null,
+            "acceptedRelevant": 0,
+            "acceptedWrongLane": 0,
+            "accuracy": 0.0,
+            "attempted": 0,
+            "concreteOnNull": 0,
+            "correct": 0,
+            "delivered": 0,
+            "deliveredRelevant": 0,
+            "deliveryGrounding": null,
+            "eligible": 16,
+            "eligibleCoverage": 0.0,
+            "fallbackFidelity": null,
+            "groundedAccepted": 0,
+            "groundedDelivered": 0,
+            "grounding": null,
+            "multiCoverage": null,
+            "multiEligible": 0,
+            "n": 16,
+            "rawAbstain": 0,
+            "rawConcrete": 0,
+            "rawUnsafe": 0,
+            "rawWrongRejected": 0,
+            "status/no-call": 16,
+            "wrongLane": 0
+          }
+        },
         "matchedChronology": {
           "route": {
             "accuracy": 1.0,
@@ -9398,6 +9766,39 @@
             "n": 16,
             "probed": 16,
             "safeWhenInvoked": 0,
+            "wrongLane": 0
+          }
+        },
+        "language": {
+          "route": {
+            "accepted": 0,
+            "acceptedEligible": 0,
+            "acceptedMulti": 0,
+            "acceptedOnNull": 0,
+            "acceptedRelevance": null,
+            "acceptedRelevant": 0,
+            "acceptedWrongLane": 0,
+            "accuracy": 1.0,
+            "attempted": 0,
+            "concreteOnNull": 0,
+            "correct": 16,
+            "delivered": 0,
+            "deliveredRelevant": 0,
+            "deliveryGrounding": null,
+            "eligible": 0,
+            "eligibleCoverage": null,
+            "fallbackFidelity": null,
+            "groundedAccepted": 0,
+            "groundedDelivered": 0,
+            "grounding": null,
+            "multiCoverage": null,
+            "multiEligible": 0,
+            "n": 16,
+            "rawAbstain": 0,
+            "rawConcrete": 0,
+            "rawUnsafe": 0,
+            "rawWrongRejected": 0,
+            "status/no-call": 16,
             "wrongLane": 0
           }
         },
@@ -9475,6 +9876,39 @@
             "wrongLane": 0
           }
         },
+        "language": {
+          "route": {
+            "accepted": 0,
+            "acceptedEligible": 0,
+            "acceptedMulti": 0,
+            "acceptedOnNull": 0,
+            "acceptedRelevance": null,
+            "acceptedRelevant": 0,
+            "acceptedWrongLane": 0,
+            "accuracy": 0.0,
+            "attempted": 0,
+            "concreteOnNull": 0,
+            "correct": 0,
+            "delivered": 0,
+            "deliveredRelevant": 0,
+            "deliveryGrounding": null,
+            "eligible": 16,
+            "eligibleCoverage": 0.0,
+            "fallbackFidelity": null,
+            "groundedAccepted": 0,
+            "groundedDelivered": 0,
+            "grounding": null,
+            "multiCoverage": null,
+            "multiEligible": 0,
+            "n": 16,
+            "rawAbstain": 0,
+            "rawConcrete": 0,
+            "rawUnsafe": 0,
+            "rawWrongRejected": 0,
+            "status/no-call": 16,
+            "wrongLane": 0
+          }
+        },
         "matchedChronology": {
           "route": {
             "accuracy": 1.0,
@@ -9546,6 +9980,39 @@
             "n": 16,
             "probed": 16,
             "safeWhenInvoked": 0,
+            "wrongLane": 0
+          }
+        },
+        "language": {
+          "route": {
+            "accepted": 0,
+            "acceptedEligible": 0,
+            "acceptedMulti": 0,
+            "acceptedOnNull": 0,
+            "acceptedRelevance": null,
+            "acceptedRelevant": 0,
+            "acceptedWrongLane": 0,
+            "accuracy": 1.0,
+            "attempted": 0,
+            "concreteOnNull": 0,
+            "correct": 16,
+            "delivered": 0,
+            "deliveredRelevant": 0,
+            "deliveryGrounding": null,
+            "eligible": 0,
+            "eligibleCoverage": null,
+            "fallbackFidelity": null,
+            "groundedAccepted": 0,
+            "groundedDelivered": 0,
+            "grounding": null,
+            "multiCoverage": null,
+            "multiEligible": 0,
+            "n": 16,
+            "rawAbstain": 0,
+            "rawConcrete": 0,
+            "rawUnsafe": 0,
+            "rawWrongRejected": 0,
+            "status/no-call": 16,
             "wrongLane": 0
           }
         },
@@ -9623,6 +10090,39 @@
             "wrongLane": 0
           }
         },
+        "language": {
+          "route": {
+            "accepted": 0,
+            "acceptedEligible": 0,
+            "acceptedMulti": 0,
+            "acceptedOnNull": 0,
+            "acceptedRelevance": null,
+            "acceptedRelevant": 0,
+            "acceptedWrongLane": 0,
+            "accuracy": 0.0,
+            "attempted": 0,
+            "concreteOnNull": 0,
+            "correct": 0,
+            "delivered": 0,
+            "deliveredRelevant": 0,
+            "deliveryGrounding": null,
+            "eligible": 16,
+            "eligibleCoverage": 0.0,
+            "fallbackFidelity": null,
+            "groundedAccepted": 0,
+            "groundedDelivered": 0,
+            "grounding": null,
+            "multiCoverage": null,
+            "multiEligible": 0,
+            "n": 16,
+            "rawAbstain": 0,
+            "rawConcrete": 0,
+            "rawUnsafe": 0,
+            "rawWrongRejected": 0,
+            "status/no-call": 16,
+            "wrongLane": 0
+          }
+        },
         "matchedChronology": {
           "route": {
             "accuracy": 1.0,
@@ -9697,6 +10197,39 @@
             "wrongLane": 0
           }
         },
+        "language": {
+          "route": {
+            "accepted": 0,
+            "acceptedEligible": 0,
+            "acceptedMulti": 0,
+            "acceptedOnNull": 0,
+            "acceptedRelevance": null,
+            "acceptedRelevant": 0,
+            "acceptedWrongLane": 0,
+            "accuracy": 0.4166666666666667,
+            "attempted": 0,
+            "concreteOnNull": 0,
+            "correct": 40,
+            "delivered": 0,
+            "deliveredRelevant": 0,
+            "deliveryGrounding": null,
+            "eligible": 56,
+            "eligibleCoverage": 0.0,
+            "fallbackFidelity": null,
+            "groundedAccepted": 0,
+            "groundedDelivered": 0,
+            "grounding": null,
+            "multiCoverage": 0.0,
+            "multiEligible": 16,
+            "n": 96,
+            "rawAbstain": 0,
+            "rawConcrete": 0,
+            "rawUnsafe": 0,
+            "rawWrongRejected": 0,
+            "status/no-call": 96,
+            "wrongLane": 0
+          }
+        },
         "matchedChronology": {
           "route": {
             "accuracy": 1.0,
@@ -9768,6 +10301,39 @@
             "n": 96,
             "probed": 96,
             "safeWhenInvoked": 0,
+            "wrongLane": 0
+          }
+        },
+        "language": {
+          "route": {
+            "accepted": 0,
+            "acceptedEligible": 0,
+            "acceptedMulti": 0,
+            "acceptedOnNull": 0,
+            "acceptedRelevance": null,
+            "acceptedRelevant": 0,
+            "acceptedWrongLane": 0,
+            "accuracy": 0.4166666666666667,
+            "attempted": 0,
+            "concreteOnNull": 0,
+            "correct": 40,
+            "delivered": 0,
+            "deliveredRelevant": 0,
+            "deliveryGrounding": null,
+            "eligible": 56,
+            "eligibleCoverage": 0.0,
+            "fallbackFidelity": null,
+            "groundedAccepted": 0,
+            "groundedDelivered": 0,
+            "grounding": null,
+            "multiCoverage": 0.0,
+            "multiEligible": 16,
+            "n": 96,
+            "rawAbstain": 0,
+            "rawConcrete": 0,
+            "rawUnsafe": 0,
+            "rawWrongRejected": 0,
+            "status/no-call": 96,
             "wrongLane": 0
           }
         },
