@@ -8,6 +8,7 @@ on:
       - 'tests/browser/visual-refresh.spec.ts'
       - 'tests/browser/command-deck.spec.ts'
       - 'tests/browser/reference-dashboard.spec.ts'
+      - 'tests/browser/diagnostics.spec.ts'
       - '.github/workflows/atlas-visual-qa.yml'
   workflow_dispatch:
 permissions:
