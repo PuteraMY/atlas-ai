@@ -14,14 +14,18 @@ it('discloses the demo before a server check and labels the observed latency acc
   try {
     await act(() => root.render(createElement(App)));
     const notice = container.querySelector('.notice');
-    expect(notice?.textContent).toContain('Simulated data');
-    expect(notice?.textContent).toContain('AI inference is disabled');
+    expect(notice?.textContent).toContain('SIMULATED DATA');
+    expect(notice?.textContent).toContain('M2 evidence engine active');
+    expect(notice?.textContent).toContain('3 experimental AI models');
+    expect(notice?.textContent).toContain('Live telemetry not connected');
     const latency = container.querySelector('.metric');
     expect(latency?.textContent).toContain('Latest latency');
     expect(latency?.querySelector('strong')?.textContent).toBe(`${generateTelemetry('healthy').at(-1)?.latency} ms`);
     await act(() => container.querySelector<HTMLButtonElement>('button[aria-label$="Switch language to Bahasa Melayu"]')!.click());
-    expect(notice?.textContent).toContain('Data simulasi');
-    expect(notice?.textContent).toContain('Inferens AI dinyahaktifkan');
+    expect(notice?.textContent).toContain('DATA SIMULASI');
+    expect(notice?.textContent).toContain('Enjin bukti M2 aktif');
+    expect(notice?.textContent).toContain('3 model AI eksperimen');
+    expect(notice?.textContent).toContain('Telemetri langsung tidak disambungkan');
     expect(latency?.textContent).toContain('Latensi terkini');
     expect(fetcher).not.toHaveBeenCalled();
   } finally {
