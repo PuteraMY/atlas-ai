@@ -150,6 +150,16 @@ jobs:
           "$PLAYWRIGHT_CHROMIUM_EXECUTABLE" --version
           npm run test:browser
 
+      - name: Package the offline owner preview
+        run: |
+          python3 tools/owner_preview.py "$RUNNER_TEMP/atlas-review.html"
+          export PLAYWRIGHT_CHROMIUM_EXECUTABLE="$(command -v google-chrome)"
+          node tests/owner-preview.mjs "$RUNNER_TEMP/atlas-review.html"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atlas-owner-preview
+          path: ${{ runner.temp }}/atlas-review.html
+
   wal-reproduction:
     # Use a second Node version and pinned runner image for the process/filesystem experiment.
     runs-on: ubuntu-22.04

@@ -1,14 +1,13 @@
-import { useEffect, useId, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
+import cloud from './art/cloud-stack.webp';
+import globe from './art/atlas-globe.webp';
 import './CloudHero.css';
 
 const motionQuery = '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)';
 
 export function CloudHero({ children }: { children: ReactNode }) {
   const hero = useRef<HTMLDivElement>(null);
-  const art = useRef<SVGSVGElement>(null);
-  const id = useId();
-  const paint = (name: string) => `url(#${id}-${name})`;
-
+  const art = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const surface = hero.current;
     const illustration = art.current;
@@ -66,45 +65,10 @@ export function CloudHero({ children }: { children: ReactNode }) {
 
   return <div className="cloud-hero" ref={hero}>
     <div className="cloud-hero__copy">{children}</div>
-    <svg ref={art} className="cloud-hero__art" viewBox="0 0 480 240" width="480" height="240" aria-hidden="true" focusable="false">
-      <defs>
-        <radialGradient id={`${id}-halo`}>
-          <stop stopColor="#366fec" stopOpacity=".32"/>
-          <stop offset="1" stopColor="#366fec" stopOpacity="0"/>
-        </radialGradient>
-        <linearGradient id={`${id}-deck`} x2="0" y2="1">
-          <stop stopColor="#2a4270"/>
-          <stop offset="1" stopColor="#111b34"/>
-        </linearGradient>
-        <linearGradient id={`${id}-cloud`} x1="0" y1="1" x2="1" y2="0">
-          <stop stopColor="#34759b" stopOpacity=".22"/>
-          <stop offset="1" stopColor="#95eaff" stopOpacity=".38"/>
-        </linearGradient>
-      </defs>
-      <ellipse cx="252" cy="126" rx="221" ry="111" fill={paint('halo')}/>
-      <g className="cloud-hero__far" fill="none" stroke="#728bc7">
-        <path opacity=".22" d="M29 148 248 52 455 142 236 233ZM70 166 288 70M112 184 329 88M153 201 371 106M194 219 413 124M72 129 280 215M116 110 325 197M160 91 368 179M204 71 411 160"/>
-        <path opacity=".55" strokeDasharray="2 5" d="M80 125V90h52m259 22V64h-50M165 61V40h44m132 150h64v-25"/>
-        <path opacity=".55" d="M57 88h8m-4-4v8m358 2h8m-4-4v8M302 33h8m-4-4v8"/>
-      </g>
-      <g className="cloud-hero__mid" strokeLinejoin="round">
-        <path d="m112 151 136-59 136 59v15l-136 60-136-60Z" fill="#10182e" stroke="#475e8e"/>
-        <path d="m112 151 136-59 136 59-136 60Z" fill={paint('deck')} stroke="#6680b6"/>
-        <path d="m129 151 119-51 118 51-118 52Z" fill="none" stroke="#405782"/>
-        <path d="m147 181 28 12m144 2 27-12" stroke="#82e8ff" strokeOpacity=".65" strokeWidth="2" strokeLinecap="round"/>
-        <path d="m157 152 22-10 23 10-23 10Zm137 1 22-10 23 10-23 10Zm-68 29 22-10 23 10-23 10Z" fill="#162841" stroke="#7293c4"/>
-        <path d="m179 152 69-30 68 31m-68-31v60" fill="none" stroke="#83defa" strokeDasharray="3 4"/>
-        <path d="M248 81v40" stroke="#a9ecff" strokeDasharray="3 4"/>
-        <circle cx="248" cy="122" r="4" fill="#b3efff"/>
-        <circle cx="179" cy="152" r="2.5" fill="#82e8ff"/>
-        <circle cx="316" cy="153" r="2.5" fill="#b9a7ff"/>
-        <circle cx="248" cy="182" r="2.5" fill="#82e8ff"/>
-      </g>
-      <g className="cloud-hero__near" strokeLinejoin="round">
-        <path d="M205 92a16 16 0 0 1-1-32 25 25 0 0 1 48-14 19 19 0 0 1 28 15 16 16 0 0 1-1 31Z" fill="#101e39" stroke="#4d7aa3"/>
-        <path d="M210 86a16 16 0 0 1-1-32 25 25 0 0 1 48-14 19 19 0 0 1 28 15 16 16 0 0 1-1 31Z" fill={paint('cloud')} stroke="#a0e6ff" strokeWidth="1.5"/>
-        <path d="M221 69h13l6-9 8 15 7-11h18" fill="none" stroke="#b4eeff" strokeWidth="1.5" strokeLinecap="round"/>
-      </g>
-    </svg>
+    <div ref={art} className="cloud-hero__art" aria-hidden="true">
+      <div className="cloud-hero__far"><img src={globe} alt="" width="760" height="760"/></div>
+      <div className="orbital orbital-back"/><div className="orbital orbital-front"/>
+      <img className="cloud-hero__near" src={cloud} alt="" width="920" height="670" fetchPriority="high"/>
+    </div>
   </div>;
 }

@@ -149,3 +149,10 @@ Keep M2 unchanged. This is a single seeded, same-generator study, not independen
 ## Phase 6A — Preserve the rules release after independent qualification
 
 Serve the deterministic assessment and opt-in evidence contract on the competition route. The trained CPU and constrained language policies remain offline. The original wire format prevented routing, and the time-normalized study missed the coverage threshold. Cold local HTTP inference exceeded the latency gate. A prospective study must address the measured misses on flapping capacity and missing signals and beat the matched chronology control. [Measurements and release handoff](PHASE6A.md)
+
+
+## Phase 6C — One replay cursor for the reconstructed workspace
+
+Use the tagged Phase 6A Node and shared M2 contracts for the competition UI. The browser derives KPI values from the latest fixture observation and uses a separate selected timestamp for topology, chart inspection and replay. An evidence citation selects its original timestamp and metric. The fourth KPI uses the observed request count. Source and assessment endpoints in the topology represent stages in the synthetic replay. Static artwork has no telemetry semantics.
+
+Distribute a self-contained client through the reviewed commit's CI artifact for offline visual review. Full server confirmation uses the existing same-origin Node process. [Release handoff and architecture](PHASE6C_RELEASE.md)
