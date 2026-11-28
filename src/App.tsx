@@ -33,6 +33,7 @@ import { AtlasMark } from './AtlasMark';
 import { CloudHero } from './CloudHero';
 import { DiagnosisPanel } from './DiagnosisPanel';
 import { ExperimentalAILab } from './ExperimentalAILab';
+import { ScenarioDeck } from './ScenarioDeck';
 import { ObservationChart, Sparkline } from './ObservationChart';
 import './visual-refresh.css';
 import {
@@ -68,10 +69,12 @@ function Replay({
   scenario,
   ms,
   investigate,
+  onScenarioChange,
 }: {
   scenario: Scenario;
   ms: boolean;
   investigate: () => void;
+  onScenarioChange: (next: Scenario) => void;
 }) {
   const samples = useMemo(() => generateTelemetry(scenario), [scenario]);
   const result = useMemo(() => ruleDiagnosis(samples), [samples]);
@@ -82,6 +85,7 @@ function Replay({
   const [playing, setPlaying] = useState(false);
   const cursor = useRef<HTMLInputElement>(null);
   const phase = result.diagnosis.severity;
+  const firstBreach = samples.find((sample) => sample[primary] >= incidentThresholds[primary]);
 
   useEffect(() => {
     if (!playing) return;
@@ -121,6 +125,7 @@ function Replay({
 
   return (
     <div className="replay">
+      <ScenarioDeck scenario={scenario} ms={ms} onChoose={onScenarioChange} />
       <CloudHero>
         <div className="hero">
           <div className="hero-intro">
@@ -195,6 +200,15 @@ function Replay({
             <Clock3 size={12} />
             {samples[0].time} – {last.time} · {ms ? 'Ulang tayang' : 'Replay window'}
           </p>
+          <div className="incident-context">
+            <span>
+              <small>{ms ? 'Pelanggaran pertama diperhatikan' : 'First observed breach'}</small>
+              <strong>{firstBreach?.time ?? (ms ? 'Tiada' : 'None')}</strong>
+            </span>
+            <a href="#assessment" aria-label={ms ? 'Lihat penilaian dan bukti insiden' : 'View incident assessment and evidence'}>
+              {ms ? 'Semak bukti' : 'View evidence'} <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+          </div>
         </section>
         <div
           className="metrics"
@@ -666,6 +680,7 @@ export default function App() {
             scenario={scenario}
             ms={ms}
             investigate={() => setScenario(scenario === 'healthy' ? 'errors' : scenario)}
+            onScenarioChange={setScenario}
           />
         </main>
       </div>
