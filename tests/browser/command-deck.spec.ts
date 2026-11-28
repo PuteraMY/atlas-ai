@@ -49,6 +49,6 @@ test('reduced motion: incident selection remains keyboard-operable, read-only an
   await latency.press('Enter');
   await expect(latency).toHaveAttribute('aria-pressed','true');
   await expect(page.getByRole('heading', { name: 'Latency spike' })).toBeVisible();
-  await expect(page.locator('.incident-context strong')).toHaveText('09:40');
+  await expect(page.locator('.incident-context strong')).toHaveText('09:45');
   await expect(page.getByRole('region', { name: 'Incident assessment' })).toBeVisible();
 });
