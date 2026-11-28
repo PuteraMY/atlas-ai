@@ -1,0 +1,76 @@
+name: ATLAS competition video — real browser capture
+on:
+  push:
+    branches:
+      - feat/atlas-release-video
+    paths:
+      - 'tests/record-demo.mjs'
+      - '.github/workflows/atlas-release-video.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - name: Install open-source video tools if missing
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v espeak-ng >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg espeak-ng
+          fi
+          ffmpeg -version | head -1
+          espeak-ng --version
+      - name: Install Playwright video encoder
+        run: npx playwright install ffmpeg
+      - name: Build the actual ATLAS site
+        run: npm run build
+      - name: Start production Node preview locally
+        run: |
+          nohup npm run start > /tmp/atlas-release-server.log 2>&1 &
+          ready=0
+          for i in $(seq 1 50); do
+            if curl -fsS http://127.0.0.1:8080/ >/dev/null; then ready=1; break; fi
+            sleep 1
+          done
+          if [ "$ready" != 1 ]; then cat /tmp/atlas-release-server.log; exit 1; fi
+      - name: Rehearse every scene with real browser interaction
+        env:
+          PLAYWRIGHT_CHROMIUM_EXECUTABLE: /usr/bin/google-chrome
+        run: node tests/record-demo.mjs --rehearse
+      - name: Record final narrated and captioned MP4
+        env:
+          PLAYWRIGHT_CHROMIUM_EXECUTABLE: /usr/bin/google-chrome
+        run: node tests/record-demo.mjs test-results/atlas-final
+      - name: Validate video duration and streams
+        run: |
+          ffprobe -v error -show_entries stream=codec_type -show_entries format=duration -of json test-results/atlas-final/atlas-demo.mp4 > test-results/atlas-final/media-check.json
+          python3 - <<'PY'
+          import json
+          p='test-results/atlas-final/media-check.json'
+          data=json.load(open(p))
+          duration=float(data['format']['duration'])
+          types={s['codec_type'] for s in data['streams']}
+          print('Duration:',duration,'seconds; streams:',types)
+          assert 120 <= duration <= 240, 'Outside hackathon 2-4 minute window'
+          assert {'video','audio'} <= types, 'Missing video or narration'
+          PY
+      - name: Retain actual judge video and captions
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: atlas-final-competition-video
+          path: |
+            test-results/atlas-final/atlas-demo.mp4
+            test-results/atlas-final/demo.srt
+            test-results/atlas-final/media-check.json
+          retention-days: 30
+          if-no-files-found: warn
