@@ -156,3 +156,14 @@ Serve the deterministic assessment and opt-in evidence contract on the competiti
 Use the tagged Phase 6A Node and shared M2 contracts for the competition UI. The browser derives KPI values from the latest fixture observation and uses a separate selected timestamp for topology, chart inspection and replay. An evidence citation selects its original timestamp and metric. The fourth KPI uses the observed request count. Source and assessment endpoints in the topology represent stages in the synthetic replay. Static artwork has no telemetry semantics.
 
 Distribute a self-contained client through the reviewed commit's CI artifact for offline visual review. Full server confirmation uses the existing same-origin Node process. [Release handoff and architecture](PHASE6C_RELEASE.md)
+
+
+## Phase 6D — Reference-matched cloud operations dashboard without false live claims
+
+The owner-selected visual reference depicts a cyan/indigo cloud operations dashboard, with hero artwork, scenario KPI cards, service topology, investigation timeline, AI investigator, replay and an action checklist. Implement its hierarchy through real responsive React controls and CSS on the existing Phase 6C frontend; **never use the static illustration itself as a noninteractive page background**. Reuse the original reviewed cloud/globe artwork assets and the existing evidence and synthetic fixtures.
+
+Place the hero at the top, followed by the incident and KPI row, topology and investigator side-by-side, then plots/replay/action guidance. Keep four working synthetic scenario selections, an opt-in trained ML/Neural/Fusion research lab, BM/EN, 320–1920px layouts, linked evidence and safe read-only server assessment. The responsive sidebar links target real page sections. Investigator phases distinguish observed evidence, review of a hypothesis and pending human approval; they do not assert verified causation.
+
+The reference contains decorative uptime, resource counts, a 94% model confidence and a one-click remediation CTA. These are **not supported by ATLAS's real telemetry or qualified models**, so the implementation deliberately substitutes actual synthetic sample counts, scenario state, explicitly unconnected live telemetry and the approval-gated read-only guidance. No fake availability, live-cloud traffic, root cause, remediation automation or qualified probability is presented. Production remains isolated; PR review, CI and owner approval are required before merge or deployment.
+
+Verification: reference-dashboard.spec.ts captures actual Chromium desktop (1440px) and mobile (390px) screenshots after selecting Error surge, and checks provenance and navigation to real trained-model inference. Other screenshots exercise widths 320–1920px and the existing browser scenario/replay regression suite.
