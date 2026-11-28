@@ -145,3 +145,7 @@ The Investigator presents cited observations before interpretation. Citations, t
 Run `./node_modules/.bin/tsx evaluation/phase2c-ml/cli.ts` with the existing dependencies to reproduce the synthetic rules/LR/autoencoder comparison. Split by whole episode, fit on training only, select learned thresholds by validation frame F1, and reserve final episodes (including three final-only families) for scoring. Recovery frames are negative; an alert after an incident ends is not a detection. The rules arm calls the shipped detector unchanged, but sees only the current frame; the learned arms see the two preceding frames as well.
 
 Keep M2 unchanged. This is a single seeded, same-generator study, not independent field validation. The learned models improved final frame F1 but raised more false alarms than rules. The autoencoder in particular alerted on 210 of 336 recovery frames. Neither result supports replacing the runtime policy.
+
+## Phase 6A — Preserve the rules release after independent qualification
+
+Serve the deterministic assessment and opt-in evidence contract on the competition route. The trained CPU and constrained language policies remain offline. The original wire format prevented routing, and the time-normalized study missed the coverage threshold. Cold local HTTP inference exceeded the latency gate. A prospective study must address the measured misses on flapping capacity and missing signals and beat the matched chronology control. [Measurements and release handoff](PHASE6A.md)
