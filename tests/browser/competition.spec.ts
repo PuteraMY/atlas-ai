@@ -279,6 +279,11 @@ test('starts the featured investigation and traces its advisory to the source', 
   await page.getByRole('link', { name: 'Start investigation' }).press('Enter');
   await expect(page.getByRole('heading', { name: 'Error surge' })).toBeVisible();
   await expect(page).toHaveURL(/#assessment$/);
+  const thumbnail = page.getByRole('button', { name: 'Toggle incident preview' });
+  await thumbnail.press('Enter');
+  await expect(page.getByRole('button', { name: 'Pause', exact: true })).toBeVisible();
+  await thumbnail.press('Space');
+  await expect(thumbnail).toHaveAttribute('aria-pressed', 'false');
   await page.getByRole('button', { name: /First threshold crossing/ }).click();
   await expect(page.getByRole('slider')).toHaveAttribute('aria-valuetext', /09:40 · 6.1%/);
   await page.getByRole('link', { name: 'Inspect observation' }).press('Enter');

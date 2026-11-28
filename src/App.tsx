@@ -311,11 +311,15 @@ function Replay({
               </div>
               <ChartNoAxesColumn size={19} />
             </div>
-            <div className="replay-art" aria-hidden="true">
-              <span>
-                <Play size={16} />
-              </span>
-            </div>
+            <button
+              type="button"
+              className="replay-art"
+              aria-label={ms ? 'Kawal pratonton insiden' : 'Toggle incident preview'}
+              aria-pressed={playing}
+              onClick={togglePlayback}
+            >
+              {playing ? <Pause size={26} /> : <Play size={26} />}
+            </button>
             <ol>
               {timeline(samples, primary).map((event) => {
                 const selected = metric === primary && index === event.index;
