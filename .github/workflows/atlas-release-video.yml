@@ -29,6 +29,8 @@ jobs:
           fi
           ffmpeg -version | head -1
           espeak-ng --version
+      - name: Install Playwright video encoder
+        run: npx playwright install ffmpeg
       - name: Build the actual ATLAS site
         run: npm run build
       - name: Start production Node preview locally
