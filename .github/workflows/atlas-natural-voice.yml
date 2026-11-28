@@ -1,0 +1,44 @@
+name: ATLAS final natural English narration
+on:
+  push:
+    branches:
+      - feat/atlas-natural-male-voiceover
+    paths:
+      - 'tools/remux-natural-voice.py'
+      - '.github/workflows/atlas-natural-voice.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  final-audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get verified competition video and subtitles
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p test-results/atlas-natural
+          gh run download 46179764235 --repo ${{ github.repository }} --name atlas-final-competition-video --dir test-results/atlas-natural
+          test -s test-results/atlas-natural/atlas-demo.mp4
+          test -s test-results/atlas-natural/demo.srt
+      - name: Confirm required media tools
+        run: |
+          ffmpeg -version | head -1
+          ffprobe -version | head -1
+      - name: Synchronize 16 natural male voice lines to actual ATLAS footage
+        run: python3 tools/remux-natural-voice.py test-results/atlas-natural
+      - name: Archive judge-ready video
+        uses: actions/upload-artifact@v4
+        with:
+          name: atlas-natural-english-male-competition-video
+          path: |
+            test-results/atlas-natural/ATLAS_AI_Natural_Male_Voice_FINAL.mp4
+            test-results/atlas-natural/demo.srt
+            test-results/atlas-natural/final-media-check.json
+          if-no-files-found: error
+          retention-days: 30
