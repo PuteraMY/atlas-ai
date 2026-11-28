@@ -7,12 +7,14 @@ flowchart LR
   Browser -->|Same-origin scenario ID| Node[Node diagnosis endpoint]
   Node --> Rules[Deterministic rules and evidence]
   Rules -->|Validated assessment| Browser
-  Research[Offline AI evaluation] -. not on production path .-> Rules
+  Fixtures --> Lab[Opt-in trained ML / neural / fusion research lab]
+  Lab -. experimental scores only .-> Browser
+  Research[Offline AI evaluation] -. not on operational path .-> Rules
 ```
 
 ## Competition review
 
-Choose **Start investigation** to open the error-surge replay. Select the first threshold crossing, compare it with the latest cited observation and request server confirmation. English and Bahasa Melayu use the same evidence and thresholds. The portable owner preview includes the local replay and fallback. The Node version also serves the confirmation API. [Screenshots, review instructions and competition description](docs/PHASE6C_RELEASE.md) · [Frozen model qualification](docs/PHASE6A.md)
+Choose **Start investigation** to open the error-surge replay. Select the first threshold crossing, compare it with the latest cited observation and request server confirmation. English and Bahasa Melayu use the same evidence and thresholds. Scroll to **Experimental model lab** and select **Run experimental AI models** to execute frozen ML, neural and fused model weights on the selected synthetic scenario. The research scores are not qualified production confidence and never override the M2 diagnosis. The portable owner preview includes the local replay and fallback. The Node version also serves the confirmation API. [Screenshots, review instructions and competition description](docs/PHASE6C_RELEASE.md) · [Frozen model qualification](docs/PHASE6A.md)
 
 ## Run the diagnostic replay locally
 
@@ -20,7 +22,7 @@ Use Node 22 or later. Run `npm ci` and `npm run dev`. Select a synthetic scenari
 
 For a built-client check, run `npm run build` followed by `npm start`, then open `http://127.0.0.1:8080/`. Install with `npm ci` (including build/runtime tooling); the server defaults to loopback and accepts `PORT` and `ATLAS_HOST`. Both local servers handle `POST /api/diagnose` with an `application/json` body such as `{"scenario":"latency"}`. Allowed scenarios are `healthy`, `latency`, `errors` and `saturation`. The response contains the scenario and M2 diagnostic result including source, observation time, citations, uncertainty and approval requirement. Invalid JSON or fields return 400, unsupported methods 405, oversized bodies 413 and incompatible media types 415.
 
-The frontend and endpoint use deterministic simulated telemetry. The default server has no model provider configured and needs no credentials. Automated tests inject an adapter to exercise the evidence-constrained AI selection path, deadline and fallback. Serving only the static `dist/` directory provides the local rule assessment. Server confirmation requires the Node handler. No production hosting is configured.
+The frontend and endpoint use deterministic simulated telemetry. The default server has no model provider configured and needs no credentials. Automated tests inject an adapter to exercise the evidence-constrained AI selection path, deadline and fallback. Serving only the static `dist/` directory provides the local rule assessment. Server confirmation requires the Node handler. No qualified, publicly accessible production hosting is claimed; a password-protected owner preview is used for review.
 
 Follow the [three-minute competition walkthrough](docs/M3B_WALKTHROUGH.md) to explore the error-surge timeline, select evidence and demonstrate recovery. It includes browser verification instructions and English and Bahasa Melayu screenshots.
 
@@ -30,7 +32,7 @@ Run `npm run typecheck`, `npm run lint`, `npm test` and `npm run build` to verif
 
 The dashboard defaults to rules. On a trusted workstation, start Ollama on loopback with `OLLAMA_NO_CLOUD=1`, pull and warm a free local model, and confirm its digest and residency via `/api/tags` and `/api/ps`. With a local tag set in `ATLAS_OLLAMA_MODEL`, run `ATLAS_OLLAMA_LOCAL_ONLY=1 npm exec vite -- preview --host 127.0.0.1` after building. The preview process must inherit both variables. Select a synthetic incident and choose **Check on server**. Only the explicit AI-selected status indicates an accepted model result; a fallback still shows the rules assessment.
 
-On the tested two-vCPU runner, three local models ran but none produced an accepted investigation within the two-second deadline (36/36 fell back). Use rules-only for the competition recording. See the [final QA handoff](docs/COMPETITION_DEMO_FINAL_QA.md#local-inference-evidence--2026-11-25) for benchmark results, reproducible dashboard checks, model footprints and the private deployment proposal.
+On the tested two-vCPU runner, three local models ran but none produced an accepted investigation within the two-second deadline (36/36 fell back). The competition recording uses the stable rules diagnosis for operational assessment and labels the opt-in trained models as experimental research. See the [final QA handoff](docs/COMPETITION_DEMO_FINAL_QA.md#local-inference-evidence--2026-11-25) for benchmark results, reproducible dashboard checks, model footprints and the private deployment proposal.
 
 ## Evaluate investigation selection offline
 
@@ -61,3 +63,9 @@ Run `npm run --silent --offline evaluate:crash-consistency` to replay crashes be
 Run `npm run --silent --offline evaluate:wal` to terminate a WAL writer at registered boundaries and reconstruct quorum evidence from temporary files. [File-backed recovery results and reproduction](docs/evaluation/M3O.md)
 
 The Phase 6A technical candidate serves rules-first diagnoses with a versioned evidence contract. Reproducible offline experiments document the trained model, predictive warnings, verified citations and failed release gates. [Technical results and Claude handoff](docs/PHASE6A.md)
+
+## Phase 6C and trained AI research lab
+
+The present dashboard preserves the original M2 evidence-first diagnosis while adding a distinct **opt-in** browser model lab ([PR #62](https://github.com/PuteraMY/atlas-ai/pull/62)). The lab runs actual frozen Phase 6A trained ML, neural and fusion weights on synthetic replay inputs with five-minute timestamps. Click **Run experimental AI models**, compare the three calculated research scores and switch scenarios to recompute them. It uses no paid model API and cannot act on infrastructure.
+
+The frozen qualification did **not** approve these models for production: ML recall 85.63%, neural 82.29%, and fused 84.20% on the documented synthetic protocol. Do not present those results as real-world accuracy or the lab scores as validated confidence. The human-reviewed incident evidence and fallback remain the source of operational decisions. [Experimental demo notes](docs/EXPERIMENTAL_AI_DEMO.md).
