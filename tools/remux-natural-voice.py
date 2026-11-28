@@ -49,7 +49,7 @@ def stamp_seconds(s):
 if not SOURCE.is_file() or not CAPTIONS.is_file():
     raise SystemExit("Source video/subtitles missing. Download previous validated artifact first.")
 
-times = re.findall(r"^(\\d{2}:\\d{2}:\\d{2},\\d{3}) --> ", CAPTIONS.read_text(), re.M)
+times = re.findall(r"^(\d{2}:\d{2}:\d{2},\d{3}) --> ", CAPTIONS.read_text(), re.M)
 if len(times) != len(VOICE_URLS):
     raise SystemExit(f"SRT has {len(times)} cues; expected {len(VOICE_URLS)}")
 starts = [stamp_seconds(t) for t in times]
@@ -62,7 +62,7 @@ for i, url in enumerate(VOICE_URLS):
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 ATLAS/1.0"})
             with urllib.request.urlopen(req, timeout=25) as response:
                 data = response.read()
-            if len(data) < 1500 or data[:3] != b"ID3" and data[:2] != b"\\xff\\xfb":
+            if len(data) < 1500 or data[:3] != b"ID3" and data[:2] != b"\xff\xfb":
                 raise ValueError(f"Downloaded data is not recognized MP3: {len(data)} bytes")
             dest.write_bytes(data)
             break
@@ -100,5 +100,5 @@ if not (120<=duration<=240 and {"audio","video","subtitle"}<=types):
 run(["ffmpeg","-v","error","-i",str(OUTPUT),"-f","null","-"])
 metadata={"durationSeconds":duration,"streams":sorted(types),"voice":"Roger — natural English male",
           "voiceCues":len(VOICE_URLS),"originalVideoUnchanged":True}
-(BASE/"final-media-check.json").write_text(json.dumps(metadata,indent=2)+"\\n")
+(BASE/"final-media-check.json").write_text(json.dumps(metadata,indent=2)+"\n")
 print("PASS: natural English male narration replaced; source video and subtitles preserved",flush=True)
