@@ -1,0 +1,110 @@
+name: ATLAS Phase 6E judge demo — actual browser and vidIQ narration
+on:
+  push:
+    branches: [feat/atlas-final-video-6e]
+    paths: ['.github/workflows/atlas-final-video-6e.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - name: Install capture tools
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v espeak-ng >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg espeak-ng
+          fi
+          npx playwright install ffmpeg
+      - name: Build and serve actual merged ATLAS application
+        run: |
+          npm run build
+          nohup npm run start >/tmp/atlas-video-server.log 2>&1 &
+          for i in $(seq 1 50); do
+            if curl -fsS http://127.0.0.1:8080/ >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/atlas-video-server.log
+          exit 1
+      - name: Record verified interactions using final dashboard
+        env:
+          PLAYWRIGHT_CHROMIUM_EXECUTABLE: /usr/bin/google-chrome
+        run: |
+          # Phase 6D added another button containing the scenario name.
+          sed -i "s/const button = name => page.getByRole('button', { name });/const button = name => page.getByRole('button', { name, exact: typeof name === 'string' });/" tests/record-demo.mjs
+          node tests/record-demo.mjs --rehearse
+          node tests/record-demo.mjs test-results/atlas-6e
+      - name: Retain fallback real recording
+        uses: actions/upload-artifact@v4
+        with:
+          name: atlas-6e-actual-recording
+          path: |
+            test-results/atlas-6e/atlas-demo.mp4
+            test-results/atlas-6e/demo.srt
+          if-no-files-found: error
+      - name: Retrieve previous vidIQ natural narration
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/atlas-old
+          gh run download 46181178565 --repo "$GITHUB_REPOSITORY" --name atlas-natural-english-male-competition-video --dir /tmp/atlas-old
+          test -s /tmp/atlas-old/ATLAS_AI_Natural_Male_Voice_FINAL.mp4
+          test -s /tmp/atlas-old/demo.srt
+      - name: Synchronize existing vidIQ voice to new capture
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, subprocess, json
+          out=pathlib.Path("test-results/atlas-6e")
+          old=pathlib.Path("/tmp/atlas-old")
+          def cues(p):
+              s=p.read_text()
+              def seconds(t):
+                  h,m,x=t.split(":")
+                  return int(h)*3600+int(m)*60+float(x.replace(",","."))
+              return [(seconds(a),seconds(b)," ".join(t.split())) for a,b,t in re.findall(r"(?m)^\d+\s*\n(\d\d:\d\d:\d\d,\d\d\d) --> (\d\d:\d\d:\d\d,\d\d\d)\s*\n(.*?)(?=\n\s*\n|\Z)",s,re.S)]
+          a,b=cues(old/"demo.srt"),cues(out/"demo.srt")
+          assert len(a)==len(b)==16 and [x[2] for x in a]==[x[2] for x in b], "Narration script changed"
+          src=out/"atlas-demo.mp4"
+          voice=old/"ATLAS_AI_Natural_Male_Voice_FINAL.mp4"
+          dst=out/"ATLAS_AI_Phase6E_FINAL.mp4"
+          def duration(p):
+              return float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","default=nw=1:nk=1",str(p)]))
+          total=duration(src)
+          oldtotal=duration(voice)
+          filters=[]
+          # Divide the previously generated voice track at the original cue boundaries,
+          # then align each segment with its corresponding cue in the new recording.
+          for i,((start,_,_),(target,_,_)) in enumerate(zip(a,b)):
+              end=a[i+1][0] if i+1<len(a) else oldtotal
+              span=end-start
+              avail=(b[i+1][0] if i+1<len(b) else total)-target
+              assert span>0 and avail>0
+              tempo=max(1,span/avail)
+              assert tempo<=1.25, "New timing too short for clear narration"
+              filters.append(f"[1:a]atrim=start={start:.3f}:end={end:.3f},asetpts=PTS-STARTPTS,atempo={tempo:.6f},adelay={round(target*1000)}:all=1[v{i}]")
+          filters.append("".join(f"[v{i}]" for i in range(len(a)))+f"amix=inputs={len(a)}:normalize=0,alimiter=limit=0.95,apad[narration]")
+          subprocess.run(["ffmpeg","-y","-v","error","-i",str(src),"-i",str(voice),"-filter_complex",";".join(filters),"-map","0:v:0","-map","[narration]","-map","0:s:0","-c:v","copy","-c:a","aac","-b:a","160k","-c:s","copy","-t",str(total),"-movflags","+faststart",str(dst)],check=True)
+          info=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_entries","stream=codec_type,width,height:format=duration","-of","json",str(dst)]))
+          assert 120<=float(info["format"]["duration"])<=240
+          assert {"video","audio","subtitle"} <= {s["codec_type"] for s in info["streams"]}
+          subprocess.run(["ffmpeg","-v","error","-i",str(dst),"-f","null","-"],check=True)
+          (out/"media-check.json").write_text(json.dumps(info,indent=2))
+          PY
+      - name: Archive final 1080p video and subtitles
+        uses: actions/upload-artifact@v4
+        with:
+          name: atlas-6e-final-vidiq-video
+          path: |
+            test-results/atlas-6e/ATLAS_AI_Phase6E_FINAL.mp4
+            test-results/atlas-6e/demo.srt
+            test-results/atlas-6e/media-check.json
+          if-no-files-found: error
+          retention-days: 30
