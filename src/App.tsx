@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import {
   Activity,
   Box,
-  Compass,
   Database,
   Network,
   Play,
