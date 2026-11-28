@@ -1,0 +1,36 @@
+{
+	admin off
+	persist_config off
+	auto_https off
+	servers {
+		max_header_size 8KiB
+		timeouts {
+			read_header 3s
+			read_body 8s
+			write 15s
+			idle 15s
+		}
+	}
+}
+
+http://:{$PORT} {
+	header {
+		Cache-Control "private, no-store"
+		X-Robots-Tag "noindex, nofollow"
+		Strict-Transport-Security "max-age=31536000"
+	}
+	basic_auth {
+		judge {$ATLAS_JUDGE_HASH}
+	}
+	reverse_proxy 127.0.0.1:{$ATLAS_APP_PORT} {
+		header_up X-Atlas-Principal {http.auth.user.id}
+		header_up X-Atlas-Ingress-Token {$ATLAS_INGRESS_TOKEN}
+		header_up -Authorization
+		header_up -Forwarded
+		header_down Cache-Control "private, no-store"
+		transport http {
+			dial_timeout 2s
+			response_header_timeout 6s
+		}
+	}
+}
