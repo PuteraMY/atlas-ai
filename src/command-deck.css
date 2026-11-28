@@ -322,3 +322,19 @@
   .incident-card h2 { margin: 6px 0 4px; }
   .incident-context { padding-top: 8px; margin-top: 9px; }
 }
+
+/* State the operational inference boundary in plain language (not a hidden disclaimer). */
+.notice-subtext {
+  display: block;
+  flex: 1 1 200px;
+  min-width: 0;
+  max-width: 470px;
+  color: #95adbd;
+  font: 10px/1.4 var(--mono);
+}
+@media (max-width: 800px) {
+  .notice-subtext { max-width: none; font-size: 9px; }
+}
+@media (max-width: 600px) {
+  .notice-subtext { margin-top: -1px; line-height: 1.45; }
+}
