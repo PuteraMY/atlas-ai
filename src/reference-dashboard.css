@@ -143,7 +143,7 @@ body {
   font-size: 11px;
   padding: 5px 9px;
 }
-.sidebar .scenario-indicator { height: 38px; transform: translateY(calc(var(--active-row)*40px)); }
+.sidebar .scenario-indicator { top: 20px; height: 38px; transform: translateY(calc(var(--active-row)*40px)); }
 .sidebar .system-card {
   margin-top: 16px;
   border: 1px solid #2383b263;
