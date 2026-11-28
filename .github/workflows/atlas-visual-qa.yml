@@ -24,6 +24,7 @@ jobs:
         run: |
           npm run typecheck
           npm run lint
+          npm test
       - name: Run mobile and desktop visual QA
         env:
           PLAYWRIGHT_CHROMIUM_EXECUTABLE: /usr/bin/google-chrome
