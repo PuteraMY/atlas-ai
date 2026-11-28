@@ -19,6 +19,7 @@ import {
   Cpu,
   Gauge,
   Globe2,
+  BrainCircuit,
   Layers3,
   Menu,
   RotateCcw,
@@ -33,6 +34,7 @@ import { CloudHero } from './CloudHero';
 import { DiagnosisPanel } from './DiagnosisPanel';
 import { ExperimentalAILab } from './ExperimentalAILab';
 import { ObservationChart, Sparkline } from './ObservationChart';
+import './visual-refresh.css';
 import {
   metricLabel,
   metricValue,
@@ -124,7 +126,9 @@ function Replay({
           <div className="hero-intro">
             <div className="hero-brand">
               <AtlasMark /> ATLAS AI
+              <span className="hero-release-tag">{ms ? 'Ruang kerja demo' : 'Demo workspace'}</span>
             </div>
+            <p className="hero-kicker">{ms ? 'PENYIASATAN BERASASKAN BUKTI' : 'EVIDENCE-FIRST INVESTIGATION'}</p>
             <h1>
               {ms ? 'Kecerdasan awan' : 'Cloud intelligence'}
               <br />
@@ -636,15 +640,24 @@ export default function App() {
           </dialog>
         </div>
         <main id="workspace" tabIndex={-1}>
-          <div className="notice">
-            <span className="demo-tag">
-              <i />
-              {ms ? 'Data simulasi' : 'Simulated data'}
-            </span>
-            <span>
-              {ms ? 'Inferens AI dinyahaktifkan secara lalai untuk diagnosis. Makmal AI eksperimen tersedia di bawah.' : 'AI inference is disabled by default for diagnosis. Experimental AI models are available below.'}
-            </span>
+          <div className="notice" role="group" aria-label={ms ? 'Status ruang kerja' : 'Workspace status'}>
+            <div className="notice-heading">
+              <span className="demo-tag"><i />{ms ? 'DATA SIMULASI' : 'SIMULATED DATA'}</span>
+              <strong>{ms ? 'Pusat penyiasatan' : 'Investigation workspace'}</strong>
+            </div>
+            <div className="notice-statuses">
+              <span className="notice-chip notice-chip-active">
+                <ShieldCheck size={14} aria-hidden="true" />
+                {ms ? 'Enjin bukti M2 aktif' : 'M2 evidence engine active'}
+              </span>
+              <a className="notice-chip notice-chip-ai" href="#experimental-ai-title">
+                <BrainCircuit size={14} aria-hidden="true" />
+                {ms ? '3 model AI eksperimen' : '3 experimental AI models'}
+                <ArrowUpRight size={13} aria-hidden="true" />
+              </a>
+            </div>
             <span className="live-status">
+              <CircleDot size={12} aria-hidden="true" />
               {ms ? 'Telemetri langsung tidak disambungkan' : 'Live telemetry not connected'}
             </span>
           </div>
