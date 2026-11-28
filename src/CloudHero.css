@@ -1,8 +1,8 @@
 .cloud-hero {position:relative;isolation:isolate;overflow:hidden;background:#050e18;border:1px solid #1e3042;border-radius:12px;}
-.cloud-hero__art{position:absolute;z-index:-1;inset:0 12% 0 36%;pointer-events:none;background:radial-gradient(ellipse at 50% 82%,#15427180,transparent 68%)}
+.cloud-hero__art{position:absolute;z-index:-1;inset:0 14% 0 36%;pointer-events:none;background:radial-gradient(ellipse at 50% 82%,#15427180,transparent 68%)}
 .cloud-hero__near{position:absolute;width:64%;height:103%;left:1%;bottom:-2%;object-fit:contain;filter:drop-shadow(0 9px 12px #020713)}
-.cloud-hero__far{position:absolute;right:-2%;top:2%;width:48%;height:94%;display:grid;place-items:center;filter:drop-shadow(0 0 12px #326be633)}
-.cloud-hero__far img{width:100%;height:100%;object-fit:contain;}
+.cloud-hero__far{position:absolute;right:0;top:2%;width:48%;height:94%;display:grid;place-items:center;filter:drop-shadow(0 0 12px #326be633)}
+.cloud-hero__far img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}
 .orbital {position:absolute;top:65%;left:1%;width:70%;height:30%;border:1px solid #2d8ac466;border-radius:50%;transform:rotate(-5deg);}
 .orbital-back{top:49%;width:95%;height:36%;transform:rotate(-14deg);border-color:#3586a838;}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
-import { Activity, Box, Compass, Database, Network, Play, Pause, ScanLine, Server, ArrowDownRight, ArrowUpRight, AudioWaveform, ChartNoAxesColumn, Check, ChevronRight, CircleDot, Clock3, Cpu, Gauge, Globe2, Layers3, Menu, RotateCcw, ShieldCheck, Waves, X } from 'lucide-react';
+import { Activity, Box, Compass, Database, Network, Play, Pause, ScanLine, ArrowDownRight, ArrowUpRight, AudioWaveform, ChartNoAxesColumn, Check, ChevronRight, CircleDot, Clock3, Cpu, Gauge, Globe2, Layers3, Menu, RotateCcw, ShieldCheck, Waves, X } from 'lucide-react';
 import { generateTelemetry, incidentThresholds, scenarios, type Scenario } from './engine';
 import { ruleDiagnosis, type Evidence } from './diagnostics';
 import { AtlasMark } from './AtlasMark';
@@ -11,6 +11,17 @@ import { metricLabel, metricValue, scenarioLabels, severityLabel, storyMetric, t
 const icons = { healthy: Activity, latency: Gauge, errors: AudioWaveform, saturation: Cpu };
 const metricIcons = { latency: Clock3, errors: Waves, cpu: Cpu };
 const metrics = ['latency', 'errors', 'cpu'] as const;
+
+function RackGlyph() {
+  return <svg width="38" height="32" viewBox="0 0 40 33" fill="none" aria-hidden="true">
+    {[12, 6, 0].map(y => <g key={y} transform={`translate(0 ${y})`}>
+      <path fill="#82dffd" d="m4 8 15-6 16 6-15 6z"/>
+      <path fill="#3468a9" d="m4 8 16 6v5L4 13z"/>
+      <path fill="#21426e" d="m20 14 15-6v5l-15 6z"/>
+      <path stroke="#89e6ff" d="m8 11 6 2.3"/>
+    </g>)}
+  </svg>;
+}
 
 function Replay({ scenario, ms, investigate }: { scenario: Scenario; ms: boolean; investigate: () => void }) {
   const samples = useMemo(() => generateTelemetry(scenario), [scenario]);
@@ -91,14 +102,14 @@ function Replay({ scenario, ms, investigate }: { scenario: Scenario; ms: boolean
     <div className="workbench">
     <section id="topology" tabIndex={-1} className="panel topology" aria-labelledby="topology-title">
       <div className="panel-head"><h2 id="topology-title">{ms ? 'Topologi simulasi' : 'Simulated topology'}</h2><time className="mono">{samples[index].time}</time></div>
-      <p>{ms ? 'Peta isyarat, bukan kebergantungan perkhidmatan. Pilih nod untuk melihat cerapan dalam carta.' : 'Signal map, not service dependencies. Select a node to inspect its observation in the chart.'}</p>
+      <p>{ms ? 'Aliran isyarat simulasi pada waktu cerapan yang dipilih.' : 'Simulated signal flow at the selected observation.'}</p>
       <div className="topology-map">
         <svg className="wiring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{[19,50,81].map(y=><path key={y} d={`M10 50 H22 Q26 50 26 ${y===50?50:y<50?45:55} V${y} H42 M60 ${y} H71 Q75 ${y} 75 ${y} V50 H90`}/>)}</svg>
-        <div className="topology-source"><Server size={24} aria-hidden="true"/>{ms ? 'Sumber ulang tayang' : 'Replay source'}</div>
+        <div className="topology-source"><RackGlyph/>{ms ? 'Sumber ulang tayang' : 'Replay source'}</div>
         <div className="topology-nodes" role="group" aria-label={ms ? 'Nod isyarat' : 'Signal nodes'}>
           {metrics.map(key => {
             const Icon = metricIcons[key];
-            return <button key={key} aria-pressed={metric === key} onClick={() => locate(key, index)}>
+            return <button key={key} data-breach={samples[index][key] >= incidentThresholds[key]} aria-pressed={metric === key} onClick={() => locate(key, index)}>
               <Icon size={16} aria-hidden="true"/><span>{metricLabel(key, ms)}</span><strong>{metricValue(key, samples[index][key])}</strong>
             </button>;
           })}
@@ -200,6 +211,8 @@ export default function App() {
           {collapsed && <span className="sidebar-tooltip" aria-hidden="true">{label}</span>}
         </a>)}
       </nav>
+        <div className="system-card"><div><span className="status-dot"/>{ms?'Status sistem':'System status'}</div><strong>{ms?'Ulang tayang setempat':'Local replay'}</strong><p>{ms?'Enjin peraturan M2':'M2 rules engine'}</p>
+        <div className="system-bars" aria-hidden="true">{generateTelemetry(scenario).map(r=><i key={r.time} style={{height:Math.max(3,r.cpu*.33)}}/>)}</div><small>{ms?'CPU · Tetingkap ulang tayang':'CPU · replay window'}</small></div>
     </>;
   }
 
@@ -221,8 +234,7 @@ export default function App() {
           <ChevronRight size={18} aria-hidden="true"/>
         </button>
         <div id="desktop-navigation">{navigation()}</div>
-        <div className="system-card"><div><span className="status-dot"/>{ms?'Status sistem':'System status'}</div><strong>{ms?'Ulang tayang setempat':'Local replay'}</strong><p>{ms?'Enjin peraturan M2':'M2 rules engine'}</p>
-        <div className="system-bars" aria-hidden="true">{generateTelemetry(scenario).map(r=><i key={r.time} style={{height:Math.max(3,r.cpu*.33)}}/>)}</div><small>{ms?'CPU · Tetingkap ulang tayang':'CPU · replay window'}</small></div>
+
       </aside>
       <div className="mobile-nav">
         <button type="button" className="drawer-trigger" aria-haspopup="dialog" aria-expanded={drawerOpen} aria-controls="scenario-drawer" onClick={() => { drawer.current?.showModal(); setDrawerOpen(true); }}>
