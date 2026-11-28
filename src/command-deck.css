@@ -278,3 +278,47 @@
   .case-deck-options { scroll-snap-type: none; scroll-behavior: auto; }
   .case-deck-option { transition: none; }
 }
+
+/* Final refinement — show the actual telemetry signature of each candidate case. */
+.case-deck-spark { display: flex; width: 58px; min-width: 58px; align-items: center; color: #93bbd2; }
+.case-deck-spark .spark {
+  display: block;
+  width: 58px;
+  max-width: none;
+  height: 23px;
+  color: #8fc8e4;
+}
+.case-deck-option[data-severity=critical] .case-deck-spark .spark { color: #da93a6; }
+.case-deck-option[data-severity=warning] .case-deck-spark .spark { color: #eac38d; }
+.case-deck-option[data-severity=healthy] .case-deck-spark .spark { color: #78d9bb; }
+.case-deck-option[aria-pressed=true] .case-deck-spark .spark { color: #b0e7fb; }
+@media (max-width: 1300px) { .case-deck-spark { display: none; } }
+@media (max-width: 600px) {
+  /* The next decision should be on-screen, not hidden below huge decorative regions. */
+  .mobile-nav { padding-block: 4px; }
+  main .notice {
+    gap: 7px;
+    padding: 9px 11px;
+    margin: 5px 0 8px;
+  }
+  .notice-heading { gap: 6px; }
+  .notice .demo-tag { font-size: 9px; }
+  .notice-chip { min-height: 37px; padding: 6px 8px; }
+  .notice .live-status { font-size: 9px; }
+  .case-deck { padding: 9px 9px 7px; margin-bottom: 8px; }
+  .case-deck-heading { margin-bottom: 7px; }
+  .case-deck-heading h2 { font-size: 13px; }
+  .case-deck-heading .label { font-size: 8px; }
+  .case-deck-option { min-height: 50px; padding: 6px; }
+  .case-deck-name small { font-size: 9px; }
+  .cloud-hero { border-radius: 14px; }
+  .hero { padding: 14px 16px 0; }
+  .hero-kicker { margin-top: 10px; }
+  .hero h1 { font-size: clamp(27px, 7.4vw, 33px); }
+  .hero-actions { margin-top: 11px; }
+  .cloud-hero__art { height: 128px; margin-top: -1px; }
+  .incident-strip { margin-top: 9px; }
+  .incident-card { padding: 13px 15px; }
+  .incident-card h2 { margin: 6px 0 4px; }
+  .incident-context { padding-top: 8px; margin-top: 9px; }
+}
