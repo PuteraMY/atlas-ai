@@ -675,6 +675,11 @@ export default function App() {
               <CircleDot size={12} aria-hidden="true" />
               {ms ? 'Telemetri langsung tidak disambungkan' : 'Live telemetry not connected'}
             </span>
+            <span className="notice-subtext">
+              {ms
+                ? 'Inferens AI dinyahaktifkan untuk diagnosis operasi. Model eksperimen boleh dijalankan secara pilihan.'
+                : 'AI inference is disabled for operational diagnosis. Research models are available on an opt-in basis.'}
+            </span>
           </div>
           <Replay
             key={`${scenario}:${resetCount}`}
