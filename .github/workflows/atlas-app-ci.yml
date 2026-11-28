@@ -27,9 +27,13 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci --no-audit --no-fund
+      - name: Verify recovered experiments and protected holdout
+        run: sha256sum --quiet --check evaluation/phase6a/recovery.sha256 evaluation/phase6a/ml/freeze.sha256 evaluation/phase6a/qualification/freeze.sha256
       - run: npm run typecheck
       - run: npm run lint
       - run: npm test
+      - name: Reproduce frozen Phase 6A qualification
+        run: bash evaluation/phase6a/qualification/reproduce.sh "$RUNNER_TEMP/phase6a"
       - name: Evaluate injected providers offline
         run: npm run --offline evaluate:provider
       - name: Score frozen synthetic holdout offline
