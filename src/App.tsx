@@ -36,6 +36,7 @@ import { ExperimentalAILab } from './ExperimentalAILab';
 import { ScenarioDeck } from './ScenarioDeck';
 import { ObservationChart, Sparkline } from './ObservationChart';
 import './visual-refresh.css';
+import './command-deck.css';
 import {
   metricLabel,
   metricValue,
