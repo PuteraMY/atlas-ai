@@ -1,0 +1,38 @@
+name: ATLAS visual refresh — screenshot QA
+on:
+  push:
+    branches:
+      - feat/atlas-visual-refresh-2026
+    paths:
+      - 'src/**'
+      - 'tests/browser/visual-refresh.spec.ts'
+      - '.github/workflows/atlas-visual-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - name: Run typecheck and lint
+        run: |
+          npm run typecheck
+          npm run lint
+      - name: Run mobile and desktop visual QA
+        env:
+          PLAYWRIGHT_CHROMIUM_EXECUTABLE: /usr/bin/google-chrome
+        run: npm run test:browser -- tests/browser/visual-refresh.spec.ts
+      - name: Keep real render screenshots for owner review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: atlas-visual-refresh-screenshots
+          path: test-results/**/refresh-*.png
+          retention-days: 14
+          if-no-files-found: warn
