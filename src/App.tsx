@@ -31,6 +31,7 @@ import { ruleDiagnosis, type Evidence } from './diagnostics';
 import { AtlasMark } from './AtlasMark';
 import { CloudHero } from './CloudHero';
 import { DiagnosisPanel } from './DiagnosisPanel';
+import { ExperimentalAILab } from './ExperimentalAILab';
 import { ObservationChart, Sparkline } from './ObservationChart';
 import {
   metricLabel,
@@ -380,6 +381,7 @@ function Replay({
           </section>
         </div>
       </div>
+      <ExperimentalAILab scenario={scenario} ms={ms} />
     </div>
   );
 }
@@ -640,7 +642,7 @@ export default function App() {
               {ms ? 'Data simulasi' : 'Simulated data'}
             </span>
             <span>
-              {ms ? 'Inferens AI dinyahaktifkan secara lalai.' : 'AI inference is disabled by default.'}
+              {ms ? 'Inferens AI dinyahaktifkan secara lalai untuk diagnosis. Makmal AI eksperimen tersedia di bawah.' : 'AI inference is disabled by default for diagnosis. Experimental AI models are available below.'}
             </span>
             <span className="live-status">
               {ms ? 'Telemetri langsung tidak disambungkan' : 'Live telemetry not connected'}

@@ -1352,3 +1352,36 @@ main {
   .timeline ol button { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 5px; }
   .timeline ol button span { flex-basis: 100%; }
 }
+
+
+/* Phase 6A research only: the competition diagnosis remains rules-first. */
+.experimental-ai {
+  margin-top: 16px;
+  border: 1px solid rgba(99, 102, 241, .36);
+  background: linear-gradient(145deg, rgba(23, 35, 58, .88), rgba(7, 18, 32, .96));
+}
+.experimental-ai .panel-head { margin-bottom: 12px; }
+.experimental-ai-explain { color: #c2d5e4; font-size: 13px; line-height: 1.65; max-width: 78ch; margin-bottom: 14px; }
+.experimental-ai-results {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-block: 17px;
+}
+.experimental-ai-result {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  border: 1px solid rgba(154, 192, 221, .2);
+  border-radius: 12px;
+  background: rgba(8, 24, 40, .85);
+}
+.experimental-ai-result strong { color: #83e2ef; font-size: clamp(20px, 2vw, 30px); font-variant-numeric: tabular-nums; }
+.experimental-ai-result span:not(.label), .experimental-ai-result small { color: #c1d1dd; font-size: 12px; line-height: 1.5; }
+.experimental-ai-warning { display: flex; gap: 9px; align-items: flex-start; color: #e8d7b6; margin-top: 14px; font-size: 12px; line-height: 1.6; }
+.experimental-ai-warning svg { flex: none; margin-top: 2px; }
+@media (max-width: 650px) {
+  .experimental-ai-results { grid-template-columns: 1fr; }
+}
