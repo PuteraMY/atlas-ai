@@ -24,12 +24,12 @@ def sensitive_path(path):
 
 patterns = {
     "private-key-block": re.compile(r"-----BEGIN (?:RSA |EC |DSA |OPENSSH |ENCRYPTED )?PRIVATE KEY-----"),
-    "github-token": re.compile(r"\\b(?:gh[pousr]_[A-Za-z0-9_]{30,}|github_pat_[A-Za-z0-9_]{40,})\\b"),
-    "aws-access-key": re.compile(r"\\b(?:AKIA|ASIA)[0-9A-Z]{16}\\b"),
-    "anthropic-token": re.compile(r"\\bsk-ant-[A-Za-z0-9_-]{20,}"),
-    "openai-token": re.compile(r"\\bsk-(?:proj-|svcacct-)[A-Za-z0-9_-]{28,}"),
-    "stripe-live-key": re.compile(r"\\bsk_live_[A-Za-z0-9]{24,}"),
-    "google-api-key": re.compile(r"\\bAIza[0-9A-Za-z_-]{35}\\b"),
+    "github-token": re.compile(r"\b(?:gh[pousr]_[A-Za-z0-9_]{30,}|github_pat_[A-Za-z0-9_]{40,})\b"),
+    "aws-access-key": re.compile(r"\b(?:AKIA|ASIA)[0-9A-Z]{16}\b"),
+    "anthropic-token": re.compile(r"\bsk-ant-[A-Za-z0-9_-]{20,}"),
+    "openai-token": re.compile(r"\bsk-(?:proj-|svcacct-)[A-Za-z0-9_-]{28,}"),
+    "stripe-live-key": re.compile(r"\bsk_live_[A-Za-z0-9]{24,}"),
+    "google-api-key": re.compile(r"\bAIza[0-9A-Za-z_-]{35}\b"),
 }
 current = git("ls-files").splitlines()
 history_paths = sorted({p for p in git("log", "--all", "--name-only", "--format=").splitlines() if p.strip()})
@@ -57,7 +57,7 @@ report = {
     "note": "Heuristic scan only. Does not guarantee absence of secrets or sensitive personal data.",
 }
 pathlib.Path("test-results").mkdir(exist_ok=True)
-pathlib.Path("test-results/atlas-public-audit.json").write_text(json.dumps(report, indent=2) + "\\n")
+pathlib.Path("test-results/atlas-public-audit.json").write_text(json.dumps(report, indent=2) + "\n")
 print(json.dumps(report, indent=2))
 if current_sensitive or historical_sensitive or findings:
     print("Publication blocked: investigate findings before making repository public.", file=sys.stderr)
