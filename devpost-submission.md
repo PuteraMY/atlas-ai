@@ -36,7 +36,7 @@ Each replay contains 12 observations, five minutes apart. The first observed bre
 | Owner preview | https://atlas-ai-owner-preview.onrender.com — authenticated full app. Credentials are supplied privately. |
 | Final live website | Awaiting production approval and external judge-access verification. |
 | Video | Awaiting visual approval, final-site recording and verification of an embeddable YouTube or Vimeo URL. The earlier rehearsal is excluded. |
-| Team | Putera Puteraaqmal. Owner confirmed individual participation. Verify that the public roster shows this single entrant. |
+| Team | Putera Puteraaqmal. Owner confirmed individual participation. The public roster contains one member and displays the existing account name in lowercase. |
 | Private participant form | No receipt found in the connected mailbox. Devpost registration and submission relationships are visible. Only a participant receipt, signed-in response confirmation or organizer confirmation can establish form completion. |
 
 The prepared capture sequence covers the problem, replay, interactive topology, first crossing, server confirmation, offline qualification and bilingual controls. The seven scenes have a combined target duration of 173 seconds. [Screen captures and recording procedure](docs/PHASE6C_RELEASE.md) · [Official requirements](https://global-ai-builders-challenge.devpost.com/#what-to-submit)
