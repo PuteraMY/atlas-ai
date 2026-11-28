@@ -465,7 +465,7 @@ export default function App() {
             ['case-deck-title', Layers3, ms ? 'Senario Ujian' : 'Test scenarios'],
             ['actions-title', FileText, ms ? 'Laporan & Bukti' : 'Reports & evidence'],
           ] as const).map(([id, Icon, label]) => (
-            <a key={id} href={`#${id}`} aria-current={(hash || '#workspace') === `#${id}` ? 'location' : undefined}
+            <a key={id} href={`#${id}`} aria-label={label} title={collapsed ? label : undefined} aria-current={(hash || '#workspace') === `#${id}` ? 'location' : undefined}
               onClick={(event) => { if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) onDone?.(); }}>
               <Icon size={17} aria-hidden="true" /><span className="nav-text">{label}</span>
             </a>
