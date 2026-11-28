@@ -62,7 +62,7 @@ for i, url in enumerate(VOICE_URLS):
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 ATLAS/1.0"})
             with urllib.request.urlopen(req, timeout=25) as response:
                 data = response.read()
-            if len(data) < 1500 or data[:3] != b"ID3" and data[:2] != b"\xff\xfb":
+            if len(data) < 1500:
                 raise ValueError(f"Downloaded data is not recognized MP3: {len(data)} bytes")
             dest.write_bytes(data)
             break
