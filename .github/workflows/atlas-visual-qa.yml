@@ -6,6 +6,8 @@ on:
     paths:
       - 'src/**'
       - 'tests/browser/visual-refresh.spec.ts'
+      - 'tests/browser/command-deck.spec.ts'
+      - 'tests/browser/reference-dashboard.spec.ts'
       - '.github/workflows/atlas-visual-qa.yml'
   workflow_dispatch:
 permissions:
@@ -28,7 +30,7 @@ jobs:
       - name: Run mobile and desktop visual QA
         env:
           PLAYWRIGHT_CHROMIUM_EXECUTABLE: /usr/bin/google-chrome
-        run: npm run test:browser -- tests/browser/visual-refresh.spec.ts tests/browser/command-deck.spec.ts
+        run: npm run test:browser -- tests/browser/visual-refresh.spec.ts tests/browser/command-deck.spec.ts tests/browser/reference-dashboard.spec.ts
       - name: Keep real render screenshots for owner review
         if: always()
         uses: actions/upload-artifact@v4
@@ -37,5 +39,6 @@ jobs:
           path: |
             test-results/**/refresh-*.png
             test-results/**/command-deck-*.png
+            test-results/**/atlas-reference-*.png
           retention-days: 14
           if-no-files-found: warn
