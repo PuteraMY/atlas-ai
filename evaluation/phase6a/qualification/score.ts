@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { canonicalInstant } from '../hybrid/transport';
 import { chronoBaseline, shipped } from '../../temporal-selector';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
@@ -28,7 +29,9 @@ if (representation === 'canonical-utc') {
   for (const { samples } of episodes) for (const row of samples) {
     const instant = Date.parse(row.time);
     if (!Number.isFinite(instant)) throw Error('Unparseable UTC observation');
-    row.time = new Date(instant).toISOString();
+    const normalized = canonicalInstant(row.time);
+    if (!normalized) throw Error('Unknown timestamp provenance');
+    row.time = normalized;
     if (instant !== Date.parse(row.time)) throw Error('UTC projection changed time');
   }
 }
