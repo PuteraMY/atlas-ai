@@ -126,7 +126,13 @@ test('desktop sidebar collapses by keyboard and moves its active indicator', asy
   await expect(indicator).toHaveCSS('transition-property', 'transform');
   await errors.click();
   await expect(errors).toHaveAttribute('aria-pressed', 'true');
-  await expect(indicator).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 108)');
+  // The compact reference sidebar uses shorter rows; assert alignment, not legacy pixels.
+  await expect.poll(async () => {
+    const selected = await errors.boundingBox();
+    const highlight = await indicator.boundingBox();
+    if (!selected || !highlight) return 999;
+    return Math.abs(selected.y - highlight.y);
+  }).toBeLessThan(2);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(indicator).toHaveCSS('transition-duration', '0s');
   await page.getByRole('button', { name: /Switch language to Bahasa Melayu/ }).click();
@@ -167,6 +173,14 @@ test.describe('mobile Bahasa Melayu', () => {
     await trigger.focus();
     await page.keyboard.press('Enter');
     await expect(drawer.getByRole('button', { name: 'Close scenario menu' })).toBeFocused();
+    const navLinks = drawer.locator('.reference-side-links a');
+    await expect(navLinks.first()).toBeVisible();
+    await page.keyboard.press('Tab');
+    await expect(navLinks.first()).toBeFocused();
+    for (let i = 1; i < await navLinks.count(); i++) {
+      await page.keyboard.press('Tab');
+    }
+    await expect(navLinks.last()).toBeFocused();
     await page.keyboard.press('Tab');
     await expect(drawer.getByRole('button', { name: 'Reset scenario' })).toBeFocused();
     await page.keyboard.press('Escape');
