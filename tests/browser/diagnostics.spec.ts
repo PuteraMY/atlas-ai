@@ -139,7 +139,8 @@ test('desktop sidebar collapses by keyboard and moves its active indicator', asy
   await expect(toggle).toHaveAccessibleName('Kembangkan bar sisi');
   const selected = sidebar.getByRole('button', { name: 'Lonjakan ralat', exact: true });
   await expect(selected).toHaveAttribute('title', 'Lonjakan ralat');
-  await expect(sidebar.getByRole('link', { name: 'Penjelajah isyarat' })).toHaveAttribute('title', 'Penjelajah isyarat');
+  await expect(sidebar.getByRole('link', { name: 'Pemantauan Simulasi' })).toHaveAttribute('title', 'Pemantauan Simulasi');
+  await expect(sidebar.getByRole('link', { name: 'Pemantauan Simulasi' })).toHaveAttribute('href', '#signals');
   await toggle.click();
   await expect(toggle).toHaveAttribute('aria-expanded', 'true');
   await expect(selected.locator('.nav-text')).toBeVisible();
