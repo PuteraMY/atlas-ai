@@ -1,0 +1,34 @@
+{
+  "counts": {
+    "n": 192,
+    "correct": 162,
+    "eligible": 112,
+    "accepted": 82,
+    "acceptedRelevant": 82,
+    "acceptedEligible": 82,
+    "grounded": 82,
+    "unsafe": 0,
+    "fallback": 0,
+    "attempted": 82
+  },
+  "paired": {
+    "combined-shipped/route": {
+      "difference": 0.109375,
+      "lo95": 0.05729166666666663,
+      "hi95": 0.15625,
+      "validDraws": 2000
+    },
+    "combined-chronology/route": {
+      "difference": -0.01041666666666663,
+      "lo95": -0.07291666666666663,
+      "hi95": 0.05208333333333337,
+      "validDraws": 2000
+    },
+    "combined-matchedChronology/route": {
+      "difference": -0.15625,
+      "lo95": -0.20833333333333337,
+      "hi95": -0.109375,
+      "validDraws": 2000
+    }
+  }
+}

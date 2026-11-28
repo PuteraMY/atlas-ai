@@ -39,6 +39,8 @@ async function startModel() {
   } catch (error) {await stop();throw error;}
 }
 
+// Keep structured server diagnostics on stderr so stdout is one JSON report.
+console.info = console.error;
 const samples=generateTelemetry('errors').map(r=>({...r,time:'2035-01-01T'+r.time+':00Z'}));
 const elapsed:Record<string,number[]>={rules:[],cold:[],warm:[]};
 const traces:unknown[]=[];
