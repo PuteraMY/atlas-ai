@@ -59,7 +59,7 @@ export function DiagnosisPanel({ baseline, ms, onCite }: { baseline: DiagnosisRe
 
   const retry = assessment.status === 'failed' || assessment.status === 'timeout'
     || (assessment.status === 'success' && ['timeout', 'provider-error', 'invalid-output'].includes(result.fallbackReason));
-  return <section id="assessment" tabIndex={-1} className="panel diagnosis" aria-labelledby="diagnosis-heading">
+  return <><section id="assessment" tabIndex={-1} className="panel diagnosis" aria-labelledby="diagnosis-heading">
     <div className="panel-head">
       <div><p className="label accent">{ms ? 'Penyiasat AI' : 'AI Investigator'}</p>
         <h2 id="diagnosis-heading">{ms ? 'Penilaian insiden' : 'Incident assessment'}</h2></div>
@@ -76,15 +76,25 @@ export function DiagnosisPanel({ baseline, ms, onCite }: { baseline: DiagnosisRe
             <span><b>{metricLabel(item.metric, ms)}</b><strong>{metricValue(item.metric, item.value)}</strong></span>
             <span><code>{item.id}</code><ArrowUpRight size={15}/></span>
           </button>)}
-        <p className="approval"><ShieldCheck size={17}/>{ms ? 'Tindakan memerlukan kelulusan manusia. Tiada tindakan automatik.' : 'Actions require human approval. No automatic actions.'}</p>
+
       </div>
       <div><div className="label">{assisted ? (ms ? 'Semakan dipilih AI' : 'AI-selected investigation') : (ms ? 'Dapatan berdasarkan peraturan' : 'Rule-based finding')}</div>
         <h3>{text.title}</h3><p>{text.hypothesis}</p>
         <p className="uncertainty"><b>{ms ? 'Ketidakpastian' : 'Uncertainty'}</b> · {text.uncertainty}</p>
-        <div className="next-step"><p className="label">{ms ? 'Siasatan baca sahaja' : 'Read-only investigation'}</p><p>{text.nextStep}</p>
-          {selection && <code>{selection.evidenceId}</code>}
-        </div>
       </div>
     </div>}
-  </section>;
+  </section>
+  {hasEvidence && <section className="panel actions" aria-labelledby="actions-title">
+    <div className="panel-head"><div><p className="label">{ms?'Panduan operasi':'Operations guide'}</p>
+    <h2 id="actions-title">{ms?'Cadangan tindakan':'Recommended actions'}</h2></div><ShieldCheck size={19}/></div>
+    <div className="next-step"><p className="label">{ms ? 'Siasatan baca sahaja' : 'Read-only investigation'}</p><p>{text.nextStep}</p>
+    {selection && <code>{selection.evidenceId}</code>}</div>
+        <p className="approval"><ShieldCheck size={17}/>{ms ? 'Tindakan memerlukan kelulusan manusia. Tiada tindakan automatik.' : 'Actions require human approval. No automatic actions.'}</p>
+    <a className="action-link" href="#signals" onClick={()=>{
+      const cited=result.evidence.find(e=>e.id===selection?.evidenceId)
+        ?? result.evidence.find(e=>e.metric===({latency:'latency',errors:'errors',saturation:'cpu',healthy:'latency'} as const)[response.scenario]);
+      if(cited) onCite(cited);
+    }}>{ms?'Periksa cerapan':'Inspect observation'}<ArrowUpRight size={15}/></a>
+  </section>}
+  </>;
 }

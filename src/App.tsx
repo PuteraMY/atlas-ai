@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
-import { Activity, ArrowDownRight, ArrowUpRight, AudioWaveform, ChartNoAxesColumn, Check, ChevronRight, CircleDot, Clock3, Cpu, Gauge, Globe2, Layers3, Menu, RotateCcw, ShieldCheck, Waves, X } from 'lucide-react';
+import { Activity, Box, Compass, Database, Network, Play, Pause, ScanLine, Server, ArrowDownRight, ArrowUpRight, AudioWaveform, ChartNoAxesColumn, Check, ChevronRight, CircleDot, Clock3, Cpu, Gauge, Globe2, Layers3, Menu, RotateCcw, ShieldCheck, Waves, X } from 'lucide-react';
 import { generateTelemetry, incidentThresholds, scenarios, type Scenario } from './engine';
 import { ruleDiagnosis, type Evidence } from './diagnostics';
+import { AtlasMark } from './AtlasMark';
 import { CloudHero } from './CloudHero';
 import { DiagnosisPanel } from './DiagnosisPanel';
 import { ObservationChart, Sparkline } from './ObservationChart';
@@ -11,7 +12,7 @@ const icons = { healthy: Activity, latency: Gauge, errors: AudioWaveform, satura
 const metricIcons = { latency: Clock3, errors: Waves, cpu: Cpu };
 const metrics = ['latency', 'errors', 'cpu'] as const;
 
-function Replay({ scenario, ms }: { scenario: Scenario; ms: boolean }) {
+function Replay({ scenario, ms, investigate }: { scenario: Scenario; ms: boolean; investigate: () => void }) {
   const samples = useMemo(() => generateTelemetry(scenario), [scenario]);
   const result = useMemo(() => ruleDiagnosis(samples), [samples]);
   const last = samples[samples.length - 1];
@@ -58,20 +59,23 @@ function Replay({ scenario, ms }: { scenario: Scenario; ms: boolean }) {
 
   return <div className="replay">
     <CloudHero><div className="hero">
-      <div><p className="label accent"><i className="index-mark"/>{ms ? 'Analisis insiden' : 'Incident diagnostics'}</p>
-        <h1>{scenarioLabels[scenario][ms ? 1 : 0]}</h1>
-        <p className="window"><Clock3 size={15}/><span className="mono">{samples[0].time} — {last.time}</span><span aria-hidden="true">/</span>
-          {samples.length} {ms ? 'cerapan' : 'observations'}</p>
+      <div className="hero-intro"><div className="hero-brand"><AtlasMark/> ATLAS AI</div>
+        <h1>{ms ? 'Kecerdasan awan' : 'Cloud intelligence'}<br/><span>{ms ? 'untuk respons insiden.' : 'for incident response.'}</span></h1>
+        <p className="hero-summary">{ms ? 'Jejaki isyarat, siasat insiden dan semak bukti dalam satu ruang kerja.' : 'Trace a signal from first breach to a verified, read-only investigation.'}</p>
+        <div className="hero-actions"><a href="#assessment" onClick={investigate}><ScanLine size={15}/>{ms ? 'Mulakan siasatan' : 'Start investigation'}</a>
+        <a href="#incident-replay"><Play size={13}/>{ms ? 'Teroka ulang tayang' : 'Explore replay'}</a></div>
       </div>
-      <span className={`severity ${phase}`}><CircleDot size={14}/>{severityLabel(phase, ms)}</span>
+      <div className="hero-facts"><span className="source-pill"><i/>{ms ? 'Mod simulasi' : 'Simulation mode'}</span>
+        <div><Network/><span><b>{metrics.length}</b>{ms ? 'Isyarat diagnostik' : 'Diagnostic signals'}</span></div>
+        <div><Box/><span><b>{samples.length}</b>{ms ? 'Cerapan' : 'Observations'}</span></div>
+        <div><Clock3/><span><b>{last.time}</b>{ms ? 'Sampel terkini' : 'Latest sample'}</span></div>
+      </div>
     </div></CloudHero>
-    <div className="replay-transport" role="group" aria-label={ms ? "Kawalan ulang tayang" : "Replay controls"}>
-      <button className="replay-button" type="button" aria-pressed={playing} onClick={togglePlayback}>
-        {playing ? (ms ? "Jeda" : "Pause") : (ms ? "Main ulang tayang" : "Play replay")}
-      </button>
-      <progress aria-label={ms ? "Kemajuan ulang tayang" : "Replay progress"} max={samples.length} value={index + 1}/>
-      <span className="mono" aria-live="off">{index + 1} / {samples.length}</span>
-    </div>
+    <div className="incident-strip"><section className={'incident-card '+phase}>
+      <div className="incident-meta"><CircleDot size={13}/>{ms?'Insiden semasa':'Current incident'}<span className={'severity '+phase}>{severityLabel(phase,ms)}</span></div>
+      <h2>{scenarioLabels[scenario][ms ? 1 : 0]}</h2>
+      <p><Clock3 size={12}/>{samples[0].time} – {last.time} · {ms?'Ulang tayang':'Replay window'}</p>
+    </section>
     <div className="metrics" role="group" aria-label={ms ? 'Pilih metrik carta' : 'Choose chart metric'}>
       {metrics.map(key => {
         const Icon = metricIcons[key];
@@ -81,13 +85,16 @@ function Replay({ scenario, ms }: { scenario: Scenario; ms: boolean }) {
           <span className="metric-data"><strong>{metricValue(key, last[key])}</strong><Sparkline values={samples.map(s => s[key])}/></span>
         </button>;
       })}
+      <div className="metric request-card"><span className="metric-name"><Database size={16}/>{ms?'Permintaan':'Requests'}</span><span className="metric-data"><strong>{last.requests}</strong><Sparkline values={samples.map(s=>s.requests)}/></span></div>
     </div>
-    <DiagnosisPanel baseline={{ scenario, result }} ms={ms} onCite={cite}/>
+    </div>
+    <div className="workbench">
     <section id="topology" tabIndex={-1} className="panel topology" aria-labelledby="topology-title">
       <div className="panel-head"><h2 id="topology-title">{ms ? 'Topologi simulasi' : 'Simulated topology'}</h2><time className="mono">{samples[index].time}</time></div>
       <p>{ms ? 'Peta isyarat, bukan kebergantungan perkhidmatan. Pilih nod untuk melihat cerapan dalam carta.' : 'Signal map, not service dependencies. Select a node to inspect its observation in the chart.'}</p>
       <div className="topology-map">
-        <div className="topology-source"><Layers3 size={17} aria-hidden="true"/>{ms ? 'Telemetri simulasi' : 'Simulated telemetry'}</div>
+        <svg className="wiring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{[19,50,81].map(y=><path key={y} d={`M10 50 H22 Q26 50 26 ${y===50?50:y<50?45:55} V${y} H42 M60 ${y} H71 Q75 ${y} 75 ${y} V50 H90`}/>)}</svg>
+        <div className="topology-source"><Server size={24} aria-hidden="true"/>{ms ? 'Sumber ulang tayang' : 'Replay source'}</div>
         <div className="topology-nodes" role="group" aria-label={ms ? 'Nod isyarat' : 'Signal nodes'}>
           {metrics.map(key => {
             const Icon = metricIcons[key];
@@ -95,14 +102,17 @@ function Replay({ scenario, ms }: { scenario: Scenario; ms: boolean }) {
               <Icon size={16} aria-hidden="true"/><span>{metricLabel(key, ms)}</span><strong>{metricValue(key, samples[index][key])}</strong>
             </button>;
           })}
-        </div>
+        </div><div className="topology-sink"><ShieldCheck size={25}/>{ms?'Penilaian M2':'M2 assessment'}</div>
       </div>
+      <div className="topology-key"><i/>{ms?'Laluan isyarat':'Signal path'}<span>·</span>{ms?'Pilih nod untuk menyemak bukti':'Select a node to inspect its evidence'}</div>
     </section>
+    <DiagnosisPanel baseline={{ scenario, result }} ms={ms} onCite={cite}/>
     <div className="analysis-grid">
       <ObservationChart samples={samples} metric={metric} index={index} ms={ms} onIndex={seek} cursor={cursor}/>
-      <section className="panel timeline" aria-labelledby="timeline-title">
+      <section id="incident-replay" tabIndex={-1} className="panel timeline" aria-labelledby="timeline-title">
         <div className="panel-head"><div><p className="label">{ms ? 'Urutan peristiwa' : 'Event sequence'}</p>
           <h2 id="timeline-title">{ms ? 'Garis masa insiden' : 'Incident timeline'}</h2></div><ChartNoAxesColumn size={19}/></div>
+        <div className="replay-art" aria-hidden="true"><span><Play size={16}/></span></div>
         <ol>{timeline(samples, primary).map(event => {
           const selected = metric === primary && index === event.index;
           const label = event.kind === 'initial' ? (ms ? 'Cerapan awal' : 'Initial observation')
@@ -115,7 +125,16 @@ function Replay({ scenario, ms }: { scenario: Scenario; ms: boolean }) {
           </li>;
         })}</ol>
         <p className="timeline-foot"><Activity size={15}/>{metricLabel(primary, ms)} · {ms ? 'Ambang' : 'Threshold'} {metricValue(primary, incidentThresholds[primary])}</p>
+    <div className="replay-transport" role="group" aria-label={ms ? "Kawalan ulang tayang" : "Replay controls"}>
+      <button className="replay-button" type="button" aria-pressed={playing} onClick={togglePlayback}>
+        {playing ? <Pause size={14}/> : <Play size={14}/>}
+        {playing ? (ms ? "Jeda" : "Pause") : (ms ? "Main ulang tayang" : "Play replay")}
+      </button>
+      <progress aria-label={ms ? "Kemajuan ulang tayang" : "Replay progress"} max={samples.length} value={index + 1}/>
+      <span className="mono" aria-live="off">{index + 1} / {samples.length}</span>
+    </div>
       </section>
+    </div>
     </div>
   </div>;
 }
@@ -187,8 +206,11 @@ export default function App() {
   return <>
     <a className="skip" href="#workspace">{ms ? 'Langkau ke analisis' : 'Skip to diagnostics'}</a>
     <header className="topbar">
-      <div className="brand"><span className="brand-symbol"><Layers3 size={22}/></span>ATLAS <em>AI</em></div>
-      <div className="breadcrumb">{ms ? 'Ruang kerja' : 'Workspace'}<ChevronRight size={14}/><b>{ms ? 'Diagnostik' : 'Diagnostics'}</b></div>
+      <a href="#workspace" className="brand"><AtlasMark/><span>ATLAS AI<small>{ms?'Platform kecerdasan awan':'Cloud intelligence platform'}</small></span></a>
+      <nav className="top-nav" aria-label={ms?'Navigasi utama':'Main navigation'}>{[
+        ['workspace',Compass,ms?'Papan pemuka':'Dashboard'], ['incident-replay',Clock3,ms?'Insiden':'Incidents'],
+        ['signals',ChartNoAxesColumn,ms?'Analisis':'Analytics'], ['assessment',ScanLine,ms?'Penyiasat AI':'AI Investigator'],
+      ].map(([id,Icon,label])=>{const Glyph=Icon as typeof Compass; return <a key={String(id)} href={'#'+id} aria-current={(hash||'#workspace')==='#'+id?'location':undefined}><Glyph size={15}/>{String(label)}</a>;})}</nav>
       <button className="language" aria-label={ms ? 'EN / BM — Tukar bahasa ke bahasa Inggeris' : 'EN / BM — Switch language to Bahasa Melayu'} onClick={() => setMs(v => !v)}>
         <Globe2 size={15}/><span lang="en" className={!ms ? 'current' : ''}>EN</span><span aria-hidden="true">/</span><span lang="ms" className={ms ? 'current' : ''}>BM</span>
       </button>
@@ -199,6 +221,8 @@ export default function App() {
           <ChevronRight size={18} aria-hidden="true"/>
         </button>
         <div id="desktop-navigation">{navigation()}</div>
+        <div className="system-card"><div><span className="status-dot"/>{ms?'Status sistem':'System status'}</div><strong>{ms?'Ulang tayang setempat':'Local replay'}</strong><p>{ms?'Enjin peraturan M2':'M2 rules engine'}</p>
+        <div className="system-bars" aria-hidden="true">{generateTelemetry(scenario).map(r=><i key={r.time} style={{height:Math.max(3,r.cpu*.33)}}/>)}</div><small>{ms?'CPU · Tetingkap ulang tayang':'CPU · replay window'}</small></div>
       </aside>
       <div className="mobile-nav">
         <button type="button" className="drawer-trigger" aria-haspopup="dialog" aria-expanded={drawerOpen} aria-controls="scenario-drawer" onClick={() => { drawer.current?.showModal(); setDrawerOpen(true); }}>
@@ -220,7 +244,7 @@ export default function App() {
         <div className="notice"><span className="demo-tag"><i/>{ms ? 'Data simulasi' : 'Simulated data'}</span>
           <span>{ms ? 'Inferens AI dinyahaktifkan secara lalai.' : 'AI inference is disabled by default.'}</span>
           <span className="live-status">{ms ? 'Telemetri langsung tidak disambungkan' : 'Live telemetry not connected'}</span></div>
-        <Replay key={`${scenario}:${resetCount}`} scenario={scenario} ms={ms}/>
+        <Replay key={`${scenario}:${resetCount}`} scenario={scenario} ms={ms} investigate={() => setScenario(scenario === 'healthy' ? 'errors' : scenario)}/>
       </main>
     </div>
   </>;

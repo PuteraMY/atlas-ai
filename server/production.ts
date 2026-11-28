@@ -11,7 +11,7 @@ if (!['127.0.0.1', '0.0.0.0', '::1'].includes(host) || !Number.isInteger(port) |
 // Load only build artifacts at startup. Request paths are never filesystem paths.
 const root = new URL('../dist/', import.meta.url);
 const types: Record<string, string> = {
-  html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', woff2: 'font/woff2',
+  html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', woff2: 'font/woff2', webp: 'image/webp',
 };
 const files = new Map<string, { body: Buffer; type: string; cache: string }>();
 async function asset(path: string, cache: string) {
